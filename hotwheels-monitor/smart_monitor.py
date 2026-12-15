@@ -129,6 +129,7 @@ def verify_selected(page,key,row):
         if identity and cart and not notify and pin_ok and delivery: break
         if time.monotonic()>=end:
             logging.info('%s unconfirmed: identity=%s heading=%r cart=%s notify=%s pin=%s delivery=%s',key,identity,actual,cart,notify,pin_ok,bool(delivery))
+            logging.info("Variant diagnostic: expected=%r active=%s URL=%s", row["title"], current.get("active"), page.url)
             return None
         page.wait_for_timeout(250)
     prices=visible(page.locator('.mProdprice .prod-price[data-price]'))
@@ -137,8 +138,15 @@ def verify_selected(page,key,row):
 def standalone(page,key):
     # Require structured product identity, not the URL slug alone.
     actual=heading(page)
-    if not eligible(actual) or pid(page.url)!=key: return None
+    if not actual:
+        logging.info('Standalone %s missing heading URL=%s',key,page.url); return None
+    if not eligible(actual):
+        logging.info('Standalone %s excluded by name filter: %r URL=%s',key,actual,page.url)
+        return {'status':'excluded','title':actual}
+    if pid(page.url)!=key:
+        logging.info('Standalone %s URL ID mismatch: heading=%r URL=%s',key,actual,page.url); return None
     matched=None
+    candidates=[]
     for raw in page.locator('script[type="application/ld+json"]').all_text_contents():
         try: stack=[json.loads(raw)]
         except ValueError: continue
@@ -147,14 +155,17 @@ def standalone(page,key):
             if isinstance(node,list): stack.extend(node); continue
             if not isinstance(node,dict): continue
             stack.extend(v for v in node.values() if isinstance(v,(dict,list)))
+            if 'Product' in node.get('@type',[]):
+                candidates.append((node.get('sku'),node.get('url'),node.get('name')))
             if 'Product' in node.get('@type',[]) and (str(node.get('sku',''))==key or pid(str(node.get('url','')))==key) and norm(str(node.get('name','')))==norm(actual):
                 matched=node; break
         if matched: break
     if not matched:
-        logging.info('%s standalone identity unconfirmed',key); return None
+        logging.info('%s standalone metadata mismatch: heading=%r candidates=%r URL=%s',key,actual,candidates[:5],page.url); return None
     cart,notify,pin_ok,delivery=purchase_state(page)
     if pin_ok and notify and not cart: return dict(status='out_of_stock',title=actual)
-    if not (cart and not notify and pin_ok and delivery): return None
+    if not (cart and not notify and pin_ok and delivery):
+        logging.info('Standalone %s stock unconfirmed: heading=%r cart=%s notify=%s pin=%s delivery=%r URL=%s',key,actual,cart,notify,pin_ok,delivery,page.url); return None
     prices=visible(page.locator('.mProdprice .prod-price[data-price]'))
     return dict(status='available',title=actual,price=prices[0].get_attribute('data-price') if prices else 'Not available',delivery=delivery,photo=None)
 
@@ -240,8 +251,8 @@ def main():
     listings.update({k:v for k,v in catalog.items() if k not in listings})
     listings.update(WATCHLIST)
     save(state)
-    logging.info('Tracker version: variant v7.1 (1 worker)')
-    seen=set(); attempted=0; available=0; sold_out=0; unknown=0; failures=0
+    logging.info('Tracker version: variant v7.2 (1 worker)')
+    seen=set(); attempted=0; available=0; sold_out=0; unknown=0; excluded=0; failures=0
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True)
         page=browser.new_page(viewport={'width':1440,'height':1000})
@@ -273,12 +284,18 @@ def main():
                 pin_ok=set_pin(page)
                 rows=variants(page)
                 if not rows:
+                    # Allow a short additional wait for late-rendered thumbnails.
+                    page.wait_for_timeout(700)
+                    rows=variants(page)
+                if not rows:
                     result=standalone(page,key)
+                    if result and result['status']=='excluded':
+                        excluded+=1; failures=0; continue
                     old=history.setdefault(key,{})
                     old['checked']=time.time()
                     if not result:
                         old['latest_result']='unconfirmed'; unknown+=1
-                        logging.info('Standalone %s unconfirmed',key); continue
+                        logging.info('Standalone %s unconfirmed: URL=%s requested=%s',key,page.url,listings[key]['url']); continue
                     if old.get('title') and norm(old['title'])!=norm(result['title']): old.clear()
                     old.update(title=result['title'],checked=time.time(),latest_result=result['status'])
                     catalog[key]={'title':result['title'],'url':page.url.split('?')[0]}
@@ -300,13 +317,14 @@ def main():
                 checked_groups[group]=time.time()
                 if group in seen: continue
                 seen.add(group); seen.update(rows)
-                logging.info('Group %s: %d variants, PIN confirmed=%s',group,len(rows),pin_ok)
+                logging.info('Group %s: %d variants, PIN confirmed=%s URL=%s',group,len(rows),pin_ok,page.url)
                 group_url=page.url.split('?')[0]
                 ordered=sorted(rows,key=lambda v:(v not in WATCHLIST,not bool(re.search(PRIORITY,rows[v]['title'],re.I))))
                 for vid in ordered:
                     if time.monotonic()>=deadline: break
                     row=rows[vid]
-                    if not eligible(row['title']): continue
+                    if not eligible(row['title']):
+                        excluded+=1; continue
                     catalog[vid]={'title':row['title'],'url':group_url}
                     old=history.setdefault(vid,{})
                     if old and (not old.get('title') or norm(old['title'])!=norm(row['title'])):
@@ -325,7 +343,8 @@ def main():
                             result=verify_selected(page,vid,row)
                         except Exception as e: logging.info('%s selection failed: %s',vid,type(e).__name__)
                     if not result:
-                        old['latest_result']='unconfirmed'; unknown+=1; continue
+                        old['latest_result']='unconfirmed'; unknown+=1
+                        logging.info('Variant %s unconfirmed: expected=%r URL=%s',vid,row['title'],group_url); continue
                     available+=1
                     event='RESTOCK' if old.get('status')=='out_of_stock' else 'AVAILABLE'
                     old.update(status='available',latest_result='available',confirmed=time.time())
@@ -347,7 +366,7 @@ def main():
                 save(state)
                 if not blocked: time.sleep(2)
         browser.close()
-    logging.info('Coverage: %d page attempts; %d available, %d out of stock, %d unconfirmed variants',attempted,available,sold_out,unknown)
+    logging.info('Coverage: %d page attempts; %d available, %d out of stock, %d unconfirmed products; %d excluded by name filter',attempted,available,sold_out,unknown,excluded)
     summary,signature=stock_summary(state)
     if state.get('summary_alert_pending') or time.time()-state.get('last_summary_sent',0)>=SUMMARY_INTERVAL:
         if all([send(part,parse_mode='HTML') for part in summary]):
