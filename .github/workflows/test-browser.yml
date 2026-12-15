@@ -96,7 +96,41 @@ jobs:
               print("\n=== PAGE AFTER PIN ENTRY ===")
               print(page.locator("body").inner_text()[:12000])
 
+              
+              print("\n=== PRODUCT ELEMENTS ===")
+
+              patterns = [
+                  r"MRP:",
+                  r"ADD TO CART",
+                  r"Get it by",
+                  r"Delivery To",
+                  r"COD Available"
+              ]
+
+              for pattern in patterns:
+                  print("\nELEMENT:", pattern)
+
+                  matches = page.get_by_text(
+                      re.compile(pattern, re.I)
+                  )
+
+                  for el in matches.all()[:10]:
+                      if el.is_visible():
+                          print(el.evaluate(
+                              "(e) => e.parentElement.outerHTML"
+                          )[:4000])
+
+              print("\n=== PINCODE CONFIRMATION ===")
+
+              for field in page.locator("input").all():
+                  if field.is_visible():
+                      print(field.evaluate(
+                          "(e) => e.outerHTML"
+                      ))
+                      print("Value:", field.input_value())
+
               browser.close()
+
           PY
 
       - name: Save screenshot
