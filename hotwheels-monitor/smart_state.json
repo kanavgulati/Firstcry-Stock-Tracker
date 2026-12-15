@@ -491,6 +491,18 @@
     "24854849": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheels-car-culture-team-transport-95-89-porsche-944-turbo-and-2008-porsche-cayenne-in-orange/24854849/product-detail",
       "title": "hot wheels car culture team transport 95 89 porsche 944 turbo and 2008 porsche cayenne in orange"
+    },
+    "22240185": {
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-mazda-rx-3-142-250-toy-car-blue-and-red/22240185/product-detail",
+      "title": "hot wheels mazda rx 3 142 250 toy car blue and red"
+    },
+    "22240191": {
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-85-honda-city-turbo-ii-105-250-toy-car-black/22240191/product-detail",
+      "title": "hot wheels 85 honda city turbo ii 105 250 toy car black"
+    },
+    "22240221": {
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-custom-personnalise-2020-honda-e-115-250-toy-car-yellow/22240221/product-detail",
+      "title": "hot wheels custom personnalise 2020 honda e 115 250 toy car yellow"
     }
   },
   "history": {
@@ -598,41 +610,45 @@
       "notified": true
     },
     "23351188": {
-      "checked": 1797335409.1280093,
+      "checked": 1797347056.4558437,
       "status": "available",
-      "notified": true
+      "notified": true,
+      "title": "Hot Wheels 131/250 Fiat Beast of Turn Die Cat Free Wheel Toy Car- Red",
+      "confirmed": 1797347056.4559846
     },
     "23351681": {
-      "checked": 1797335414.862656
+      "checked": 1797347073.9700396
     },
     "23351682": {
-      "checked": 1797335421.257061
+      "checked": 1797347091.486804
     },
     "23351189": {
-      "checked": 1797335426.5046299
+      "checked": 1797347101.2791882
     },
     "23353034": {
-      "checked": 1797335431.8483784
+      "checked": 1797347106.490543
     },
     "23351187": {
-      "checked": 1797335437.0528965
+      "checked": 1797347111.5563352
     },
     "23351684": {
-      "checked": 1797335442.3498912
+      "checked": 1797347116.6408439
     },
     "23348665": {
-      "checked": 1797335447.8895664
+      "checked": 1797347121.999447
     },
     "23075646": {
-      "checked": 1797335452.492596,
+      "checked": 1797347126.5646176,
       "status": "available",
-      "notified": true
+      "notified": true,
+      "title": "Hot Wheels Fiat Beast of Rurin (131/250) Die Cast Toy Car - Red",
+      "confirmed": 1797347126.564717
     },
     "23075651": {
-      "checked": 1797335458.3143315
+      "checked": 1797347132.6311262
     },
     "23074890": {
-      "checked": 1797335463.2508764
+      "checked": 1797347137.691128
     },
     "23075649": {
       "checked": 1797335468.1611454
@@ -646,7 +662,7 @@
       "checked": 1797335832.8451617
     },
     "25045642": {
-      "checked": 1797346644.3409078,
+      "checked": 1797346934.9736748,
       "status": "out_of_stock",
       "notified": false
     },
@@ -659,7 +675,7 @@
       "checked": 1797335847.549301
     },
     "25045161": {
-      "checked": 1797346636.336175
+      "checked": 1797346926.9532514
     },
     "25045466": {
       "checked": 1797335857.0242758
@@ -674,7 +690,7 @@
       "checked": 1797335872.0579162
     },
     "25045656": {
-      "checked": 1797346640.396357
+      "checked": 1797346930.9974158
     },
     "25045658": {
       "checked": 1797335881.0768356
@@ -689,51 +705,51 @@
       "checked": 1797335895.6995976
     },
     "25045680": {
-      "checked": 1797346750.8600094,
+      "checked": 1797347026.359822,
       "status": "out_of_stock",
       "notified": false
     },
     "25045670": {
-      "checked": 1797346755.925414
+      "checked": 1797347030.695674
     },
     "25045671": {
-      "checked": 1797346761.259904,
+      "checked": 1797347034.859939,
       "status": "available",
       "notified": true
     },
     "25045681": {
-      "checked": 1797346771.0512884,
+      "checked": 1797347043.4461486,
       "status": "available",
       "title": "Hot Wheels '22 Ford Maverick Custom/Personnalise Die Cast Car- Maroon",
-      "confirmed": 1797346771.0513933,
+      "confirmed": 1797347043.4462454,
       "notified": true
     },
     "25045684": {
-      "checked": 1797346776.8037117
+      "checked": 1797347047.5441868
     },
     "25045672": {
-      "checked": 1797346781.9968786
+      "checked": 1797347051.6917338
     },
     "25052627": {
-      "checked": 1797346792.27391
+      "checked": 1797347060.5544348
     },
     "25052440": {
-      "checked": 1797346797.0662627
+      "checked": 1797347064.7729828
     },
     "25052045": {
-      "checked": 1797346801.8924615
+      "checked": 1797347069.0261676
     },
     "25052046": {
-      "checked": 1797346812.207654
+      "checked": 1797347078.0121496
     },
     "25052396": {
-      "checked": 1797346817.1847785
+      "checked": 1797347082.1811676
     },
     "25052718": {
-      "checked": 1797346822.355432
+      "checked": 1797347086.1263423
     },
     "25052681": {
-      "checked": 1797346832.7512388
+      "checked": 1797347095.5883245
     },
     "24700964": {
       "checked": 1797335962.4872382,
@@ -773,15 +789,15 @@
       "checked": 1797336009.2804413
     },
     "23074617": {
-      "checked": 1797346657.6259804,
+      "checked": 1797346947.7457507,
       "status": "out_of_stock",
       "notified": false
     },
     "23074883": {
-      "checked": 1797346667.7764823
+      "checked": 1797346956.4860492
     },
     "23074615": {
-      "checked": 1797346672.895217
+      "checked": 1797346960.8718672
     },
     "24247510": {
       "checked": 1797337566.311554,
@@ -789,43 +805,43 @@
       "notified": false
     },
     "23074882": {
-      "checked": 1797346678.0091338
+      "checked": 1797346965.1618345
     },
     "23074884": {
-      "checked": 1797346688.6885862
+      "checked": 1797346974.2951047
     },
     "23074612": {
-      "checked": 1797346693.9278638
+      "checked": 1797346978.4918456
     },
     "22580526": {
       "checked": 1797337588.8135462
     },
     "23074610": {
-      "checked": 1797346699.0456538
+      "checked": 1797346982.5946743
     },
     "23074611": {
-      "checked": 1797346708.7790253
+      "checked": 1797346991.8817475
     },
     "23074614": {
-      "checked": 1797346714.1169462
+      "checked": 1797346996.2627418
     },
     "22580525": {
       "checked": 1797337610.8377795
     },
     "23074259": {
-      "checked": 1797346719.2942793
+      "checked": 1797347000.497956
     },
     "23074619": {
-      "checked": 1797346729.6849403
+      "checked": 1797347009.2359962
     },
     "23074262": {
-      "checked": 1797346735.395235
+      "checked": 1797347013.4686918
     },
     "22580527": {
       "checked": 1797337632.1302915
     },
     "23074178": {
-      "checked": 1797346740.5911887
+      "checked": 1797347017.8841224
     },
     "23821953": {
       "checked": 1797337652.4539325
@@ -852,10 +868,10 @@
       "checked": 1797337743.501503
     },
     "24854851": {
-      "checked": 1797346648.4403727
+      "checked": 1797346939.305453
     },
     "24854849": {
-      "checked": 1797346653.6338575
+      "checked": 1797346943.6692593
     },
     "14106184": {
       "checked": 1797346662.6582613
@@ -889,6 +905,34 @@
     },
     "24247509": {
       "checked": 1797346842.4742107,
+      "status": "out_of_stock",
+      "notified": false
+    },
+    "23347149": {
+      "checked": 1797346952.2985835,
+      "status": "out_of_stock",
+      "notified": false
+    },
+    "24247503": {
+      "checked": 1797346969.7507079,
+      "status": "out_of_stock",
+      "notified": false
+    },
+    "25045657": {
+      "checked": 1797346987.5488071
+    },
+    "22240185": {
+      "checked": 1797347005.0450425,
+      "status": "out_of_stock",
+      "notified": false
+    },
+    "22240191": {
+      "checked": 1797347022.3246427,
+      "status": "out_of_stock",
+      "notified": false
+    },
+    "22240221": {
+      "checked": 1797347039.3115597,
       "status": "out_of_stock",
       "notified": false
     }
