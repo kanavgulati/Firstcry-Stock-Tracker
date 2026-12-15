@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 PIN = '110034'
 CATEGORY = 'https://www.firstcry.com/hotwheels/5/0/113'
 STATE = Path(__file__).with_name('smart_state.json')
-BRANDS = r'nissan|skyline|gt[ -]?r|porsche|bmw|pagani|ferrari|lamborghini|mclaren|mercedes|audi|toyota|honda|mazda|bugatti|koenigsegg|ford|aston martin|chevrolet|chevy|dodge|pontiac|cadillac|buick|plymouth|volkswagen|vw|subaru|mitsubishi|lotus|jaguar|land rover|range rover|jeep|renault|peugeot|fiat|alfa romeo|maserati|volvo|tesla|hyundai|kia|acura|lexus|datsun|lancia|mini cooper|gmc|ram|bentley|rolls royce|rimac|mcmurtry|polestar|rivian|holden|suzuki|isuzu|delorean|hummer|mercury|lincoln|chrysler|saleen|shelby|corvette|mustang|camaro|viper|nsx|supra'
+BRANDS = r'nissan|skyline|gt[ -]?r|porsche|bmw|pagani|ferrari|lamborghini|mclaren|mercedes|audi|toyota|honda|mazda|bugatti|koenigsegg|ford|aston martin|chevrolet|chevy|dodge|pontiac|cadillac|buick|plymouth|volkswagen|vw|subaru|mitsubishi|lotus|jaguar|land rover|range rover|jeep|renault|peugeot|fiat|alfa romeo|maserati|volvo|tesla|hyundai|kia|acura|lexus|datsun|lancia|mini cooper|gmc|ram|bentley|rolls royce|rimac|mcmurtry|polestar|rivian|holden|suzuki|isuzu|delorean|hummer|mercury|lincoln|chrysler|saleen|shelby|corvette|mustang|camaro|viper|nsx|supra|amg|mercedes[ -]benz|aston[ -]martin|rolls[ -]royce|mclaren|mc[ -]murtry|koenigsegg|koenigseg|lamborgini|porshe|porche|ferarri|ferrari|nismo|skoda|cupra|opel|vauxhall|saab|triumph|abarth|alpine|citroen|citroën|proton|perodua|tata|mahindra|lucid|hennessey|ssc|vector|de tomaso|detomaso|pininfarina|gordon murray|brabham|williams racing|red bull racing|haas f1|racing bulls|kick sauber'
 logging.basicConfig(level=logging.INFO, format='%(levelname)s %(message)s')
 def norm(s): return re.sub(r'[^a-z0-9]', '', s.lower())
 def pid(url):
@@ -22,16 +22,29 @@ def save(state):
     tmp=STATE.with_suffix('.tmp'); tmp.write_text(json.dumps(state,indent=2)); tmp.replace(STATE)
 
 def discover(page):
-    page.goto(CATEGORY,wait_until='domcontentloaded',timeout=45000)
-    page.wait_for_timeout(2500)
-    for _ in range(6):
-        page.evaluate('window.scrollTo(0, document.body.scrollHeight)'); page.wait_for_timeout(900)
     found={}
-    for href in page.locator('a[href*="/product-detail"]').evaluate_all('(els)=>els.map(e=>e.href)'):
-        url=urljoin(CATEGORY,href).split('?')[0]; key=pid(url)
-        if key and urlparse(url).hostname=='www.firstcry.com' and '/hot-wheels/' in url.lower():
-            title=urlparse(url).path.split('/')[-3].replace('-',' ')
-            if eligible(title): found[key]={'url':url,'title':title}
+    raw=set()
+    for source in (CATEGORY+'?sort=newarrivals', CATEGORY, CATEGORY+'?sort=bestseller'):
+        try:
+            page.goto(source,wait_until='domcontentloaded',timeout=20000)
+            page.wait_for_timeout(1500)
+            for _ in range(8):
+                page.evaluate('window.scrollTo(0, document.body.scrollHeight)')
+                page.wait_for_timeout(600)
+            links=page.locator('a[href*="/product-detail"]').evaluate_all('(els)=>els.map(e=>e.href)')
+            count=0
+            for href in links:
+                url=urljoin(CATEGORY,href).split('?')[0]; key=pid(url)
+                if not key or urlparse(url).hostname!='www.firstcry.com' or '/hot-wheels/' not in url.lower(): continue
+                raw.add(key)
+                title=urlparse(url).path.split('/')[-3].replace('-',' ')
+                if eligible(title):
+                    if key not in found: count+=1
+                    found[key]={'url':url,'title':title}
+            logging.info('Discovery %s: %d additional eligible IDs',source,count)
+        except Exception as e:
+            logging.warning('Discovery source failed: %s',type(e).__name__)
+    logging.info('Discovery totals: %d raw IDs, %d eligible IDs',len(raw),len(found))
     return found
 
 def inspect(page,key,item):
@@ -86,7 +99,7 @@ def main():
         keys=sorted(catalog,key=lambda k:history.get(k,{}).get('checked',0))
         start=time.monotonic()
         for key in keys:
-            if time.monotonic()-start>600: break
+            if time.monotonic()-start>210: break
             item=catalog[key]; old=history.setdefault(key,{})
             page=browser.new_page(viewport={'width':1440,'height':1000})
             try: result=inspect(page,key,item)
