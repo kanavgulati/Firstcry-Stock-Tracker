@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 PIN = '110034'
 CATEGORY = 'https://www.firstcry.com/hotwheels/5/0/113'
 STATE = Path(__file__).with_name('smart_state.json')
-BRANDS = r'dino 206|nissan|skyline|gt[ -]?r|porsche|bmw|pagani|ferrari|lamborghini|mclaren|mercedes|audi|toyota|honda|mazda|bugatti|koenigsegg|ford|aston martin|chevrolet|chevy|dodge|pontiac|cadillac|buick|plymouth|volkswagen|vw|subaru|mitsubishi|lotus|jaguar|land rover|range rover|jeep|renault|peugeot|fiat|alfa romeo|maserati|volvo|tesla|hyundai|kia|acura|lexus|datsun|lancia|mini cooper|gmc|ram|bentley|rolls royce|rimac|mcmurtry|polestar|rivian|holden|suzuki|isuzu|delorean|hummer|mercury|lincoln|chrysler|saleen|shelby|corvette|mustang|camaro|viper|nsx|supra|amg|mercedes[ -]benz|aston[ -]martin|rolls[ -]royce|mclaren|mc[ -]murtry|koenigsegg|koenigseg|lamborgini|porshe|porche|ferarri|ferrari|nismo|skoda|cupra|opel|vauxhall|saab|triumph|abarth|alpine|citroen|citroën|proton|perodua|tata|mahindra|lucid|hennessey|ssc|vector|de tomaso|detomaso|pininfarina|gordon murray|brabham|williams racing|red bull racing|haas f1|racing bulls|kick sauber'
+BRANDS = r'dino 206|dino 246|shelby cobra|nissan|skyline|gt[ -]?r|porsche|bmw|pagani|ferrari|lamborghini|mclaren|mercedes|audi|toyota|honda|mazda|bugatti|koenigsegg|ford|aston martin|chevrolet|chevy|dodge|pontiac|cadillac|buick|plymouth|volkswagen|vw|subaru|mitsubishi|lotus|jaguar|land rover|range rover|jeep|renault|peugeot|fiat|alfa romeo|maserati|volvo|tesla|hyundai|kia|acura|lexus|datsun|lancia|mini cooper|gmc|ram|bentley|rolls royce|rimac|mcmurtry|polestar|rivian|holden|suzuki|isuzu|delorean|hummer|mercury|lincoln|chrysler|saleen|shelby|corvette|mustang|camaro|viper|nsx|supra|amg|mercedes[ -]benz|aston[ -]martin|rolls[ -]royce|mclaren|mc[ -]murtry|koenigsegg|koenigseg|lamborgini|porshe|porche|ferarri|ferrari|nismo|skoda|cupra|opel|vauxhall|saab|triumph|abarth|alpine|citroen|citroën|proton|perodua|tata|mahindra|lucid|hennessey|ssc|vector|de tomaso|detomaso|pininfarina|gordon murray|brabham|williams racing|red bull racing|haas f1|racing bulls|kick sauber'
 WATCHLIST = {
     '25045161': {'title': 'Nissan Skyline GT-R BNR34 Black', 'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-nissan-skyline-gt-rbnr34-die-cast-car-from-hw-j-importss-series-199-250-black/25045161/product-detail'},
     '25045656': {'title': 'Porsche 911 GT3 RS Cyan', 'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-porsche-911-gt3-rs-die-cast-model-cyan/25045656/product-detail'},
@@ -100,22 +100,64 @@ def set_pin(page):
             page.wait_for_timeout(1200)
     return any(x.input_value()==PIN for x in visible(page.locator('input.changepincode')))
 
-def verify_selected(page,key,row):
-    current=variants(page)
-    if key not in current or not current[key]['active'] or current[key]['unavailable']: return None
-    headings=visible(page.locator('h1'))
-    actual=headings[0].inner_text().strip() if headings else ''
-    if norm(actual)!=norm(row['title']):
-        logging.info('%s variant mismatch: thumbnail=%r heading=%r',key,row['title'],actual)
-        return None
+def delivery_text(page):
+    # Same-day delivery may be rendered outside p.charges.
+    for selector in ('p.charges', 'text=/Get it (?:by|today|tomorrow)/i'):
+        for el in visible(page.locator(selector)):
+            text = ' '.join(el.inner_text().split())
+            if len(text) <= 250 and re.search(r'get it (?:by|today|tomorrow)', text, re.I):
+                return text
+    return ''
+
+def purchase_state(page):
     cart=any(x.is_enabled() and x.get_attribute('aria-disabled')!='true' and 'ADD TO CART' in x.inner_text().upper() for x in visible(page.locator('.add_to_cart')))
     notify=bool(visible(page.get_by_text('NOTIFY ME',exact=True)))
     pin_ok=any(x.input_value()==PIN for x in visible(page.locator('input.changepincode')))
-    delivery=next((x.inner_text().strip() for x in visible(page.locator('p.charges')) if 'get it by' in x.inner_text().lower()),'')
-    if not (cart and not notify and pin_ok and delivery):
-        logging.info('%s unconfirmed: cart=%s notify=%s pin=%s delivery=%s',key,cart,notify,pin_ok,bool(delivery)); return None
+    return cart, notify, pin_ok, delivery_text(page)
+
+def heading(page):
+    headings=visible(page.locator('h1'))
+    return headings[0].inner_text().strip() if headings else ''
+
+def verify_selected(page,key,row):
+    end=time.monotonic()+4
+    while True:
+        current=variants(page).get(key,{})
+        actual=heading(page)
+        identity=current.get('active') and not current.get('unavailable') and norm(actual)==norm(row['title'])
+        cart,notify,pin_ok,delivery=purchase_state(page)
+        if identity and cart and not notify and pin_ok and delivery: break
+        if time.monotonic()>=end:
+            logging.info('%s unconfirmed: identity=%s heading=%r cart=%s notify=%s pin=%s delivery=%s',key,identity,actual,cart,notify,pin_ok,bool(delivery))
+            return None
+        page.wait_for_timeout(250)
     prices=visible(page.locator('.mProdprice .prod-price[data-price]'))
     return dict(status='available',title=actual,price=prices[0].get_attribute('data-price') if prices else 'Not available',delivery=delivery,photo=row['photo'])
+
+def standalone(page,key):
+    # Require structured product identity, not the URL slug alone.
+    actual=heading(page)
+    if not eligible(actual) or pid(page.url)!=key: return None
+    matched=None
+    for raw in page.locator('script[type="application/ld+json"]').all_text_contents():
+        try: stack=[json.loads(raw)]
+        except ValueError: continue
+        while stack:
+            node=stack.pop()
+            if isinstance(node,list): stack.extend(node); continue
+            if not isinstance(node,dict): continue
+            stack.extend(v for v in node.values() if isinstance(v,(dict,list)))
+            if 'Product' in node.get('@type',[]) and (str(node.get('sku',''))==key or pid(str(node.get('url','')))==key) and norm(str(node.get('name','')))==norm(actual):
+                matched=node; break
+        if matched: break
+    if not matched:
+        logging.info('%s standalone identity unconfirmed',key); return None
+    cart,notify,pin_ok,delivery=purchase_state(page)
+    if pin_ok and notify and not cart: return dict(status='out_of_stock',title=actual)
+    if not (cart and not notify and pin_ok and delivery): return None
+    prices=visible(page.locator('.mProdprice .prod-price[data-price]'))
+    return dict(status='available',title=actual,price=prices[0].get_attribute('data-price') if prices else 'Not available',delivery=delivery,photo=None)
+
 
 def send(message, photo=None, buy_url=None, parse_mode=None):
     try:
@@ -172,13 +214,17 @@ def stock_summary(state):
                 name = f'<a href="{html.escape(url, quote=True)}">{name}</a>'
             stamp = datetime.fromtimestamp(confirmed, timezone(timedelta(hours=5, minutes=30))).strftime('%d %b %H:%M IST') if confirmed else 'time unknown'
             line = f'{i}. {name} — {stamp}'
-            if sum(len(x)+1 for x in lines)+len(line)>3500:
-                lines.append('… Additional entries omitted.'); break
             lines.append(line)
         lines.append('')
         signature.append(sorted(group.keys()))
     lines.append('Links open product groups; select the named car. Checkout not verified. Recent = within 20 minutes, with no subsequent unconfirmed check.')
-    return '\n'.join(lines), signature
+    pages=[]; chunk=[]
+    for line in lines:
+        if chunk and sum(len(x)+1 for x in chunk)+len(line)>3400:
+            pages.append('\n'.join(chunk)); chunk=[]
+        chunk.append(line)
+    if chunk: pages.append('\n'.join(chunk))
+    return pages, signature
 
 def main():
     state=json.loads(STATE.read_text()) if STATE.exists() else {}
@@ -194,7 +240,7 @@ def main():
     listings.update({k:v for k,v in catalog.items() if k not in listings})
     listings.update(WATCHLIST)
     save(state)
-    logging.info('Tracker version: variant v7 (1 worker)')
+    logging.info('Tracker version: variant v7.1 (1 worker)')
     seen=set(); attempted=0; available=0; sold_out=0; unknown=0; failures=0
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True)
@@ -227,7 +273,27 @@ def main():
                 pin_ok=set_pin(page)
                 rows=variants(page)
                 if not rows:
-                    logging.info('Listing %s: no variant thumbnails; not verified',key); continue
+                    result=standalone(page,key)
+                    old=history.setdefault(key,{})
+                    old['checked']=time.time()
+                    if not result:
+                        old['latest_result']='unconfirmed'; unknown+=1
+                        logging.info('Standalone %s unconfirmed',key); continue
+                    if old.get('title') and norm(old['title'])!=norm(result['title']): old.clear()
+                    old.update(title=result['title'],checked=time.time(),latest_result=result['status'])
+                    catalog[key]={'title':result['title'],'url':page.url.split('?')[0]}
+                    if result['status']=='out_of_stock':
+                        old.update(status='out_of_stock',notified=False); sold_out+=1
+                    else:
+                        available+=1
+                        event='RESTOCK' if old.get('status')=='out_of_stock' else 'AVAILABLE'
+                        old.update(status='available',confirmed=time.time())
+                        if not old.get('notified'):
+                            message=f"🚨 HOT WHEELS — {event}\n\n{result['title']}\n₹{result['price']}\n{result['delivery']}\nPIN {PIN} | Checkout not verified."
+                            if send(message,buy_url=catalog[key]['url']):
+                                old['notified']=True; state['summary_alert_pending']=True
+                    logging.info('Standalone %s %s %s',key,result['status'],result['title'])
+                    failures=0; continue
                 group=min(rows)
                 for vid in rows: memberships[vid]=group
                 memberships[key]=group
@@ -255,7 +321,7 @@ def main():
                             if not variants(page).get(vid,{}).get('active'):
                                 loc=page.locator(f'.scrolling-wrapper .card-div img[src*="/{vid}a."]')
                                 loc.first.click(timeout=3000)
-                                page.wait_for_timeout(1500)
+                                page.wait_for_timeout(700)
                             result=verify_selected(page,vid,row)
                         except Exception as e: logging.info('%s selection failed: %s',vid,type(e).__name__)
                     if not result:
@@ -284,7 +350,7 @@ def main():
     logging.info('Coverage: %d page attempts; %d available, %d out of stock, %d unconfirmed variants',attempted,available,sold_out,unknown)
     summary,signature=stock_summary(state)
     if state.get('summary_alert_pending') or time.time()-state.get('last_summary_sent',0)>=SUMMARY_INTERVAL:
-        if send(summary,parse_mode='HTML'):
+        if all([send(part,parse_mode='HTML') for part in summary]):
             state.update(summary_alert_pending=False,last_summary_signature=signature,last_summary_sent=time.time()); save(state)
     else: logging.info('Next summary due in %.0f seconds',max(0,SUMMARY_INTERVAL-(time.time()-state.get('last_summary_sent',0))))
 if __name__=='__main__': main()
