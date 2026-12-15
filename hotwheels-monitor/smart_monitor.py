@@ -1,441 +1,104 @@
-
-import os
-import re
-import json
-import time
-import logging
-import argparse
-from decimal import Decimal
+import os, re, json, time, logging
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
-
 import requests
 from playwright.sync_api import sync_playwright
 
-PINCODE = "110034"
-CATEGORY_URL = "https://www.firstcry.com/hotwheels/5/0/113"
+PIN = '110034'
+CATEGORY = 'https://www.firstcry.com/hotwheels/5/0/113'
+STATE = Path(__file__).with_name('smart_state.json')
+BRANDS = r'nissan|skyline|gt[ -]?r|porsche|bmw|pagani|ferrari|lamborghini|mclaren|mercedes|audi|toyota|honda|mazda|bugatti|koenigsegg|ford|aston martin|chevrolet|chevy|dodge|pontiac|cadillac|buick|plymouth|volkswagen|vw|subaru|mitsubishi|lotus|jaguar|land rover|range rover|jeep|renault|peugeot|fiat|alfa romeo|maserati|volvo|tesla|hyundai|kia|acura|lexus|datsun|lancia|mini cooper|gmc|ram|bentley|rolls royce|rimac|mcmurtry|polestar|rivian|holden|suzuki|isuzu|delorean|hummer|mercury|lincoln|chrysler|saleen|shelby|corvette|mustang|camaro|viper|nsx|supra'
+logging.basicConfig(level=logging.INFO, format='%(levelname)s %(message)s')
+def norm(s): return re.sub(r'[^a-z0-9]', '', s.lower())
+def pid(url):
+    m = re.search(r'/(\d+)/product-detail', urlparse(url).path)
+    return m.group(1) if m else None
 
-BASE_DIR = Path(__file__).resolve().parent
-STATE_FILE = BASE_DIR / "smart_state.json"
-DISCOVERY_FILE = BASE_DIR / "discovered_products.json"
+def eligible(title):
+    return bool(re.search(r'\b(?:'+BRANDS+r')\b',title,re.I)) and not re.search(r'\b(?:combo|bundle|assorted|assortment|random|mystery|track set|color may vary|colour may vary|pack of|\d+[ -]pack|multipack|multi-pack)\b',title,re.I)
 
-DELAY = 3
+def visible(loc): return [x for x in loc.all() if x.is_visible()]
+def save(state):
+    tmp=STATE.with_suffix('.tmp'); tmp.write_text(json.dumps(state,indent=2)); tmp.replace(STATE)
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s %(levelname)s %(message)s"
-)
+def discover(page):
+    page.goto(CATEGORY,wait_until='domcontentloaded',timeout=45000)
+    page.wait_for_timeout(2500)
+    for _ in range(6):
+        page.evaluate('window.scrollTo(0, document.body.scrollHeight)'); page.wait_for_timeout(900)
+    found={}
+    for href in page.locator('a[href*="/product-detail"]').evaluate_all('(els)=>els.map(e=>e.href)'):
+        url=urljoin(CATEGORY,href).split('?')[0]; key=pid(url)
+        if key and urlparse(url).hostname=='www.firstcry.com' and '/hot-wheels/' in url.lower():
+            title=urlparse(url).path.split('/')[-3].replace('-',' ')
+            if eligible(title): found[key]={'url':url,'title':title}
+    return found
 
-# Approved castings.
-# Set verified_mrp only after checking printed MRP
-# or manufacturer-confirmed Indian MRP.
+def inspect(page,key,item):
+    response=page.goto(item['url'],wait_until='domcontentloaded',timeout=30000)
+    if not response or response.status!=200 or pid(page.url)!=key: return None
+    page.wait_for_timeout(1200)
+    for field in visible(page.locator('input.pin_in'))[:1]:
+        field.fill(PIN)
+        buttons=visible(page.locator('#pinSubmit'))
+        if buttons: buttons[0].click(timeout=3000)
+        else: field.press('Enter')
+        page.wait_for_timeout(1200)
+    for field in visible(page.locator('input.changepincode'))[:1]:
+        if field.input_value()!=PIN:
+            field.fill(PIN); buttons=visible(page.locator('.changepin'))
+            if buttons: buttons[0].click(timeout=3000); page.wait_for_timeout(1200)
+    # Compare rendered product heading to the requested listing, not just browser title.
+    expected=page.title().split(' for (')[0].split(' Online India')[0]
+    headings=visible(page.locator('h1'))
+    if not headings: return None
+    actual=headings[0].inner_text().strip()
+    if not actual or norm(actual)!=norm(expected) or not eligible(actual): return None
+    cart=any(x.is_enabled() and x.get_attribute('aria-disabled')!='true' and 'ADD TO CART' in x.inner_text().upper() for x in visible(page.locator('.add_to_cart')))
+    notify=bool(visible(page.get_by_text('NOTIFY ME',exact=True)))
+    if notify and not cart: return {'status':'out_of_stock'}
+    if not cart or notify: return None
+    pin_ok=any(x.input_value()==PIN for x in visible(page.locator('input.changepincode')))
+    delivery=next((x.inner_text().strip() for x in visible(page.locator('p.charges')) if 'get it by' in x.inner_text().lower()),'')
+    if not pin_ok or not delivery: return None
+    prices=visible(page.locator('.mProdprice .prod-price[data-price]'))
+    price=prices[0].get_attribute('data-price') if prices else 'Not available'
+    return {'status':'available','title':actual,'price':price,'delivery':delivery}
 
-VERIFIED_PRODUCTS = {
-    "25045161": {
-        "title": "Nissan Skyline GT-R BNR34 Black",
-        "series": "HW J-Imports",
-        "verified_mrp": None,
-        "url": "https://www.firstcry.com/hot-wheels/hot-wheels-nissan-skyline-gt-rbnr34-die-cast-car-from-hw-j-importss-series-199-250-black/25045161/product-detail"
-    },
-    "25045658": {
-        "title": "Mazda RX-3 Turquoise",
-        "series": "HW Compact Kings",
-        "verified_mrp": None,
-        "url": "https://www.firstcry.com/hot-wheels/hot-wheels-mazda-rx-3-hw-compact-kings-series-die-cast-model-turquoise/25045658/product-detail"
-    }
-}
-
-
-def load_json(path):
-    if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
-    return {}
-
-
-def save_json(path, data):
-    temp = path.with_suffix(".tmp")
-    temp.write_text(
-        json.dumps(data, indent=2, ensure_ascii=False),
-        encoding="utf-8"
-    )
-    temp.replace(path)
-
-
-def product_id(url):
-    match = re.search(
-        r"/(\d+)/product-detail",
-        urlparse(url).path
-    )
-    return match.group(1) if match else None
-
-
-def discover_products(page):
-    products = {}
-
-    page.goto(
-        CATEGORY_URL,
-        wait_until="domcontentloaded",
-        timeout=60000
-    )
-
-    page.wait_for_timeout(3000)
-
-    # Load additional visible catalogue items.
-    for _ in range(5):
-        page.evaluate(
-            "window.scrollTo(0, document.body.scrollHeight)"
-        )
-        page.wait_for_timeout(1500)
-
-    links = page.locator(
-        'a[href*="/product-detail"]'
-    ).evaluate_all(
-        "(elements) => elements.map(e => e.href)"
-    )
-
-    for link in links:
-        url = urljoin(CATEGORY_URL, link)
-
-        if urlparse(url).hostname != "www.firstcry.com":
-            continue
-
-        if "/hot-wheels/" not in url.lower():
-            continue
-
-        pid = product_id(url)
-
-        if pid:
-            products[pid] = {
-                "url": url.split("?")[0]
-            }
-
-    logging.info(
-        "Discovered %s unique product IDs",
-        len(products)
-    )
-
-    return products
-
-
-def visible(locator):
-    return [
-        el for el in locator.all()
-        if el.is_visible()
-    ]
-
-
-def submit_pincode(page):
-    fields = visible(
-        page.locator("input.pin_in")
-    )
-
-    if fields:
-        fields[0].fill(PINCODE)
-
-        buttons = visible(
-            page.locator("#pinSubmit")
-        )
-
-        if buttons:
-            buttons[0].click()
-        else:
-            fields[0].press("Enter")
-
-        page.wait_for_timeout(3000)
-
-    fields = visible(
-        page.locator("input.changepincode")
-    )
-
-    if fields:
-        field = fields[0]
-
-        if field.input_value() != PINCODE:
-            field.fill(PINCODE)
-
-            buttons = visible(
-                page.locator(".changepin")
-            )
-
-            if buttons:
-                buttons[0].click()
-                page.wait_for_timeout(3000)
-            else:
-                return False
-
-        return field.input_value() == PINCODE
-
-    return False
-
-
-def inspect_product(page, pid, url):
-    result = {
-        "status": "unknown",
-        "price": None,
-        "listed_mrp": None,
-        "delivery": None,
-        "url": url
-    }
-
+def send(message):
     try:
-        response = page.goto(
-            url,
-            wait_until="domcontentloaded",
-            timeout=60000
-        )
+        r=requests.post('https://api.telegram.org/bot'+os.environ['TELEGRAM_BOT_TOKEN']+'/sendMessage',json={'chat_id':os.environ['TELEGRAM_CHAT_ID'],'text':message,'disable_web_page_preview':True},timeout=15)
+        return r.status_code==200 and r.json().get('ok') is True
+    except Exception: logging.warning('Telegram send failed'); return False
 
-        if not response or response.status != 200:
-            return result
-
-        page.wait_for_timeout(3000)
-
-        if product_id(page.url) != pid:
-            return result
-
-        pin_confirmed = submit_pincode(page)
-
-        cart_buttons = visible(
-            page.locator(".add_to_cart")
-        )
-
-        active_cart = any(
-            button.is_enabled()
-            and button.get_attribute("aria-disabled") != "true"
-            and "ADD TO CART" in button.inner_text().upper()
-            for button in cart_buttons
-        )
-
-        notify_buttons = visible(
-            page.get_by_text(
-                "NOTIFY ME",
-                exact=True
-            )
-        )
-
-        if notify_buttons and not active_cart:
-            result["status"] = "out_of_stock"
-            return result
-
-        if not pin_confirmed or not active_cart:
-            return result
-
-        if notify_buttons:
-            return result
-
-        delivery_elements = visible(
-            page.locator("p.charges")
-        )
-
-        delivery = next(
-            (
-                el.inner_text().strip()
-                for el in delivery_elements
-                if "get it by" in el.inner_text().lower()
-            ),
-            None
-        )
-
-        if not delivery:
-            return result
-
-        prices = visible(
-            page.locator(
-                ".mProdprice .prod-price[data-price]"
-            )
-        )
-
-        mrps = visible(
-            page.locator(".mProdprice del")
-        )
-
-        if len(prices) != 1 or len(mrps) != 1:
-            return result
-
-        price = Decimal(
-            prices[0].get_attribute("data-price")
-        )
-
-        mrp_text = re.sub(
-            r"[^\d.]",
-            "",
-            mrps[0].inner_text()
-        )
-
-        mrp = Decimal(mrp_text)
-
-        if price <= 0 or mrp <= 0:
-            return result
-
-        result.update({
-            "status": "available",
-            "price": str(price),
-            "listed_mrp": str(mrp),
-            "delivery": delivery
-        })
-
-        return result
-
-    except Exception as error:
-        logging.warning(
-            "Product %s check failed: %s",
-            pid,
-            type(error).__name__
-        )
-        return result
-
-
-def send_telegram(message):
-    token = os.getenv("TELEGRAM_BOT_TOKEN")
-    chat_id = os.getenv("TELEGRAM_CHAT_ID")
-
-    if not token or not chat_id:
-        logging.error("Telegram credentials missing")
-        return False
-
-    try:
-        response = requests.post(
-            f"https://api.telegram.org/bot{token}/sendMessage",
-            json={
-                "chat_id": chat_id,
-                "text": message,
-                "disable_web_page_preview": True
-            },
-            timeout=15
-        )
-
-        return (
-            response.status_code == 200
-            and response.json().get("ok") is True
-        )
-
-    except Exception:
-        logging.error("Telegram delivery failed")
-        return False
-
-
-def monitor(live=False):
-    state = load_json(STATE_FILE)
-    discovered = load_json(DISCOVERY_FILE)
-
+def main():
+    state=json.loads(STATE.read_text()) if STATE.exists() else {}
+    catalog=state.setdefault('catalog',{})
+    history=state.setdefault('history',{})
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-
-        page = browser.new_page(
-            viewport={"width": 1440, "height": 1000}
-        )
-
+        browser=p.chromium.launch(headless=True)
+        page=browser.new_page(viewport={'width':1440,'height':1000})
         try:
-            found = discover_products(page)
-
-            for pid, details in found.items():
-                if pid not in discovered:
-                    discovered[pid] = details
-                    logging.info(
-                        "New catalogue ID: %s", pid
-                    )
-
-            save_json(DISCOVERY_FILE, discovered)
-
-        except Exception:
-            logging.warning(
-                "Catalogue discovery failed"
-            )
-
-        for pid, product in VERIFIED_PRODUCTS.items():
-
-            result = inspect_product(
-                page,
-                pid,
-                product["url"]
-            )
-
-            logging.info(
-                "%s: %s",
-                product["title"],
-                json.dumps(result)
-            )
-
-            if result["status"] == "unknown":
-                time.sleep(DELAY)
-                continue
-
-            previous = state.get(pid, {})
-
-            if result["status"] == "out_of_stock":
-                if live:
-                    state[pid] = {
-                        "status": "out_of_stock",
-                        "notified": False
-                    }
-                    save_json(STATE_FILE, state)
-
-                time.sleep(DELAY)
-                continue
-
-            verified_mrp = product["verified_mrp"]
-
-            eligible = (
-                verified_mrp is not None
-                and Decimal(result["price"])
-                <= Decimal(str(verified_mrp))
-                and Decimal(result["price"])
-                <= Decimal(result["listed_mrp"])
-            )
-
-            if not eligible:
-                logging.info(
-                    "Skipped: MRP unverified or price too high"
-                )
-                time.sleep(DELAY)
-                continue
-
-            if not previous.get("notified", False):
-
-                event = (
-                    "RESTOCK"
-                    if previous.get("status") == "out_of_stock"
-                    else "AVAILABLE"
-                )
-
-                message = (
-                    f"HOT WHEELS {event}\n\n"
-                    f"{product['title']}\n"
-                    f"Series: {product['series']}\n"
-                    f"Store: FirstCry\n"
-                    f"Price: Rs. {result['price']}\n"
-                    f"Verified MRP: Rs. {verified_mrp}\n"
-                    f"PIN: {PINCODE}\n"
-                    f"Delivery: {result['delivery']}\n"
-                    f"Shipping: Not verified\n"
-                    f"Product ID: {pid}\n\n"
-                    f"{product['url']}"
-                )
-
-                if live:
-                    if send_telegram(message):
-                        state[pid] = {
-                            "status": "available",
-                            "notified": True
-                        }
-                        save_json(STATE_FILE, state)
-                else:
-                    logging.info(
-                        "DRY RUN ALERT:\n%s", message
-                    )
-
-            time.sleep(DELAY)
-
+            found=discover(page); catalog.update(found); logging.info('Discovered %d candidates; tracking %d',len(found),len(catalog)); save(state)
+        except Exception as e: logging.warning('Discovery failed: %s',type(e).__name__)
+        page.close()
+        # Rotate through the catalogue, prioritising new listings.
+        keys=sorted(catalog,key=lambda k:history.get(k,{}).get('checked',0))
+        start=time.monotonic()
+        for key in keys:
+            if time.monotonic()-start>600: break
+            item=catalog[key]; old=history.setdefault(key,{})
+            page=browser.new_page(viewport={'width':1440,'height':1000})
+            try: result=inspect(page,key,item)
+            except Exception as e: logging.warning('%s: %s',key,type(e).__name__); result=None
+            finally: page.close()
+            old['checked']=time.time()
+            logging.info('%s %s',key,result or 'unconfirmed')
+            if result and result['status']=='out_of_stock': old.update(status='out_of_stock',notified=False)
+            elif result and result['status']=='available' and not old.get('notified'):
+                event='RESTOCK' if old.get('status')=='out_of_stock' else 'AVAILABLE'
+                message=f"HOT WHEELS — {event}\n{result['title']}\nFirstCry | Rs. {result['price']}\nPIN {PIN}: {result['delivery']}\nProduct page availability; checkout not verified.\n{item['url']}"
+                if send(message): old.update(status='available',notified=True)
+            save(state); time.sleep(1)
         browser.close()
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-
-    parser.add_argument(
-        "--live",
-        action="store_true",
-        help="Enable real Telegram stock alerts"
-    )
-
-    args = parser.parse_args()
-    monitor(live=args.live)
+if __name__=='__main__': main()
