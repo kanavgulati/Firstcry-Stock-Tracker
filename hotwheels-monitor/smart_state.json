@@ -505,8 +505,8 @@
       "title": "hot wheels custom personnalise 2020 honda e 115 250 toy car yellow"
     },
     "24476798": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-tooned-volkswagen-golf-mk1-die-cast-car-172-250-yelllow/24476798/product-detail",
-      "title": "hot wheels tooned volkswagen golf mk1 die cast car 172 250 yelllow"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-cupra-e-racer-die-cast-toy-car-37-250-blue/24476798/product-detail",
+      "title": "hot wheels cupra e racer die cast toy car 37 250 blue"
     },
     "25045673": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheels-porsche-908-3-gulf-racing-die-cast-car-blue-livery/25045673/product-detail",
@@ -572,11 +572,12 @@
       "confirmed": 1797349691.782801
     },
     "24476804": {
-      "checked": 1797348219.6207063,
+      "checked": 1797350218.5038106,
       "status": "available",
       "notified": true,
       "title": "Hot Wheels Cupra e-Racer Die cast Toy car #37/250 - Blue",
-      "confirmed": 1797348219.6208005
+      "confirmed": 1797350218.503895,
+      "latest_result": "available"
     },
     "24476435": {
       "checked": 1797348256.259912
@@ -588,11 +589,12 @@
       "checked": 1797348290.2024224
     },
     "24473512": {
-      "checked": 1797348295.0872314,
+      "checked": 1797350222.6489117,
       "status": "available",
       "notified": true,
       "title": "Hot Wheels Datsun 620 Die-Cast Toy Car -Purple",
-      "confirmed": 1797348295.087319
+      "confirmed": 1797350222.6489968,
+      "latest_result": "available"
     },
     "24473513": {
       "checked": 1797348300.4804037
@@ -642,34 +644,40 @@
       "checked": 1797348829.5735822
     },
     "24476003": {
-      "checked": 1797348846.7400665,
+      "checked": 1797350236.5202477,
       "status": "available",
       "title": "Hot Wheels 96 Chevrolet Impala SS Die Cast Toy car 242/250 - Metallic green",
       "confirmed": 1797348846.7401845,
-      "notified": true
+      "notified": true,
+      "latest_result": "unconfirmed"
     },
     "24854820": {
-      "checked": 1797348864.1336825,
+      "checked": 1797350241.062545,
       "status": "available",
       "notified": true,
       "title": "Hot Wheels premium Toyota Sorts Car collector Set - White",
-      "confirmed": 1797348864.1338236
+      "confirmed": 1797350241.0626287,
+      "latest_result": "available"
     },
     "23351188": {
-      "checked": 1797349656.4193926,
+      "checked": 1797350245.177072,
       "status": "available",
       "notified": true,
       "title": "Hot Wheels 131/250 Fiat Beast of Turn Die Cat Free Wheel Toy Car- Red",
-      "confirmed": 1797349656.4195104
+      "confirmed": 1797350245.1771514,
+      "latest_result": "available"
     },
     "23351681": {
-      "checked": 1797347073.9700396
+      "checked": 1797350404.3003714,
+      "latest_result": "unconfirmed"
     },
     "23351682": {
-      "checked": 1797347091.486804
+      "checked": 1797350409.3290331,
+      "latest_result": "unconfirmed"
     },
     "23351189": {
-      "checked": 1797347101.2791882
+      "checked": 1797350414.467656,
+      "latest_result": "unconfirmed"
     },
     "23353034": {
       "checked": 1797347106.490543
@@ -684,11 +692,12 @@
       "checked": 1797347121.999447
     },
     "23075646": {
-      "checked": 1797349661.3889904,
+      "checked": 1797350249.389133,
       "status": "available",
       "notified": true,
       "title": "Hot Wheels Fiat Beast of Rurin (131/250) Die Cast Toy Car - Red",
-      "confirmed": 1797349661.38918
+      "confirmed": 1797350249.3892057,
+      "latest_result": "available"
     },
     "23075651": {
       "checked": 1797347132.6311262
@@ -708,9 +717,10 @@
       "checked": 1797347564.1711004
     },
     "25045642": {
-      "checked": 1797349651.6250403,
+      "checked": 1797350213.1905735,
       "status": "out_of_stock",
-      "notified": false
+      "notified": false,
+      "latest_result": "out_of_stock"
     },
     "25045647": {
       "checked": 1797349671.6049805,
@@ -721,7 +731,8 @@
       "checked": 1797347601.8909225
     },
     "25045161": {
-      "checked": 1797349643.424459
+      "checked": 1797350205.2079206,
+      "latest_result": "unconfirmed"
     },
     "25045466": {
       "checked": 1797347620.7021458
@@ -736,7 +747,8 @@
       "checked": 1797347677.5844767
     },
     "25045656": {
-      "checked": 1797349647.6563635
+      "checked": 1797350209.197182,
+      "latest_result": "unconfirmed"
     },
     "25045658": {
       "checked": 1797349676.5817213,
@@ -755,24 +767,27 @@
       "checked": 1797347703.745203
     },
     "25045680": {
-      "checked": 1797349805.7766776,
+      "checked": 1797350355.9258258,
       "status": "out_of_stock",
-      "notified": false
+      "notified": false,
+      "latest_result": "out_of_stock"
     },
     "25045670": {
       "checked": 1797348525.4172611
     },
     "25045671": {
-      "checked": 1797348535.1814513,
+      "checked": 1797350227.448686,
       "status": "available",
-      "notified": true
+      "notified": true,
+      "latest_result": "unconfirmed"
     },
     "25045681": {
-      "checked": 1797348540.2897587,
+      "checked": 1797350231.4976084,
       "status": "available",
       "title": "Hot Wheels '22 Ford Maverick Custom/Personnalise Die Cast Car- Maroon",
       "confirmed": 1797347043.4462454,
-      "notified": true
+      "notified": true,
+      "latest_result": "unconfirmed"
     },
     "25045684": {
       "checked": 1797348544.5524025
@@ -781,25 +796,32 @@
       "checked": 1797348554.8853877
     },
     "25052627": {
-      "checked": 1797349810.1179776
+      "checked": 1797350360.1408808,
+      "latest_result": "unconfirmed"
     },
     "25052440": {
-      "checked": 1797349814.4500325
+      "checked": 1797350364.393752,
+      "latest_result": "unconfirmed"
     },
     "25052045": {
-      "checked": 1797349824.58163
+      "checked": 1797350372.3329732,
+      "latest_result": "unconfirmed"
     },
     "25052046": {
-      "checked": 1797349828.7035468
+      "checked": 1797350376.5518637,
+      "latest_result": "unconfirmed"
     },
     "25052396": {
-      "checked": 1797349832.9956007
+      "checked": 1797350380.6194708,
+      "latest_result": "unconfirmed"
     },
     "25052718": {
-      "checked": 1797349842.744329
+      "checked": 1797350389.224811,
+      "latest_result": "unconfirmed"
     },
     "25052681": {
-      "checked": 1797349847.954449
+      "checked": 1797350394.6878028,
+      "latest_result": "unconfirmed"
     },
     "24700964": {
       "checked": 1797349681.7505963,
@@ -845,15 +867,18 @@
       "notified": false
     },
     "23074617": {
-      "checked": 1797349722.3144946,
+      "checked": 1797350277.906027,
       "status": "out_of_stock",
-      "notified": false
+      "notified": false,
+      "latest_result": "out_of_stock"
     },
     "23074883": {
-      "checked": 1797349731.636416
+      "checked": 1797350286.1629236,
+      "latest_result": "unconfirmed"
     },
     "23074615": {
-      "checked": 1797349735.7315273
+      "checked": 1797350290.4596648,
+      "latest_result": "unconfirmed"
     },
     "24247510": {
       "checked": 1797348881.788436,
@@ -861,43 +886,53 @@
       "notified": false
     },
     "23074882": {
-      "checked": 1797349740.1218634
+      "checked": 1797350295.3267727,
+      "latest_result": "unconfirmed"
     },
     "23074884": {
-      "checked": 1797349749.5376198
+      "checked": 1797350303.5912628,
+      "latest_result": "unconfirmed"
     },
     "23074612": {
-      "checked": 1797349754.2765741
+      "checked": 1797350307.6767542,
+      "latest_result": "unconfirmed"
     },
     "22580526": {
       "checked": 1797348895.3597867
     },
     "23074610": {
-      "checked": 1797349758.6516962
+      "checked": 1797350311.9549978,
+      "latest_result": "unconfirmed"
     },
     "23074611": {
-      "checked": 1797349768.167813
+      "checked": 1797350321.7889104,
+      "latest_result": "unconfirmed"
     },
     "23074614": {
-      "checked": 1797349773.2632985
+      "checked": 1797350326.378124,
+      "latest_result": "unconfirmed"
     },
     "22580525": {
       "checked": 1797348900.3709173
     },
     "23074259": {
-      "checked": 1797349777.5996327
+      "checked": 1797350330.4808836,
+      "latest_result": "unconfirmed"
     },
     "23074619": {
-      "checked": 1797349787.1053889
+      "checked": 1797350339.3939595,
+      "latest_result": "unconfirmed"
     },
     "23074262": {
-      "checked": 1797349791.5481195
+      "checked": 1797350343.523295,
+      "latest_result": "unconfirmed"
     },
     "22580527": {
       "checked": 1797348905.3517265
     },
     "23074178": {
-      "checked": 1797349795.79733
+      "checked": 1797350347.5695615,
+      "latest_result": "unconfirmed"
     },
     "23821953": {
       "checked": 1797348910.5244172
@@ -924,10 +959,12 @@
       "checked": 1797349709.6131694
     },
     "24854851": {
-      "checked": 1797349713.7944863
+      "checked": 1797350269.784266,
+      "latest_result": "unconfirmed"
     },
     "24854849": {
-      "checked": 1797349718.2823303
+      "checked": 1797350273.9339252,
+      "latest_result": "unconfirmed"
     },
     "14106184": {
       "checked": 1797349727.2966466
@@ -954,43 +991,52 @@
       "checked": 1797349853.5143375
     },
     "23457511": {
-      "checked": 1797346827.6003807
+      "checked": 1797350265.672102,
+      "latest_result": "unconfirmed"
     },
     "23457512": {
-      "checked": 1797346838.0466669
+      "checked": 1797350282.0397558,
+      "latest_result": "unconfirmed"
     },
     "24247509": {
-      "checked": 1797346842.4742107,
+      "checked": 1797350299.5545042,
       "status": "out_of_stock",
-      "notified": false
+      "notified": false,
+      "latest_result": "out_of_stock"
     },
     "23347149": {
-      "checked": 1797346952.2985835,
+      "checked": 1797350316.6824927,
       "status": "out_of_stock",
-      "notified": false
+      "notified": false,
+      "latest_result": "out_of_stock"
     },
     "24247503": {
-      "checked": 1797346969.7507079,
+      "checked": 1797350335.0627146,
       "status": "out_of_stock",
-      "notified": false
+      "notified": false,
+      "latest_result": "out_of_stock"
     },
     "25045657": {
-      "checked": 1797346987.5488071
+      "checked": 1797350351.9317307,
+      "latest_result": "unconfirmed"
     },
     "22240185": {
-      "checked": 1797347005.0450425,
+      "checked": 1797350368.2691057,
       "status": "out_of_stock",
-      "notified": false
+      "notified": false,
+      "latest_result": "out_of_stock"
     },
     "22240191": {
-      "checked": 1797347022.3246427,
+      "checked": 1797350384.9568381,
       "status": "out_of_stock",
-      "notified": false
+      "notified": false,
+      "latest_result": "out_of_stock"
     },
     "22240221": {
-      "checked": 1797347039.3115597,
+      "checked": 1797350399.1748729,
       "status": "out_of_stock",
-      "notified": false
+      "notified": false,
+      "latest_result": "out_of_stock"
     },
     "24476798": {
       "checked": 1797348126.6673474,
@@ -998,17 +1044,19 @@
       "notified": false
     },
     "25045673": {
-      "checked": 1797349695.913468,
+      "checked": 1797350253.5657508,
       "status": "out_of_stock",
-      "notified": false
+      "notified": false,
+      "latest_result": "out_of_stock"
     },
     "25045674": {
       "checked": 1797348413.1630983
     },
     "24775936": {
-      "checked": 1797349700.4041126,
+      "checked": 1797350257.5141685,
       "status": "out_of_stock",
-      "notified": false
+      "notified": false,
+      "latest_result": "out_of_stock"
     },
     "24783699": {
       "checked": 1797348421.5255477,
@@ -1016,9 +1064,10 @@
       "notified": false
     },
     "24776061": {
-      "checked": 1797349704.3852484,
+      "checked": 1797350261.455946,
       "status": "out_of_stock",
-      "notified": false
+      "notified": false,
+      "latest_result": "out_of_stock"
     },
     "24783761": {
       "checked": 1797348438.809917,
@@ -1033,5 +1082,22 @@
   },
   "summary_pending": false,
   "last_summary_text": "\ud83c\udfc1 CONFIRMED IN STOCK WITHIN 20 MIN (5)\n\n1. '76 Chevy Chevette Die cast toy car #76/250 -Light Green\n2. 131/250 Fiat Beast of Turn Die Cat Free Wheel Toy Car- Red\n3. 96 Chevrolet Impala SS Die Cast Toy car 242/250 - Metallic green\n4. Premium Formula 1 Toy Cars, Set of 2 1:64 Scale Atlassian Williams Racing Racecars Featuring #55 Carlos Sainz & #23 Alexander Albon\n5. premium Toyota Sorts Car collector Set - White\n\nOnly recently confirmed cars are shown. Unconfirmed stock expires after 20 minutes; checkout is not verified.",
-  "last_summary_sent": 1797349855.1293151
+  "last_summary_sent": 1797350416.239864,
+  "last_summary_signature": [
+    [
+      "cupraeracerdiecasttoycar37250blue",
+      "datsun620diecasttoycarpurple",
+      "fiat-beast-red",
+      "premiumtoyotasortscarcollectorsetwhite"
+    ],
+    [
+      "2026cadillaccelestiqdiecastcarhwevcollectiondarkgreen",
+      "22fordmaverickcustompersonnalisediecastcarmaroon",
+      "76chevychevettediecasttoycar76250lightgreen",
+      "96chevroletimpalassdiecasttoycar242250metallicgreen",
+      "mazdarx3hwcompactkingsseriesdiecastmodelturquoise",
+      "premiumformula1toycarssetof2164scaleatlassianwilliamsracingracecarsfeaturing55carlossainz23alexanderalbon",
+      "toonedvolkswagengolfmk1diecastcar172250yelllow"
+    ]
+  ]
 }
