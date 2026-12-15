@@ -1,0 +1,61 @@
+
+name: Test FirstCry Connection
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-firstcry:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4 pyyaml
+
+      - name: Test FirstCry
+        working-directory: hotwheels-monitor
+        run: |
+          python - <<'PY'
+          import requests
+          import yaml
+          from bs4 import BeautifulSoup
+
+          with open("config.yaml") as f:
+              config = yaml.safe_load(f)
+
+          product = config["products"][0]
+
+          urls = [
+              "https://www.firstcry.com/hotwheels/5/0/113",
+              product["url"]
+          ]
+
+          for url in urls:
+              print("\nChecking:", url)
+
+              try:
+                  r = requests.get(
+                      url,
+                      headers={"User-Agent": "Mozilla/5.0"},
+                      cookies={"FC_PINCODE": "110034"},
+                      timeout=30
+                  )
+
+                  soup = BeautifulSoup(r.text, "html.parser")
+                  print("HTTP Status:", r.status_code)
+                  print("Final URL:", r.url)
+                  print("Page size:", len(r.content))
+                  print("Page title:", soup.title.get_text(strip=True) if soup.title else "Missing")
+                  print("Product links:", len(soup.select('a[href*="/product-detail"]')))
+                  print("Structured data:", len(soup.select('script[type="application/ld+json"]')))
+                  print("Page preview:", soup.get_text(" ", strip=True)[:3000])
+
+              except Exception as e:
+                  print("Error:", str(e))
+          PY
