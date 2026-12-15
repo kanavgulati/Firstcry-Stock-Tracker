@@ -1,5 +1,5 @@
 
-name: test-browser.yml
+name: Test FirstCry Browser
 
 on:
   workflow_dispatch:
