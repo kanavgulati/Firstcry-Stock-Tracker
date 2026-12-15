@@ -129,7 +129,19 @@ jobs:
                       ))
                       print("Value:", field.input_value())
 
+              
+              print("\n=== PRICE CONTAINER ===")
+
+              for el in page.get_by_text(
+                  "MRP:", exact=True
+              ).all():
+                  if el.is_visible():
+                      print(el.evaluate(
+                          "(e) => e.parentElement.parentElement.parentElement.outerHTML"
+                      )[:12000])
+
               browser.close()
+
 
           PY
 
