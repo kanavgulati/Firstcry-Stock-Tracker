@@ -30,7 +30,29 @@ def pid(url):
     return m.group(1) if m else None
 
 def eligible(title):
-    return bool(re.search(r'\b(?:'+BRANDS+r')\b',title,re.I)) and not re.search(r'\b(?:monster trucks?|combo|bundle|assorted|assortment|random|mystery|track set|color may vary|colour may vary|pack of|\d+[ -]pack|multipack|multi-pack)\b',title,re.I)
+    if not re.search(r'\b(?:'+BRANDS+r')\b',title,re.I): return False
+    if re.search(r'\b(?:monster trucks?|combo|bundle|assorted|assortment|random|mystery|track set|color may vary|colour may vary|style may vary)\b',title,re.I): return False
+    if re.search(r'\b(?:pack of|\d+[ -]pack|multipack|multi-pack)\b',title,re.I):
+        # Only explicitly named licensed collections, not generic mixed packs.
+        return bool(re.search(r'\b(?:ferrari|porsche|nissan|bmw|lamborghini|mclaren|toyota|ford|honda|mercedes|audi|pagani|bugatti)\s+(?:\d+[ -]pack|pack of|multipack|multi-pack)\b',title,re.I))
+    return True
+
+QUARANTINE_RECHECK=86400
+
+def quarantine_url(state, url, destination):
+    key=pid(url)
+    if key:
+        state.setdefault('url_quarantine',{})[key]={'url':url,'destination':destination,'checked':time.time()}
+
+def queue_allowed(key,item,quarantine,found,now):
+    url=item.get('url','')
+    if not valid_product_url(url): return False
+    bad=quarantine.get(pid(url))
+    if not bad: return True
+    # A fresh category link may rehabilitate an ID, but repeated identical
+    # redirects must not consume every scan. Group aliases are not blacklisted.
+    fresh=found.get(key,{}).get('url')==url and pid(url)==key
+    return bool(fresh and (url!=bad['url'] or now-bad['checked']>=QUARANTINE_RECHECK))
 
 def visible(loc): return [x for x in loc.all() if x.is_visible()]
 def save(state):
@@ -84,7 +106,7 @@ def variants(page):
     result = {}
     for row in rows:
         m = re.search(r'/([0-9]+)a\.(?:webp|jpg|png)', row['src'] or '', re.I)
-        if m and row['title']:
+        if m and row['title'] and re.search(r'\bhot\s*wheels?\b',row['title'],re.I):
             row['photo'] = urljoin(page.url,row['src'])
             result[m.group(1)] = row
     return result
@@ -255,7 +277,8 @@ def main():
         state['legacy_history_v6']=json.loads(json.dumps(history))
         for record in history.values(): record['latest_result']='unconfirmed'
         state['variant_v7_migrated']=True
-    listings.update({k:v for k,v in catalog.items() if k not in listings})
+    quarantine=state.setdefault('url_quarantine',{})
+    listings.update({k:v for k,v in catalog.items() if k not in listings and valid_product_url(v.get('url',''))})
     listings.update(WATCHLIST)
     # Quarantine legacy unrelated URLs without deleting stock history.
     for k,item in list(listings.items()):
@@ -267,13 +290,13 @@ def main():
             item['url']=''
             if k in history: history[k]['latest_result']='unconfirmed'
     save(state)
-    logging.info('Tracker version: variant v7.4 (1 worker)')
-    seen=set(); attempted=0; available=0; sold_out=0; unknown=0; excluded=0; failures=0; likely=0
+    logging.info('Tracker version: variant v7.5 (1 worker)')
+    seen=set(); attempted=0; available=0; sold_out=0; unknown=0; excluded=0; failures=0; likely=0; invalid=0
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True)
         page=browser.new_page(viewport={'width':1440,'height':1000})
         blocked=False
-        new_ids=set()
+        new_ids=set(); found={}
         try:
             found=discover(page)
             new_ids=set(found)-set(listings)
@@ -304,6 +327,7 @@ def main():
             return tier,last
         buckets={i:[] for i in range(6)}
         for k in sorted(listings,key=rank):
+            if not queue_allowed(k,listings[k],quarantine,found,now): continue
             tier,last=rank(k)
             if tier==5 and now-last<86400: continue
             buckets[tier].append(k)
@@ -318,6 +342,7 @@ def main():
             if blocked or time.monotonic()>=deadline: break
             group=memberships.get(key,key)
             if group in seen or key in seen: continue
+            if not queue_allowed(key,listings[key],quarantine,found,time.time()): continue
             attempted+=1
             try:
                 response=page.goto(listings[key]['url'],wait_until='domcontentloaded',timeout=30000)
@@ -325,11 +350,21 @@ def main():
                 if status in (403,429): raise AccessRejected(f'HTTP {status}')
                 if status is None or status>=500 or status==408: raise TechnicalFailure(f'HTTP {status}')
                 if status!=200 or not valid_product_url(page.url):
-                    logging.info('Listing %s rejected HTTP %s URL %s requested=%s',key,status,page.url,listings[key]['url']); unknown+=1; continue
+                    requested=listings[key]['url']
+                    logging.info('Listing %s rejected HTTP %s URL %s requested=%s',key,status,page.url,requested)
+                    if status==200 and urlparse(page.url).hostname=='www.firstcry.com' and pid(page.url) and not valid_product_url(page.url):
+                        quarantine_url(state,requested,page.url); invalid+=1; failures=0
+                    else: unknown+=1
+                    continue
+                quarantine.pop(pid(listings[key]['url']),None)
                 page.wait_for_timeout(1200)
                 pin_ok=set_pin(page)
                 if not valid_product_url(page.url):
-                    logging.warning('Listing %s redirected after PIN: %s',key,page.url); unknown+=1; continue
+                    logging.warning('Listing %s redirected after PIN: %s',key,page.url)
+                    if urlparse(page.url).hostname=='www.firstcry.com' and pid(page.url):
+                        quarantine_url(state,listings[key]['url'],page.url); invalid+=1
+                    else: unknown+=1
+                    continue
                 rows=variants(page)
                 if not rows:
                     # Allow a short additional wait for late-rendered thumbnails.
@@ -398,6 +433,9 @@ def main():
                                 loc.first.click(timeout=3000)
                                 page.wait_for_timeout(700)
                             result=verify_selected(page,vid,row)
+                            if not result and time.monotonic()+6<deadline and norm(heading(page))==norm(row['title']) and not variants(page).get(vid,{}).get('active'):
+                                page.locator(f'.scrolling-wrapper .card-div img[src*="/{vid}a."]').first.click(timeout=1000)
+                                result=verify_selected(page,vid,row)
                         except Exception as e: logging.info('%s selection failed: %s',vid,type(e).__name__)
                     if not result:
                         old['latest_result']='unconfirmed'; unknown+=1
@@ -423,6 +461,7 @@ def main():
                 save(state)
                 if not blocked: time.sleep(2)
         browser.close()
+    logging.info('Unrelated redirects quarantined this run: %d; total quarantined URL IDs: %d',invalid,len(quarantine))
     logging.info('Likely out of stock (PIN unconfirmed): %d',likely)
     logging.info('Coverage: %d page attempts; %d available, %d out of stock, %d unconfirmed products; %d excluded by name filter',attempted,available,sold_out,unknown,excluded)
     summary,signature=stock_summary(state)
