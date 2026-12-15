@@ -1,0 +1,46 @@
+
+name: Smart Hot Wheels Monitor
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smart-hotwheels-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install requests playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Run Smart Monitor
+        working-directory: hotwheels-monitor
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -u smart_monitor.py
+
+      - name: Save discovered products
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: discovered-hotwheels
+          path: hotwheels-monitor/discovered_products.json
+          if-no-files-found: warn
