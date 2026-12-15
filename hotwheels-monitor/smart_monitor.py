@@ -19,7 +19,12 @@ WATCHLIST = {
 PRIORITY = r'nissan|skyline|gt[ -]?r|porsche|porshe|porche|bmw|pagani|ferrari|ferarri|lamborghini|lamborgini|mclaren|bugatti|koenigsegg|mercedes|supra|nsx'
 WATCH_TERMS = {'25045161': ('nissan','skyline','black'), '25045656': ('porsche','911','gt3','cyan'), '25045642': ('mclaren','f1','blue')}
 logging.basicConfig(level=logging.INFO, format='%(levelname)s %(message)s')
-def norm(s): return re.sub(r'[^a-z0-9]', '', s.lower())
+def norm(s): return re.sub(r'[^a-z0-9]', '', re.sub(r'&', ' and ', s.lower()))
+
+def valid_product_url(url):
+    u=urlparse(url)
+    return u.scheme=='https' and u.hostname=='www.firstcry.com' and u.path.lower().startswith('/hot-wheels/') and bool(pid(url))
+
 def pid(url):
     m = re.search(r'/(\d+)/product-detail', urlparse(url).path)
     return m.group(1) if m else None
@@ -163,7 +168,8 @@ def standalone(page,key):
     if not matched:
         logging.info('%s standalone metadata mismatch: heading=%r candidates=%r URL=%s',key,actual,candidates[:5],page.url); return None
     cart,notify,pin_ok,delivery=purchase_state(page)
-    if pin_ok and notify and not cart: return dict(status='out_of_stock',title=actual)
+    if notify and not cart:
+        return dict(status='out_of_stock' if pin_ok else 'likely_out_of_stock',title=actual)
     if not (cart and not notify and pin_ok and delivery):
         logging.info('Standalone %s stock unconfirmed: heading=%r cart=%s notify=%s pin=%s delivery=%r URL=%s',key,actual,cart,notify,pin_ok,delivery,page.url); return None
     prices=visible(page.locator('.mProdprice .prod-price[data-price]'))
@@ -221,7 +227,7 @@ def stock_summary(state):
         if not group: lines.append('None')
         for i, (title, confirmed, url) in enumerate(sorted(group.values(), key=lambda x:x[0].casefold()), 1):
             name = html.escape(title)
-            if urlparse(url).hostname == 'www.firstcry.com' and urlparse(url).scheme == 'https':
+            if valid_product_url(url):
                 name = f'<a href="{html.escape(url, quote=True)}">{name}</a>'
             stamp = datetime.fromtimestamp(confirmed, timezone(timedelta(hours=5, minutes=30))).strftime('%d %b %H:%M IST') if confirmed else 'time unknown'
             line = f'{i}. {name} — {stamp}'
@@ -251,9 +257,18 @@ def main():
         state['variant_v7_migrated']=True
     listings.update({k:v for k,v in catalog.items() if k not in listings})
     listings.update(WATCHLIST)
+    # Quarantine legacy unrelated URLs without deleting stock history.
+    for k,item in list(listings.items()):
+        if not valid_product_url(item.get('url','')):
+            logging.warning('Quarantined unrelated listing %s URL=%s',k,item.get('url'))
+            del listings[k]
+    for k,item in catalog.items():
+        if not valid_product_url(item.get('url','')):
+            item['url']=''
+            if k in history: history[k]['latest_result']='unconfirmed'
     save(state)
-    logging.info('Tracker version: variant v7.3 (1 worker)')
-    seen=set(); attempted=0; available=0; sold_out=0; unknown=0; excluded=0; failures=0
+    logging.info('Tracker version: variant v7.4 (1 worker)')
+    seen=set(); attempted=0; available=0; sold_out=0; unknown=0; excluded=0; failures=0; likely=0
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True)
         page=browser.new_page(viewport={'width':1440,'height':1000})
@@ -309,10 +324,12 @@ def main():
                 status=response.status if response else None
                 if status in (403,429): raise AccessRejected(f'HTTP {status}')
                 if status is None or status>=500 or status==408: raise TechnicalFailure(f'HTTP {status}')
-                if status!=200 or urlparse(page.url).hostname!='www.firstcry.com' or not pid(page.url):
-                    logging.info('Listing %s unconfirmed HTTP %s URL %s',key,status,page.url); continue
+                if status!=200 or not valid_product_url(page.url):
+                    logging.info('Listing %s rejected HTTP %s URL %s requested=%s',key,status,page.url,listings[key]['url']); unknown+=1; continue
                 page.wait_for_timeout(1200)
                 pin_ok=set_pin(page)
+                if not valid_product_url(page.url):
+                    logging.warning('Listing %s redirected after PIN: %s',key,page.url); unknown+=1; continue
                 rows=variants(page)
                 if not rows:
                     # Allow a short additional wait for late-rendered thumbnails.
@@ -333,6 +350,10 @@ def main():
                     if old.get('title') and norm(old['title'])!=norm(result['title']): old.clear()
                     old.update(title=result['title'],checked=time.time(),latest_result=result['status'])
                     catalog[key]={'title':result['title'],'url':page.url.split('?')[0]}
+                    if result['status']=='likely_out_of_stock':
+                        likely+=1
+                        logging.info('Standalone %s LIKELY OUT OF STOCK (PIN unconfirmed) %s',key,result['title'])
+                        failures=0; continue
                     if result['status']=='out_of_stock':
                         old.update(status='out_of_stock',notified=False); sold_out+=1
                     else:
@@ -402,6 +423,7 @@ def main():
                 save(state)
                 if not blocked: time.sleep(2)
         browser.close()
+    logging.info('Likely out of stock (PIN unconfirmed): %d',likely)
     logging.info('Coverage: %d page attempts; %d available, %d out of stock, %d unconfirmed products; %d excluded by name filter',attempted,available,sold_out,unknown,excluded)
     summary,signature=stock_summary(state)
     if state.get('summary_alert_pending') or time.time()-state.get('last_summary_sent',0)>=SUMMARY_INTERVAL:
