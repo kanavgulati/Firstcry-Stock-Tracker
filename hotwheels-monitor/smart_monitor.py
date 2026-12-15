@@ -1,4 +1,5 @@
-import os, re, json, time, logging
+import os, re, json, time, logging, html
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 import requests
@@ -111,10 +112,11 @@ def inspect(page,key,item):
     except Exception: logging.info('Product photo unavailable for %s', key)
     return {'status':'available','title':actual,'price':price,'delivery':delivery,'photo':photo}
 
-def send(message, photo=None, buy_url=None):
+def send(message, photo=None, buy_url=None, parse_mode=None):
     try:
         base = 'https://api.telegram.org/bot'+os.environ['TELEGRAM_BOT_TOKEN']+'/'
         payload = {'chat_id':os.environ['TELEGRAM_CHAT_ID']}
+        if parse_mode: payload['parse_mode'] = parse_mode
         if buy_url:
             payload['reply_markup'] = {'inline_keyboard': [[{'text':'Buy Now — FirstCry','url':buy_url}]]}
         if photo and len(message) <= 1000:
@@ -134,23 +136,39 @@ SUMMARY_TTL = 20 * 60
 SUMMARY_INTERVAL = 30 * 60
 
 def stock_summary(state):
-    names = {}
+    groups = ({}, {})
+    now = time.time()
     for key, record in state.get('history', {}).items():
         if record.get('status') != 'available': continue
-        if time.time() - record.get('confirmed', 0) > SUMMARY_TTL: continue
-        title = record.get('title') or state.get('catalog', {}).get(key, {}).get('title')
+        item = state.get('catalog', {}).get(key, {})
+        title = record.get('title') or item.get('title')
         if not title: continue
         title = re.sub(r'^hot wheels\s+', '', title, flags=re.I).strip()
-        # Known duplicate Fiat listing spellings.
-        duplicate_key = 'fiat-beast-red' if re.search(r'fiat beast of (?:turn|turin|rurin)', title, re.I) and re.search(r'\bred\b', title, re.I) else norm(title)
-        names.setdefault(duplicate_key, title)
-    ordered = sorted(names.values(), key=str.casefold)
-    message = f"🏁 CONFIRMED IN STOCK WITHIN 20 MIN ({len(ordered)})\n\n" + "\n".join(f"{i}. {name}" for i, name in enumerate(ordered, 1))
-    message += "\n\nOnly recently confirmed cars are shown. Unconfirmed stock expires after 20 minutes; checkout is not verified."
-    # Telegram messages are limited to 4096 characters.
-    if len(message) > 4000:
-        message = message[:3900].rsplit('\n', 1)[0] + '\n… More cars tracked; list truncated.'
-    return message
+        confirmed = record.get('confirmed', 0) or 0
+        fresh = confirmed > 0 and now-confirmed <= SUMMARY_TTL and record.get('latest_result') == 'available'
+        duplicate = 'fiat-beast-red' if re.search(r'fiat beast of (?:turn|turin|rurin)', title, re.I) and re.search(r'\bred\b', title, re.I) else norm(title)
+        group = groups[0 if fresh else 1]
+        if duplicate not in group or confirmed > group[duplicate][1]:
+            group[duplicate] = (title, confirmed, item.get('url', ''))
+    for key in groups[0]: groups[1].pop(key, None)
+    lines = []
+    signature = []
+    for heading, group in zip(('🟢 RECENTLY VERIFIED IN STOCK', '🟡 PREVIOUSLY AVAILABLE — UNCONFIRMED'), groups):
+        lines.append(f'<b>{heading} ({len(group)})</b>')
+        if not group: lines.append('None')
+        for i, (title, confirmed, url) in enumerate(sorted(group.values(), key=lambda x:x[0].casefold()), 1):
+            name = html.escape(title)
+            if urlparse(url).hostname == 'www.firstcry.com' and urlparse(url).scheme == 'https':
+                name = f'<a href="{html.escape(url, quote=True)}">{name}</a>'
+            stamp = datetime.fromtimestamp(confirmed, timezone(timedelta(hours=5, minutes=30))).strftime('%d %b %H:%M IST') if confirmed else 'time unknown'
+            line = f'{i}. {name} — {stamp}'
+            if sum(len(x)+1 for x in lines)+len(line)>3500:
+                lines.append('… Additional entries omitted.'); break
+            lines.append(line)
+        lines.append('')
+        signature.append(sorted(group.keys()))
+    lines.append('Product page stock only; checkout not verified. Recent = within 20 minutes, with no subsequent unconfirmed check.')
+    return '\n'.join(lines), signature
 
 def main():
     state=json.loads(STATE.read_text()) if STATE.exists() else {}
@@ -180,6 +198,7 @@ def main():
         while priority or general:
             keys.extend(priority[:3]); del priority[:3]
             keys.extend(general[:1]); del general[:1]
+        logging.info('Tracker version: linked stock summary v2')
         logging.info('Pinned watchlist: %s', ', '.join(WATCHLIST))
         start=time.monotonic()
         for key in keys:
@@ -190,6 +209,7 @@ def main():
             except Exception as e: logging.warning('%s: %s',key,type(e).__name__); result=None
             finally: page.close()
             old['checked']=time.time()
+            old['latest_result']=result['status'] if result else 'unconfirmed'
             logging.info('%s%s %s', 'WATCHLIST ' if key in WATCHLIST else '',key,result or 'unconfirmed')
             if result and result['status']=='out_of_stock':
                 if old.get('status') == 'available': state['summary_pending']=True
@@ -204,11 +224,11 @@ def main():
                         old['notified']=True
                         state['summary_pending']=True
             save(state); time.sleep(1)
-        summary=stock_summary(state)
-        if (state.get('summary_pending') or summary != state.get('last_summary_text') or time.time()-state.get('last_summary_sent',0)>=SUMMARY_INTERVAL):
-            if send(summary):
+        summary, signature=stock_summary(state)
+        if (state.get('summary_pending') or signature != state.get('last_summary_signature') or time.time()-state.get('last_summary_sent',0)>=SUMMARY_INTERVAL):
+            if send(summary, parse_mode="HTML"):
                 state['summary_pending']=False
-                state['last_summary_text']=summary
+                state['last_summary_signature']=signature
                 state['last_summary_sent']=time.time()
                 save(state)
         browser.close()
