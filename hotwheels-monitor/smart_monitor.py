@@ -130,17 +130,23 @@ def send(message, photo=None, buy_url=None):
         return r.status_code==200 and r.json().get('ok') is True
     except Exception: logging.warning('Telegram send failed'); return False
 
+SUMMARY_TTL = 20 * 60
+SUMMARY_INTERVAL = 30 * 60
+
 def stock_summary(state):
     names = {}
     for key, record in state.get('history', {}).items():
         if record.get('status') != 'available': continue
+        if time.time() - record.get('confirmed', 0) > SUMMARY_TTL: continue
         title = record.get('title') or state.get('catalog', {}).get(key, {}).get('title')
         if not title: continue
         title = re.sub(r'^hot wheels\s+', '', title, flags=re.I).strip()
-        names.setdefault(norm(title), title)
+        # Known duplicate Fiat listing spellings.
+        duplicate_key = 'fiat-beast-red' if re.search(r'fiat beast of (?:turn|turin|rurin)', title, re.I) and re.search(r'\bred\b', title, re.I) else norm(title)
+        names.setdefault(duplicate_key, title)
     ordered = sorted(names.values(), key=str.casefold)
-    message = f"🏁 LAST CONFIRMED IN STOCK ({len(ordered)})\n\n" + "\n".join(f"{i}. {name}" for i, name in enumerate(ordered, 1))
-    message += "\n\nAvailability may have changed since the last successful check."
+    message = f"🏁 CONFIRMED IN STOCK WITHIN 20 MIN ({len(ordered)})\n\n" + "\n".join(f"{i}. {name}" for i, name in enumerate(ordered, 1))
+    message += "\n\nOnly recently confirmed cars are shown. Unconfirmed stock expires after 20 minutes; checkout is not verified."
     # Telegram messages are limited to 4096 characters.
     if len(message) > 4000:
         message = message[:3900].rsplit('\n', 1)[0] + '\n… More cars tracked; list truncated.'
@@ -165,6 +171,12 @@ def main():
         priority.sort(key=lambda k:history.get(k,{}).get('checked',0))
         general.sort(key=lambda k:history.get(k,{}).get('checked',0))
         keys=list(WATCHLIST)
+        # Recheck recently available and older last-known available cars first,
+        # but cap this queue so discovery checks still get time.
+        recheck=sorted((k for k in catalog if k not in WATCHLIST and history.get(k,{}).get('status')=='available'), key=lambda k:history[k].get('checked',0))[:8]
+        keys.extend(recheck)
+        priority=[k for k in priority if k not in recheck]
+        general=[k for k in general if k not in recheck]
         while priority or general:
             keys.extend(priority[:3]); del priority[:3]
             keys.extend(general[:1]); del general[:1]
@@ -180,6 +192,7 @@ def main():
             old['checked']=time.time()
             logging.info('%s%s %s', 'WATCHLIST ' if key in WATCHLIST else '',key,result or 'unconfirmed')
             if result and result['status']=='out_of_stock':
+                if old.get('status') == 'available': state['summary_pending']=True
                 old.update(status='out_of_stock',notified=False)
             elif result and result['status']=='available':
                 event='RESTOCK' if old.get('status')=='out_of_stock' else 'AVAILABLE'
@@ -191,9 +204,12 @@ def main():
                         old['notified']=True
                         state['summary_pending']=True
             save(state); time.sleep(1)
-        if state.get('summary_pending'):
-            if send(stock_summary(state)):
+        summary=stock_summary(state)
+        if (state.get('summary_pending') or summary != state.get('last_summary_text') or time.time()-state.get('last_summary_sent',0)>=SUMMARY_INTERVAL):
+            if send(summary):
                 state['summary_pending']=False
+                state['last_summary_text']=summary
+                state['last_summary_sent']=time.time()
                 save(state)
         browser.close()
 if __name__=='__main__': main()
