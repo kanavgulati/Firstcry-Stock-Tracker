@@ -34,6 +34,9 @@ def save(state):
 class AccessRejected(Exception):
     pass
 
+class TechnicalFailure(Exception):
+    pass
+
 def discover(page):
     found={}
     raw=set()
@@ -76,6 +79,8 @@ def inspect(page,key,item):
     status = response.status if response else None
     if status in (403, 429):
         raise AccessRejected(f'HTTP {status}; final URL={page.url.split(chr(63))[0]}')
+    if status is None or status >= 500 or status == 408:
+        raise TechnicalFailure(f'HTTP {status}; final URL={page.url.split(chr(63))[0]}')
     if status != 200:
         return unconfirmed(key, f'HTTP {status}; final URL={page.url.split(chr(63))[0]}')
     if pid(page.url)!=key:
@@ -208,18 +213,23 @@ def scan_worker(tasks, results, deadline):
                 while time.monotonic()<deadline:
                     try: key,item=tasks.get_nowait()
                     except Empty: break
+                    technical_failure = False
                     try: result=inspect(page,key,item)
                     except AccessRejected as e:
                         logging.warning('%s: %s; ending scan', key, e)
                         results.put((key,None,time.time()))
                         break
+                    except TechnicalFailure as e:
+                        logging.warning('%s technical failure: %s',key,e); result=None
+                        technical_failure = True
                     except Exception as e:
                         logging.warning('%s check failed: %s',key,type(e).__name__); result=None
+                        technical_failure = True
                         if page.is_closed(): page=context.new_page()
                     results.put((key,result,time.time()))
-                    failures = failures + 1 if result is None else 0
-                    if failures >= 8:
-                        logging.warning('Eight consecutive unconfirmed checks; ending scan to avoid excessive requests')
+                    failures = failures + 1 if technical_failure else 0
+                    if failures >= 5:
+                        logging.warning('Five consecutive technical failures; ending scan')
                         break
                     time.sleep(2)
             finally: browser.close()
@@ -260,7 +270,7 @@ def main():
         while priority or general:
             keys.extend(priority[:3]); del priority[:3]
             keys.extend(general[:1]); del general[:1]
-        logging.info('Tracker version: conservative v6 (1 worker)')
+        logging.info('Tracker version: conservative v6.1 (1 worker)')
         logging.info('Pinned watchlist: %s', ', '.join(WATCHLIST))
         tasks, results=Queue(), Queue()
         for key in keys: tasks.put((key,catalog[key]))
