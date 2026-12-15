@@ -1,31 +1,87 @@
 
-name: Test Telegram Notification
+name: Test FirstCry Connection
 
 on:
   workflow_dispatch:
 
 jobs:
-  test-telegram:
+  test-firstcry:
     runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: hotwheels-monitor
+    timeout-minutes: 5
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
-        run: pip install requests pyyaml beautifulsoup4 python-dotenv
+      - name: Install browser
+        run: |
+          pip install playwright pyyaml
+          python -m playwright install --with-deps chromium
 
-      - name: Test Telegram
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python monitor.py --test
+      - name: Test FirstCry Browser
+        working-directory: hotwheels-monitor
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import yaml
+
+          with open("config.yaml") as f:
+              config = yaml.safe_load(f)
+
+          url = config["products"][0]["url"]
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch(headless=True)
+              page = browser.new_page(
+                  viewport={"width": 1440, "height": 1000}
+              )
+
+              response = page.goto(
+                  url,
+                  wait_until="domcontentloaded",
+                  timeout=60000
+              )
+
+              page.wait_for_timeout(5000)
+
+              print("HTTP status:", response.status)
+              print("Final URL:", page.url)
+              print("Page title:", page.title())
+
+              print("\n=== VISIBLE PAGE TEXT ===")
+              print(page.locator("body").inner_text()[:15000])
+
+              pin = page.locator("#tatpin")
+
+              if pin.count() and pin.first.is_visible():
+                  pin.first.fill("110034")
+                  check = page.locator(
+                      "#pincode .check_txt"
+                  )
+
+                  if check.count() and check.first.is_visible():
+                      check.first.click()
+                      page.wait_for_timeout(5000)
+
+                      print("\n=== AFTER PINCODE CHECK ===")
+                      print(page.locator("body").inner_text()[:15000])
+              else:
+                  print("Delivery PIN field not visible")
+
+              page.screenshot(
+                  path="firstcry-test.png",
+                  full_page=True
+              )
+
+              browser.close()
+          PY
+
+      - name: Save screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firstcry-browser-test
+          path: hotwheels-monitor/firstcry-test.png
