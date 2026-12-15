@@ -49,10 +49,10 @@ def queue_allowed(key,item,quarantine,found,now):
     if not valid_product_url(url): return False
     bad=quarantine.get(pid(url))
     if not bad: return True
-    # A fresh category link may rehabilitate an ID, but repeated identical
-    # redirects must not consume every scan. Group aliases are not blacklisted.
+    # Quarantine the actual URL product ID, not its mutable slug.
+    # Only a fresh category discovery after the cooldown can retry it.
     fresh=found.get(key,{}).get('url')==url and pid(url)==key
-    return bool(fresh and (url!=bad['url'] or now-bad['checked']>=QUARANTINE_RECHECK))
+    return bool(fresh and now-bad['checked']>=QUARANTINE_RECHECK)
 
 def visible(loc): return [x for x in loc.all() if x.is_visible()]
 def save(state):
@@ -290,7 +290,7 @@ def main():
             item['url']=''
             if k in history: history[k]['latest_result']='unconfirmed'
     save(state)
-    logging.info('Tracker version: variant v7.5 (1 worker)')
+    logging.info('Tracker version: variant v7.6 (1 worker)')
     seen=set(); attempted=0; available=0; sold_out=0; unknown=0; excluded=0; failures=0; likely=0; invalid=0
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True)
