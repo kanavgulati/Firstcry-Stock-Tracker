@@ -84,13 +84,67 @@ def inspect(page,key,item):
     if not pin_ok or not delivery: return None
     prices=visible(page.locator('.mProdprice .prod-price[data-price]'))
     price=prices[0].get_attribute('data-price') if prices else 'Not available'
-    return {'status':'available','title':actual,'price':price,'delivery':delivery}
-
-def send(message):
+    # Use only product-specific structured image metadata with matching SKU and name.
+    photo = None
     try:
-        r=requests.post('https://api.telegram.org/bot'+os.environ['TELEGRAM_BOT_TOKEN']+'/sendMessage',json={'chat_id':os.environ['TELEGRAM_CHAT_ID'],'text':message,'disable_web_page_preview':True},timeout=15)
+        for raw in page.locator('script[type="application/ld+json"]').all_text_contents():
+            try: data = json.loads(raw)
+            except (ValueError, TypeError): continue
+            stack = [data]
+            while stack:
+                node = stack.pop()
+                if isinstance(node, list): stack.extend(node); continue
+                if not isinstance(node, dict): continue
+                stack.extend(v for v in node.values() if isinstance(v, (dict, list)))
+                if 'Product' not in node.get('@type', []): continue
+                identity = str(node.get('sku', '')) == key or pid(str(node.get('url', ''))) == key
+                if not identity or norm(str(node.get('name', ''))) != norm(actual): continue
+                images = node.get('image', [])
+                if not isinstance(images, list): images = [images]
+                for candidate in images:
+                    if isinstance(candidate, dict): candidate = candidate.get('url') or candidate.get('contentUrl')
+                    if not isinstance(candidate, str): continue
+                    candidate = urljoin(page.url, candidate)
+                    if urlparse(candidate).scheme == 'https': photo = candidate; break
+                if photo: break
+            if photo: break
+    except Exception: logging.info('Product photo unavailable for %s', key)
+    return {'status':'available','title':actual,'price':price,'delivery':delivery,'photo':photo}
+
+def send(message, photo=None, buy_url=None):
+    try:
+        base = 'https://api.telegram.org/bot'+os.environ['TELEGRAM_BOT_TOKEN']+'/'
+        payload = {'chat_id':os.environ['TELEGRAM_CHAT_ID']}
+        if buy_url:
+            payload['reply_markup'] = {'inline_keyboard': [[{'text':'Buy Now — FirstCry','url':buy_url}]]}
+        if photo and len(message) <= 1000:
+            try:
+                r = requests.post(base+'sendPhoto', json={**payload,'photo':photo,'caption':message},timeout=15)
+                if r.status_code==200 and r.json().get('ok') is True: return True
+                logging.info('Photo rejected; sending text alert')
+            except requests.RequestException:
+                logging.warning('Photo delivery uncertain; attempting text fallback')
+            except ValueError:
+                logging.warning('Photo response invalid; attempting text fallback')
+        r=requests.post(base+'sendMessage',json={**payload,'text':message,'disable_web_page_preview':True},timeout=15)
         return r.status_code==200 and r.json().get('ok') is True
     except Exception: logging.warning('Telegram send failed'); return False
+
+def stock_summary(state):
+    names = {}
+    for key, record in state.get('history', {}).items():
+        if record.get('status') != 'available': continue
+        title = record.get('title') or state.get('catalog', {}).get(key, {}).get('title')
+        if not title: continue
+        title = re.sub(r'^hot wheels\s+', '', title, flags=re.I).strip()
+        names.setdefault(norm(title), title)
+    ordered = sorted(names.values(), key=str.casefold)
+    message = f"🏁 LAST CONFIRMED IN STOCK ({len(ordered)})\n\n" + "\n".join(f"{i}. {name}" for i, name in enumerate(ordered, 1))
+    message += "\n\nAvailability may have changed since the last successful check."
+    # Telegram messages are limited to 4096 characters.
+    if len(message) > 4000:
+        message = message[:3900].rsplit('\n', 1)[0] + '\n… More cars tracked; list truncated.'
+    return message
 
 def main():
     state=json.loads(STATE.read_text()) if STATE.exists() else {}
@@ -125,11 +179,21 @@ def main():
             finally: page.close()
             old['checked']=time.time()
             logging.info('%s%s %s', 'WATCHLIST ' if key in WATCHLIST else '',key,result or 'unconfirmed')
-            if result and result['status']=='out_of_stock': old.update(status='out_of_stock',notified=False)
-            elif result and result['status']=='available' and not old.get('notified'):
+            if result and result['status']=='out_of_stock':
+                old.update(status='out_of_stock',notified=False)
+            elif result and result['status']=='available':
                 event='RESTOCK' if old.get('status')=='out_of_stock' else 'AVAILABLE'
-                message=f"HOT WHEELS — {event}\n{result['title']}\nFirstCry | Rs. {result['price']}\nPIN {PIN}: {result['delivery']}\nProduct page availability; checkout not verified.\n{item['url']}"
-                if send(message): old.update(status='available',notified=True)
+                old.update(status='available',title=result['title'],confirmed=time.time())
+                if not old.get('notified'):
+                    priority_label = 'PRIORITY CAR' if key in WATCHLIST or re.search(r'\b(?:'+PRIORITY+r')\b', result['title'], re.I) else 'HOT WHEELS'
+                    message=f"🚨 {priority_label} — {event}\n\n🏎️ {result['title']}\n💰 ₹{result['price']}\n📦 {result['delivery']}\n🛒 FirstCry | PIN {PIN}\n\nProduct page availability; checkout not verified."
+                    if send(message, photo=result.get('photo'), buy_url=item['url']):
+                        old['notified']=True
+                        state['summary_pending']=True
             save(state); time.sleep(1)
+        if state.get('summary_pending'):
+            if send(stock_summary(state)):
+                state['summary_pending']=False
+                save(state)
         browser.close()
 if __name__=='__main__': main()
