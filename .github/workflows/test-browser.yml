@@ -32,7 +32,7 @@ jobs:
           with open("config.yaml") as f:
               config = yaml.safe_load(f)
 
-          product = config["products"][0]
+          product = config["products"][1]
           pincode = str(product["pincode"])
 
           with sync_playwright() as p:
