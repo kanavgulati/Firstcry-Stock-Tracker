@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 PIN = '110034'
 CATEGORY = 'https://www.firstcry.com/hotwheels/5/0/113'
 STATE = Path(__file__).with_name('smart_state.json')
-BRANDS = r'nissan|skyline|gt[ -]?r|porsche|bmw|pagani|ferrari|lamborghini|mclaren|mercedes|audi|toyota|honda|mazda|bugatti|koenigsegg|ford|aston martin|chevrolet|chevy|dodge|pontiac|cadillac|buick|plymouth|volkswagen|vw|subaru|mitsubishi|lotus|jaguar|land rover|range rover|jeep|renault|peugeot|fiat|alfa romeo|maserati|volvo|tesla|hyundai|kia|acura|lexus|datsun|lancia|mini cooper|gmc|ram|bentley|rolls royce|rimac|mcmurtry|polestar|rivian|holden|suzuki|isuzu|delorean|hummer|mercury|lincoln|chrysler|saleen|shelby|corvette|mustang|camaro|viper|nsx|supra|amg|mercedes[ -]benz|aston[ -]martin|rolls[ -]royce|mclaren|mc[ -]murtry|koenigsegg|koenigseg|lamborgini|porshe|porche|ferarri|ferrari|nismo|skoda|cupra|opel|vauxhall|saab|triumph|abarth|alpine|citroen|citroën|proton|perodua|tata|mahindra|lucid|hennessey|ssc|vector|de tomaso|detomaso|pininfarina|gordon murray|brabham|williams racing|red bull racing|haas f1|racing bulls|kick sauber'
+BRANDS = r'dino 206|nissan|skyline|gt[ -]?r|porsche|bmw|pagani|ferrari|lamborghini|mclaren|mercedes|audi|toyota|honda|mazda|bugatti|koenigsegg|ford|aston martin|chevrolet|chevy|dodge|pontiac|cadillac|buick|plymouth|volkswagen|vw|subaru|mitsubishi|lotus|jaguar|land rover|range rover|jeep|renault|peugeot|fiat|alfa romeo|maserati|volvo|tesla|hyundai|kia|acura|lexus|datsun|lancia|mini cooper|gmc|ram|bentley|rolls royce|rimac|mcmurtry|polestar|rivian|holden|suzuki|isuzu|delorean|hummer|mercury|lincoln|chrysler|saleen|shelby|corvette|mustang|camaro|viper|nsx|supra|amg|mercedes[ -]benz|aston[ -]martin|rolls[ -]royce|mclaren|mc[ -]murtry|koenigsegg|koenigseg|lamborgini|porshe|porche|ferarri|ferrari|nismo|skoda|cupra|opel|vauxhall|saab|triumph|abarth|alpine|citroen|citroën|proton|perodua|tata|mahindra|lucid|hennessey|ssc|vector|de tomaso|detomaso|pininfarina|gordon murray|brabham|williams racing|red bull racing|haas f1|racing bulls|kick sauber'
 WATCHLIST = {
     '25045161': {'title': 'Nissan Skyline GT-R BNR34 Black', 'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-nissan-skyline-gt-rbnr34-die-cast-car-from-hw-j-importss-series-199-250-black/25045161/product-detail'},
     '25045656': {'title': 'Porsche 911 GT3 RS Cyan', 'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-porsche-911-gt3-rs-die-cast-model-cyan/25045656/product-detail'},
@@ -59,33 +59,32 @@ def discover(page):
                 if not key or urlparse(url).hostname!='www.firstcry.com' or '/hot-wheels/' not in url.lower(): continue
                 raw.add(key)
                 title=urlparse(url).path.split('/')[-3].replace('-',' ')
-                if eligible(title):
+                if True:
                     if key not in found: count+=1
                     found[key]={'url':url,'title':title}
-            logging.info('Discovery %s: %d additional eligible IDs',source,count)
+            logging.info('Discovery %s: %d additional listing IDs',source,count)
         except AccessRejected:
             raise
         except Exception as e:
             logging.warning('Discovery source failed: %s',type(e).__name__)
-    logging.info('Discovery totals: %d raw IDs, %d eligible IDs',len(raw),len(found))
+    logging.info('Discovery totals: %d raw IDs, %d listing IDs',len(raw),len(found))
     return found
 
 def unconfirmed(key, reason):
     logging.info('%s verification: %s', key, reason)
     return None
 
-def inspect(page,key,item):
-    response=page.goto(item['url'],wait_until='domcontentloaded',timeout=30000)
-    status = response.status if response else None
-    if status in (403, 429):
-        raise AccessRejected(f'HTTP {status}; final URL={page.url.split(chr(63))[0]}')
-    if status is None or status >= 500 or status == 408:
-        raise TechnicalFailure(f'HTTP {status}; final URL={page.url.split(chr(63))[0]}')
-    if status != 200:
-        return unconfirmed(key, f'HTTP {status}; final URL={page.url.split(chr(63))[0]}')
-    if pid(page.url)!=key:
-        return unconfirmed(key, f'URL identity mismatch: expected {key}, got {pid(page.url)}; URL={page.url.split(chr(63))[0]}')
-    page.wait_for_timeout(1200)
+def variants(page):
+    rows = page.locator('.scrolling-wrapper .card-div img[data-color]').evaluate_all("""els => els.map(e => ({title:e.alt || e.title, src:e.getAttribute('src'), active:e.classList.contains('active'), unavailable:e.classList.contains('inactive') || e.closest('.card-div').classList.contains('inactive') || !!e.closest('.card-div').querySelector('.outofstockcolor'), color:e.dataset.color}))""")
+    result = {}
+    for row in rows:
+        m = re.search(r'/([0-9]+)a\.(?:webp|jpg|png)', row['src'] or '', re.I)
+        if m and row['title']:
+            row['photo'] = urljoin(page.url,row['src'])
+            result[m.group(1)] = row
+    return result
+
+def set_pin(page):
     for field in visible(page.locator('input.pin_in'))[:1]:
         field.fill(PIN)
         buttons=visible(page.locator('#pinSubmit'))
@@ -94,50 +93,29 @@ def inspect(page,key,item):
         page.wait_for_timeout(1200)
     for field in visible(page.locator('input.changepincode'))[:1]:
         if field.input_value()!=PIN:
-            field.fill(PIN); buttons=visible(page.locator('.changepin'))
-            if buttons: buttons[0].click(timeout=3000); page.wait_for_timeout(1200)
-    # Compare rendered product heading to the requested listing, not just browser title.
-    expected=page.title().split(' for (')[0].split(' Online India')[0]
+            field.fill(PIN)
+            buttons=visible(page.locator('.changepin'))
+            if buttons: buttons[0].click(timeout=3000)
+            else: field.press('Enter')
+            page.wait_for_timeout(1200)
+    return any(x.input_value()==PIN for x in visible(page.locator('input.changepincode')))
+
+def verify_selected(page,key,row):
+    current=variants(page)
+    if key not in current or not current[key]['active'] or current[key]['unavailable']: return None
     headings=visible(page.locator('h1'))
-    if not headings: return unconfirmed(key, 'missing visible heading')
-    actual=headings[0].inner_text().strip()
-    if not actual or norm(actual)!=norm(expected) or not eligible(actual): return unconfirmed(key, 'heading/title mismatch or ineligible')
-    if key in WATCH_TERMS and not all(norm(term) in norm(actual) for term in WATCH_TERMS[key]): return unconfirmed(key, 'watchlist identity mismatch')
+    actual=headings[0].inner_text().strip() if headings else ''
+    if norm(actual)!=norm(row['title']):
+        logging.info('%s variant mismatch: thumbnail=%r heading=%r',key,row['title'],actual)
+        return None
     cart=any(x.is_enabled() and x.get_attribute('aria-disabled')!='true' and 'ADD TO CART' in x.inner_text().upper() for x in visible(page.locator('.add_to_cart')))
     notify=bool(visible(page.get_by_text('NOTIFY ME',exact=True)))
-    if notify and not cart: return {'status':'out_of_stock'}
-    if not cart or notify: return unconfirmed(key, f'cart={cart}, notify={notify}')
     pin_ok=any(x.input_value()==PIN for x in visible(page.locator('input.changepincode')))
     delivery=next((x.inner_text().strip() for x in visible(page.locator('p.charges')) if 'get it by' in x.inner_text().lower()),'')
-    if not pin_ok or not delivery: return unconfirmed(key, f'pin={pin_ok}, delivery={bool(delivery)}')
+    if not (cart and not notify and pin_ok and delivery):
+        logging.info('%s unconfirmed: cart=%s notify=%s pin=%s delivery=%s',key,cart,notify,pin_ok,bool(delivery)); return None
     prices=visible(page.locator('.mProdprice .prod-price[data-price]'))
-    price=prices[0].get_attribute('data-price') if prices else 'Not available'
-    # Use only product-specific structured image metadata with matching SKU and name.
-    photo = None
-    try:
-        for raw in page.locator('script[type="application/ld+json"]').all_text_contents():
-            try: data = json.loads(raw)
-            except (ValueError, TypeError): continue
-            stack = [data]
-            while stack:
-                node = stack.pop()
-                if isinstance(node, list): stack.extend(node); continue
-                if not isinstance(node, dict): continue
-                stack.extend(v for v in node.values() if isinstance(v, (dict, list)))
-                if 'Product' not in node.get('@type', []): continue
-                identity = str(node.get('sku', '')) == key or pid(str(node.get('url', ''))) == key
-                if not identity or norm(str(node.get('name', ''))) != norm(actual): continue
-                images = node.get('image', [])
-                if not isinstance(images, list): images = [images]
-                for candidate in images:
-                    if isinstance(candidate, dict): candidate = candidate.get('url') or candidate.get('contentUrl')
-                    if not isinstance(candidate, str): continue
-                    candidate = urljoin(page.url, candidate)
-                    if urlparse(candidate).scheme == 'https': photo = candidate; break
-                if photo: break
-            if photo: break
-    except Exception: logging.info('Product photo unavailable for %s', key)
-    return {'status':'available','title':actual,'price':price,'delivery':delivery,'photo':photo}
+    return dict(status='available',title=actual,price=prices[0].get_attribute('data-price') if prices else 'Not available',delivery=delivery,photo=row['photo'])
 
 def send(message, photo=None, buy_url=None, parse_mode=None):
     try:
@@ -199,118 +177,114 @@ def stock_summary(state):
             lines.append(line)
         lines.append('')
         signature.append(sorted(group.keys()))
-    lines.append('Product page stock only; checkout not verified. Recent = within 20 minutes, with no subsequent unconfirmed check.')
+    lines.append('Links open product groups; select the named car. Checkout not verified. Recent = within 20 minutes, with no subsequent unconfirmed check.')
     return '\n'.join(lines), signature
-
-def scan_worker(tasks, results, deadline):
-    try:
-        with sync_playwright() as p:
-            browser=p.chromium.launch(headless=True)
-            context=browser.new_context(viewport={'width':1440,'height':1000})
-            page=context.new_page()
-            try:
-                failures = 0
-                while time.monotonic()<deadline:
-                    try: key,item=tasks.get_nowait()
-                    except Empty: break
-                    technical_failure = False
-                    try: result=inspect(page,key,item)
-                    except AccessRejected as e:
-                        logging.warning('%s: %s; ending scan', key, e)
-                        results.put((key,None,time.time()))
-                        break
-                    except TechnicalFailure as e:
-                        logging.warning('%s technical failure: %s',key,e); result=None
-                        technical_failure = True
-                    except Exception as e:
-                        logging.warning('%s check failed: %s',key,type(e).__name__); result=None
-                        technical_failure = True
-                        if page.is_closed(): page=context.new_page()
-                    results.put((key,result,time.time()))
-                    failures = failures + 1 if technical_failure else 0
-                    if failures >= 5:
-                        logging.warning('Five consecutive technical failures; ending scan')
-                        break
-                    time.sleep(2)
-            finally: browser.close()
-    except Exception as e: logging.warning('Worker failed: %s',type(e).__name__)
 
 def main():
     state=json.loads(STATE.read_text()) if STATE.exists() else {}
     catalog=state.setdefault('catalog',{})
     history=state.setdefault('history',{})
+    listings=state.setdefault('group_listings',{})
+    memberships=state.setdefault('variant_groups',{})
+    checked_groups=state.setdefault('group_checked',{})
+    if not state.get('variant_v7_migrated'):
+        state['legacy_history_v6']=json.loads(json.dumps(history))
+        for record in history.values(): record['latest_result']='unconfirmed'
+        state['variant_v7_migrated']=True
+    listings.update({k:v for k,v in catalog.items() if k not in listings})
+    listings.update(WATCHLIST)
+    save(state)
+    logging.info('Tracker version: variant v7 (1 worker)')
+    seen=set(); attempted=0; available=0; sold_out=0; unknown=0; failures=0
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True)
         page=browser.new_page(viewport={'width':1440,'height':1000})
         blocked=False
         try:
-            found=discover(page); catalog.update(found); logging.info('Discovered %d candidates; tracking %d',len(found),len(catalog)); save(state)
+            listings.update(discover(page))
         except AccessRejected as e:
-            blocked=True
-            logging.warning('%s',e)
-        except Exception as e: logging.warning('Discovery failed: %s',type(e).__name__)
-        page.close()
-        catalog.update(WATCHLIST)
+            logging.warning('%s',e); blocked=True
         save(state)
-        browser.close()
-        priority=[k for k in catalog if k not in WATCHLIST and re.search(r'\b(?:'+PRIORITY+r')\b',catalog[k]['title'],re.I)]
-        general=[k for k in catalog if k not in WATCHLIST and k not in priority]
-        # Interleave rotating priority and general queues to avoid starvation.
-        priority.sort(key=lambda k:history.get(k,{}).get('checked',0))
-        general.sort(key=lambda k:history.get(k,{}).get('checked',0))
-        keys=list(WATCHLIST)
-        # Recheck recently available and older last-known available cars first,
-        # but cap this queue so discovery checks still get time.
-        recheck=sorted((k for k in catalog if k not in WATCHLIST and history.get(k,{}).get('status')=='available'), key=lambda k:history[k].get('checked',0))[:8]
-        new_keys=sorted((k for k in catalog if k not in WATCHLIST and not history.get(k,{}).get("checked")), key=lambda k: k not in priority)[:12]
-        keys.extend(new_keys)
-        keys.extend(k for k in recheck if k not in new_keys)
-        priority=[k for k in priority if k not in recheck and k not in new_keys]
-        general=[k for k in general if k not in recheck and k not in new_keys]
-        while priority or general:
-            keys.extend(priority[:3]); del priority[:3]
-            keys.extend(general[:1]); del general[:1]
-        logging.info('Tracker version: conservative v6.1 (1 worker)')
-        logging.info('Pinned watchlist: %s', ', '.join(WATCHLIST))
-        tasks, results=Queue(), Queue()
-        for key in keys: tasks.put((key,catalog[key]))
+        def rank(k):
+            group=memberships.get(k,k)
+            pinned=any(memberships.get(w,w)==group for w in WATCHLIST)
+            return (not pinned, checked_groups.get(group,0))
+        keys=sorted(listings,key=rank)
         deadline=time.monotonic()+210
-        workers=[threading.Thread(target=scan_worker,args=(tasks,results,deadline)) for _ in range(0 if blocked else 1)]
-        for worker in workers: worker.start()
-        checked=0
-        available=0
-        sold_out=0
-        while any(worker.is_alive() for worker in workers) or not results.empty():
-            try: key,result,checked_at=results.get(timeout=0.5)
-            except Empty: continue
-            item=catalog[key]; old=history.setdefault(key,{})
-            old['checked']=checked_at
-            checked+=1
-            old['latest_result']=result['status'] if result else 'unconfirmed'
-            logging.info('%s%s %s', 'WATCHLIST ' if key in WATCHLIST else '',key,result or 'unconfirmed')
-            if result and result['status']=='out_of_stock':
-                sold_out+=1
-                old.update(status='out_of_stock',notified=False)
-            elif result and result['status']=='available':
-                available+=1
-                event='RESTOCK' if old.get('status')=='out_of_stock' else 'AVAILABLE'
-                old.update(status='available',title=result['title'],confirmed=time.time())
-                if not old.get('notified'):
-                    priority_label = 'PRIORITY CAR' if key in WATCHLIST or re.search(r'\b(?:'+PRIORITY+r')\b', result['title'], re.I) else 'HOT WHEELS'
-                    message=f"🚨 {priority_label} — {event}\n\n🏎️ {result['title']}\n💰 ₹{result['price']}\n📦 {result['delivery']}\n🛒 FirstCry | PIN {PIN}\n\nProduct page availability; checkout not verified."
-                    if send(message, photo=result.get('photo'), buy_url=item['url']):
-                        old['notified']=True
-                        state['summary_alert_pending']=True
-            save(state)
-        for worker in workers: worker.join()
-        logging.info("Coverage: %s/%s attempted; %s verified (%s available, %s out of stock); %s unconfirmed; %s not attempted",checked,len(keys),available+sold_out,available,sold_out,checked-available-sold_out,len(keys)-checked)
-        summary, signature=stock_summary(state)
-        if state.get('summary_alert_pending', False) or time.time()-state.get('last_summary_sent',0)>=SUMMARY_INTERVAL:
-            if send(summary, parse_mode="HTML"):
-                state['summary_pending']=False
-                state['summary_alert_pending']=False
-                state['last_summary_signature']=signature
-                state['last_summary_sent']=time.time()
+        for key in keys:
+            if blocked or time.monotonic()>=deadline: break
+            group=memberships.get(key,key)
+            if group in seen or key in seen: continue
+            attempted+=1
+            try:
+                response=page.goto(listings[key]['url'],wait_until='domcontentloaded',timeout=30000)
+                status=response.status if response else None
+                if status in (403,429): raise AccessRejected(f'HTTP {status}')
+                if status is None or status>=500 or status==408: raise TechnicalFailure(f'HTTP {status}')
+                if status!=200 or urlparse(page.url).hostname!='www.firstcry.com' or not pid(page.url):
+                    logging.info('Listing %s unconfirmed HTTP %s URL %s',key,status,page.url); continue
+                page.wait_for_timeout(1200)
+                pin_ok=set_pin(page)
+                rows=variants(page)
+                if not rows:
+                    logging.info('Listing %s: no variant thumbnails; not verified',key); continue
+                group=min(rows)
+                for vid in rows: memberships[vid]=group
+                memberships[key]=group
+                checked_groups[group]=time.time()
+                if group in seen: continue
+                seen.add(group); seen.update(rows)
+                logging.info('Group %s: %d variants, PIN confirmed=%s',group,len(rows),pin_ok)
+                group_url=page.url.split('?')[0]
+                ordered=sorted(rows,key=lambda v:(v not in WATCHLIST,not bool(re.search(PRIORITY,rows[v]['title'],re.I))))
+                for vid in ordered:
+                    if time.monotonic()>=deadline: break
+                    row=rows[vid]
+                    if not eligible(row['title']): continue
+                    catalog[vid]={'title':row['title'],'url':group_url}
+                    old=history.setdefault(vid,{})
+                    if old and (not old.get('title') or norm(old['title'])!=norm(row['title'])):
+                        old.clear()
+                    old['title']=row['title']; old['checked']=time.time()
+                    if row['unavailable'] and pin_ok:
+                        old.update(status='out_of_stock',latest_result='out_of_stock',notified=False)
+                        sold_out+=1; logging.info('%s OUT OF STOCK %s',vid,row['title']); continue
+                    result=None
+                    if not row['unavailable'] and pin_ok:
+                        try:
+                            if not variants(page).get(vid,{}).get('active'):
+                                loc=page.locator(f'.scrolling-wrapper .card-div img[src*="/{vid}a."]')
+                                loc.first.click(timeout=3000)
+                                page.wait_for_timeout(1500)
+                            result=verify_selected(page,vid,row)
+                        except Exception as e: logging.info('%s selection failed: %s',vid,type(e).__name__)
+                    if not result:
+                        old['latest_result']='unconfirmed'; unknown+=1; continue
+                    available+=1
+                    event='RESTOCK' if old.get('status')=='out_of_stock' else 'AVAILABLE'
+                    old.update(status='available',latest_result='available',confirmed=time.time())
+                    logging.info('%s AVAILABLE %s',vid,result['title'])
+                    if not old.get('notified'):
+                        label='PRIORITY CAR' if vid in WATCHLIST or re.search(PRIORITY,row['title'],re.I) else 'HOT WHEELS'
+                        message=f"🚨 {label} — {event}\n\n🏎️ {result['title']}\n💰 ₹{result['price']}\n📦 {result['delivery']}\n🛒 FirstCry | PIN {PIN}\nVariant ID: {vid}\nSelect this car in the group if needed. Checkout not verified."
+                        if send(message,photo=result['photo'],buy_url=group_url):
+                            old['notified']=True; state['summary_alert_pending']=True
+                    save(state)
+                failures=0
+            except AccessRejected as e:
+                logging.warning('%s; stopping scan',e); blocked=True
+            except Exception as e:
+                failures+=1; logging.warning('Group %s technical failure: %s',key,type(e).__name__)
+                if failures>=5: blocked=True
+            finally:
+                checked_groups[memberships.get(key,key)]=time.time()
                 save(state)
-        else: logging.info("Next summary due in %.0f seconds", max(0,SUMMARY_INTERVAL-(time.time()-state.get("last_summary_sent",0))))
+                if not blocked: time.sleep(2)
+        browser.close()
+    logging.info('Coverage: %d page attempts; %d available, %d out of stock, %d unconfirmed variants',attempted,available,sold_out,unknown)
+    summary,signature=stock_summary(state)
+    if state.get('summary_alert_pending') or time.time()-state.get('last_summary_sent',0)>=SUMMARY_INTERVAL:
+        if send(summary,parse_mode='HTML'):
+            state.update(summary_alert_pending=False,last_summary_signature=signature,last_summary_sent=time.time()); save(state)
+    else: logging.info('Next summary due in %.0f seconds',max(0,SUMMARY_INTERVAL-(time.time()-state.get('last_summary_sent',0))))
 if __name__=='__main__': main()
