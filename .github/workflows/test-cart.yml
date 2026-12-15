@@ -1,0 +1,155 @@
+
+name: Test FirstCry Cart
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-cart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install playwright pyyaml
+          python -m playwright install --with-deps chromium
+
+      - name: Test Guest Cart
+        working-directory: hotwheels-monitor
+        run: |
+          python - <<'PY'
+          import yaml
+          import re
+          from playwright.sync_api import sync_playwright
+
+          with open("config.yaml") as f:
+              config = yaml.safe_load(f)
+
+          product = config["products"][0]
+          pincode = str(product["pincode"])
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch(headless=True)
+
+              page = browser.new_page(
+                  viewport={"width": 1440, "height": 1000}
+              )
+
+              page.goto(
+                  product["url"],
+                  wait_until="domcontentloaded",
+                  timeout=60000
+              )
+
+              page.wait_for_timeout(5000)
+
+              print("Product:", page.title())
+
+              fields = page.get_by_placeholder(
+                  re.compile("pincode", re.I)
+              )
+
+              for field in fields.all():
+                  if field.is_visible() and field.is_editable():
+                      field.fill(pincode)
+                      field.press("Enter")
+                      page.wait_for_timeout(3000)
+                      break
+
+              print("\n=== PRODUCT PAGE ===")
+              print(page.locator("body").inner_text()[:5000])
+
+              page.screenshot(
+                  path="cart-test-pdp.png",
+                  full_page=True
+              )
+
+              buttons = page.locator(".add_to_cart")
+
+              added = False
+
+              for button in buttons.all():
+                  if button.is_visible() and button.is_enabled():
+                      if "ADD TO CART" in button.inner_text().upper():
+                          button.click()
+                          page.wait_for_timeout(5000)
+                          added = True
+                          break
+
+              if not added:
+                  print("\nNo active Add to Cart button found.")
+              else:
+                  print("\n=== AFTER ADD TO CART ===")
+                  print(page.locator("body").inner_text()[:8000])
+
+                  page.screenshot(
+                      path="cart-test-added.png",
+                      full_page=True
+                  )
+
+                  print("\n=== CART NAVIGATION ===")
+
+                  for link in page.locator("a").all():
+                      href = link.get_attribute("href") or ""
+
+                      if "cart" in href.lower():
+                          print(href)
+
+                  cart_links = page.get_by_text(
+                      "Cart",
+                      exact=True
+                  )
+
+                  for link in cart_links.all():
+                      if link.is_visible():
+                          try:
+                              link.click(timeout=5000)
+                              page.wait_for_timeout(5000)
+                              break
+                          except Exception:
+                              continue
+
+                  print("\n=== CART PAGE ===")
+                  print("URL:", page.url)
+                  print(page.locator("body").inner_text()[:12000])
+
+                  page.screenshot(
+                      path="cart-test-final.png",
+                      full_page=True
+                  )
+
+                  print("\n=== CHECKOUT ELEMENTS ===")
+
+                  elements = page.get_by_text(
+                      re.compile(
+                          r"checkout|place order|proceed|undeliverable|unavailable",
+                          re.I
+                      )
+                  )
+
+                  for el in elements.all()[:30]:
+                      if el.is_visible():
+                          print(el.evaluate(
+                              "(e) => e.outerHTML"
+                          )[:2000])
+
+              browser.close()
+          PY
+
+      - name: Save screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firstcry-cart-test
+          path: hotwheels-monitor/cart-test-*.png
+          if-no-files-found: warn
