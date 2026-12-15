@@ -3,6 +3,8 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 import requests
+import threading
+from queue import Queue, Empty
 from playwright.sync_api import sync_playwright
 
 PIN = '110034'
@@ -55,9 +57,13 @@ def discover(page):
     logging.info('Discovery totals: %d raw IDs, %d eligible IDs',len(raw),len(found))
     return found
 
+def unconfirmed(key, reason):
+    logging.info('%s verification: %s', key, reason)
+    return None
+
 def inspect(page,key,item):
     response=page.goto(item['url'],wait_until='domcontentloaded',timeout=30000)
-    if not response or response.status!=200 or pid(page.url)!=key: return None
+    if not response or response.status!=200 or pid(page.url)!=key: return unconfirmed(key, 'HTTP status or URL identity mismatch')
     page.wait_for_timeout(1200)
     for field in visible(page.locator('input.pin_in'))[:1]:
         field.fill(PIN)
@@ -72,17 +78,17 @@ def inspect(page,key,item):
     # Compare rendered product heading to the requested listing, not just browser title.
     expected=page.title().split(' for (')[0].split(' Online India')[0]
     headings=visible(page.locator('h1'))
-    if not headings: return None
+    if not headings: return unconfirmed(key, 'missing visible heading')
     actual=headings[0].inner_text().strip()
-    if not actual or norm(actual)!=norm(expected) or not eligible(actual): return None
-    if key in WATCH_TERMS and not all(norm(term) in norm(actual) for term in WATCH_TERMS[key]): return None
+    if not actual or norm(actual)!=norm(expected) or not eligible(actual): return unconfirmed(key, 'heading/title mismatch or ineligible')
+    if key in WATCH_TERMS and not all(norm(term) in norm(actual) for term in WATCH_TERMS[key]): return unconfirmed(key, 'watchlist identity mismatch')
     cart=any(x.is_enabled() and x.get_attribute('aria-disabled')!='true' and 'ADD TO CART' in x.inner_text().upper() for x in visible(page.locator('.add_to_cart')))
     notify=bool(visible(page.get_by_text('NOTIFY ME',exact=True)))
     if notify and not cart: return {'status':'out_of_stock'}
-    if not cart or notify: return None
+    if not cart or notify: return unconfirmed(key, f'cart={cart}, notify={notify}')
     pin_ok=any(x.input_value()==PIN for x in visible(page.locator('input.changepincode')))
     delivery=next((x.inner_text().strip() for x in visible(page.locator('p.charges')) if 'get it by' in x.inner_text().lower()),'')
-    if not pin_ok or not delivery: return None
+    if not pin_ok or not delivery: return unconfirmed(key, f'pin={pin_ok}, delivery={bool(delivery)}')
     prices=visible(page.locator('.mProdprice .prod-price[data-price]'))
     price=prices[0].get_attribute('data-price') if prices else 'Not available'
     # Use only product-specific structured image metadata with matching SKU and name.
@@ -122,14 +128,19 @@ def send(message, photo=None, buy_url=None, parse_mode=None):
         if photo and len(message) <= 1000:
             try:
                 r = requests.post(base+'sendPhoto', json={**payload,'photo':photo,'caption':message},timeout=15)
-                if r.status_code==200 and r.json().get('ok') is True: return True
+                if r.status_code==200 and r.json().get('ok') is True:
+                    logging.info('Telegram photo alert sent'); return True
                 logging.info('Photo rejected; sending text alert')
             except requests.RequestException:
                 logging.warning('Photo delivery uncertain; attempting text fallback')
             except ValueError:
                 logging.warning('Photo response invalid; attempting text fallback')
         r=requests.post(base+'sendMessage',json={**payload,'text':message,'disable_web_page_preview':True},timeout=15)
-        return r.status_code==200 and r.json().get('ok') is True
+        data=r.json()
+        ok=r.status_code==200 and data.get('ok') is True
+        if ok: logging.info('Telegram %s sent', 'summary' if parse_mode else 'text alert')
+        else: logging.warning('Telegram rejected: HTTP %s, %s', r.status_code, str(data.get('description',''))[:300])
+        return ok
     except Exception: logging.warning('Telegram send failed'); return False
 
 SUMMARY_TTL = 20 * 60
@@ -170,6 +181,25 @@ def stock_summary(state):
     lines.append('Product page stock only; checkout not verified. Recent = within 20 minutes, with no subsequent unconfirmed check.')
     return '\n'.join(lines), signature
 
+def scan_worker(tasks, results, deadline):
+    try:
+        with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True)
+            context=browser.new_context(viewport={'width':1440,'height':1000})
+            page=context.new_page()
+            try:
+                while time.monotonic()<deadline:
+                    try: key,item=tasks.get_nowait()
+                    except Empty: break
+                    try: result=inspect(page,key,item)
+                    except Exception as e:
+                        logging.warning('%s check failed: %s',key,type(e).__name__); result=None
+                        if page.is_closed(): page=context.new_page()
+                    results.put((key,result,time.time()))
+                    time.sleep(0.5)
+            finally: browser.close()
+    except Exception as e: logging.warning('Worker failed: %s',type(e).__name__)
+
 def main():
     state=json.loads(STATE.read_text()) if STATE.exists() else {}
     catalog=state.setdefault('catalog',{})
@@ -183,6 +213,7 @@ def main():
         page.close()
         catalog.update(WATCHLIST)
         save(state)
+        browser.close()
         priority=[k for k in catalog if k not in WATCHLIST and re.search(r'\b(?:'+PRIORITY+r')\b',catalog[k]['title'],re.I)]
         general=[k for k in catalog if k not in WATCHLIST and k not in priority]
         # Interleave rotating priority and general queues to avoid starvation.
@@ -192,23 +223,28 @@ def main():
         # Recheck recently available and older last-known available cars first,
         # but cap this queue so discovery checks still get time.
         recheck=sorted((k for k in catalog if k not in WATCHLIST and history.get(k,{}).get('status')=='available'), key=lambda k:history[k].get('checked',0))[:8]
-        keys.extend(recheck)
-        priority=[k for k in priority if k not in recheck]
-        general=[k for k in general if k not in recheck]
+        new_keys=sorted((k for k in catalog if k not in WATCHLIST and not history.get(k,{}).get("checked")), key=lambda k: k not in priority)[:12]
+        keys.extend(new_keys)
+        keys.extend(k for k in recheck if k not in new_keys)
+        priority=[k for k in priority if k not in recheck and k not in new_keys]
+        general=[k for k in general if k not in recheck and k not in new_keys]
         while priority or general:
             keys.extend(priority[:3]); del priority[:3]
             keys.extend(general[:1]); del general[:1]
-        logging.info('Tracker version: linked stock summary v4 (30 minutes or new alert)')
+        logging.info('Tracker version: parallel v5 (3 workers)')
         logging.info('Pinned watchlist: %s', ', '.join(WATCHLIST))
-        start=time.monotonic()
-        for key in keys:
-            if key not in WATCHLIST and time.monotonic()-start>210: break
+        tasks, results=Queue(), Queue()
+        for key in keys: tasks.put((key,catalog[key]))
+        deadline=time.monotonic()+210
+        workers=[threading.Thread(target=scan_worker,args=(tasks,results,deadline)) for _ in range(3)]
+        for worker in workers: worker.start()
+        checked=0
+        while any(worker.is_alive() for worker in workers) or not results.empty():
+            try: key,result,checked_at=results.get(timeout=0.5)
+            except Empty: continue
             item=catalog[key]; old=history.setdefault(key,{})
-            page=browser.new_page(viewport={'width':1440,'height':1000})
-            try: result=inspect(page,key,item)
-            except Exception as e: logging.warning('%s: %s',key,type(e).__name__); result=None
-            finally: page.close()
-            old['checked']=time.time()
+            old['checked']=checked_at
+            checked+=1
             old['latest_result']=result['status'] if result else 'unconfirmed'
             logging.info('%s%s %s', 'WATCHLIST ' if key in WATCHLIST else '',key,result or 'unconfirmed')
             if result and result['status']=='out_of_stock':
@@ -222,7 +258,9 @@ def main():
                     if send(message, photo=result.get('photo'), buy_url=item['url']):
                         old['notified']=True
                         state['summary_alert_pending']=True
-            save(state); time.sleep(1)
+            save(state)
+        for worker in workers: worker.join()
+        logging.info("Coverage: %s/%s products checked",checked,len(keys))
         summary, signature=stock_summary(state)
         if state.get('summary_alert_pending', False) or time.time()-state.get('last_summary_sent',0)>=SUMMARY_INTERVAL:
             if send(summary, parse_mode="HTML"):
@@ -231,5 +269,5 @@ def main():
                 state['last_summary_signature']=signature
                 state['last_summary_sent']=time.time()
                 save(state)
-        browser.close()
+        else: logging.info("Next summary due in %.0f seconds", max(0,SUMMARY_INTERVAL-(time.time()-state.get("last_summary_sent",0))))
 if __name__=='__main__': main()
