@@ -18,44 +18,63 @@ jobs:
       - name: Install dependencies
         run: pip install requests beautifulsoup4 pyyaml
 
-      - name: Test FirstCry
+      - name: Extract product data
         working-directory: hotwheels-monitor
         run: |
           python - <<'PY'
           import requests
           import yaml
+          import json
           from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
 
           with open("config.yaml") as f:
               config = yaml.safe_load(f)
 
-          product = config["products"][0]
+          session = requests.Session()
+          session.headers.update({"User-Agent": "Mozilla/5.0"})
+          session.cookies.set("FC_PINCODE", "110034")
 
           urls = [
               "https://www.firstcry.com/hotwheels/5/0/113",
-              product["url"]
+              config["products"][0]["url"]
           ]
 
           for url in urls:
-              print("\nChecking:", url)
+              print("\nCHECKING:", url)
+              r = session.get(url, timeout=30)
+              r.raise_for_status()
+              soup = BeautifulSoup(r.text, "html.parser")
 
-              try:
-                  r = requests.get(
-                      url,
-                      headers={"User-Agent": "Mozilla/5.0"},
-                      cookies={"FC_PINCODE": "110034"},
-                      timeout=30
-                  )
+              print("\n=== STRUCTURED DATA ===")
 
-                  soup = BeautifulSoup(r.text, "html.parser")
-                  print("HTTP Status:", r.status_code)
-                  print("Final URL:", r.url)
-                  print("Page size:", len(r.content))
-                  print("Page title:", soup.title.get_text(strip=True) if soup.title else "Missing")
-                  print("Product links:", len(soup.select('a[href*="/product-detail"]')))
-                  print("Structured data:", len(soup.select('script[type="application/ld+json"]')))
-                  print("Page preview:", soup.get_text(" ", strip=True)[:3000])
+              for script in soup.select('script[type="application/ld+json"]'):
+                  try:
+                      data = json.loads(script.get_text())
+                      print(json.dumps(data, indent=2, ensure_ascii=False)[:12000])
+                  except Exception:
+                      print(script.get_text()[:3000])
 
-              except Exception as e:
-                  print("Error:", str(e))
+              print("\n=== UNIQUE PRODUCT LINKS ===")
+
+              links = set()
+
+              for a in soup.select('a[href*="/product-detail"]'):
+                  links.add(urljoin(r.url, a["href"]))
+
+              print("Unique links:", len(links))
+
+              for link in sorted(links)[:15]:
+                  print(link)
+
+              print("\n=== PRICE AND STOCK ELEMENTS ===")
+
+              for el in soup.select('[itemprop="price"], [itemprop="availability"], [class*="mrp"], [id*="mrp"], [id*="pincode"], [id*="Pincode"], [id*="addtocart"]')[:40]:
+                  print(str(el)[:800])
+
+              print("\n=== DELIVERY INFORMATION ===")
+
+              for line in soup.stripped_strings:
+                  if any(word in line.lower() for word in ["110034", "deliverable", "delivery by", "out of stock", "add to cart"]):
+                      print(line[:300])
           PY
