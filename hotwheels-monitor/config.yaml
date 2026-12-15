@@ -5,4 +5,9 @@ products:
     url: https://www.firstcry.com/hot-wheels/hot-wheels-nissan-skyline-gt-rbnr34-die-cast-car-from-hw-j-importss-series-199-250-black/25045161/product-detail
     pincode: '110034'
 
+  - id: mazda_rx3
+    title: Hot Wheels Mazda RX-3 Turquoise
+    url: https://www.firstcry.com/hot-wheels/hot-wheels-mazda-rx-3-hw-compact-kings-series-die-cast-model-turquoise/25045658/product-detail
+    pincode: '110034'
+
 delay_between_requests: 3
