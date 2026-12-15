@@ -198,7 +198,7 @@ def main():
         while priority or general:
             keys.extend(priority[:3]); del priority[:3]
             keys.extend(general[:1]); del general[:1]
-        logging.info('Tracker version: linked stock summary v2')
+        logging.info('Tracker version: linked stock summary v4 (30 minutes or new alert)')
         logging.info('Pinned watchlist: %s', ', '.join(WATCHLIST))
         start=time.monotonic()
         for key in keys:
@@ -212,7 +212,6 @@ def main():
             old['latest_result']=result['status'] if result else 'unconfirmed'
             logging.info('%s%s %s', 'WATCHLIST ' if key in WATCHLIST else '',key,result or 'unconfirmed')
             if result and result['status']=='out_of_stock':
-                if old.get('status') == 'available': state['summary_pending']=True
                 old.update(status='out_of_stock',notified=False)
             elif result and result['status']=='available':
                 event='RESTOCK' if old.get('status')=='out_of_stock' else 'AVAILABLE'
@@ -222,12 +221,13 @@ def main():
                     message=f"🚨 {priority_label} — {event}\n\n🏎️ {result['title']}\n💰 ₹{result['price']}\n📦 {result['delivery']}\n🛒 FirstCry | PIN {PIN}\n\nProduct page availability; checkout not verified."
                     if send(message, photo=result.get('photo'), buy_url=item['url']):
                         old['notified']=True
-                        state['summary_pending']=True
+                        state['summary_alert_pending']=True
             save(state); time.sleep(1)
         summary, signature=stock_summary(state)
-        if (state.get('summary_pending') or signature != state.get('last_summary_signature') or time.time()-state.get('last_summary_sent',0)>=SUMMARY_INTERVAL):
+        if state.get('summary_alert_pending', False) or time.time()-state.get('last_summary_sent',0)>=SUMMARY_INTERVAL:
             if send(summary, parse_mode="HTML"):
                 state['summary_pending']=False
+                state['summary_alert_pending']=False
                 state['last_summary_signature']=signature
                 state['last_summary_sent']=time.time()
                 save(state)
