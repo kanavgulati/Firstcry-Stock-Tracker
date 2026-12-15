@@ -1,46 +1,42 @@
-
 name: Smart Hot Wheels Monitor
-
 on:
   workflow_dispatch:
-
+  schedule:
+    - cron: '7,22,37,52 * * * *'
 permissions:
-  contents: read
-
+  contents: write
 concurrency:
   group: smart-hotwheels-monitor
   cancel-in-progress: false
-
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
+    timeout-minutes: 20
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
       - name: Install dependencies
         run: |
           pip install requests playwright
           python -m playwright install --with-deps chromium
-
-      - name: Run Smart Monitor
+      - name: Run monitor
         working-directory: hotwheels-monitor
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -u smart_monitor.py
-
-      - name: Save discovered products
+      - name: Persist stock history
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: discovered-hotwheels
-          path: hotwheels-monitor/discovered_products.json
-          if-no-files-found: warn
+        run: |
+          if [ -f hotwheels-monitor/smart_state.json ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add hotwheels-monitor/smart_state.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'Update stock history'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
