@@ -105,19 +105,23 @@ jobs:
                       if "cart" in href.lower():
                           print(href)
 
+                  
                   cart_links = page.get_by_text(
-                      "Cart",
+                      "GO TO CART",
                       exact=True
                   )
 
                   for link in cart_links.all():
                       if link.is_visible():
                           try:
-                              link.click(timeout=5000)
-                              page.wait_for_timeout(5000)
+                              link.click(timeout=10000)
+                              page.wait_for_timeout(7000)
+                              print("Navigation URL:", page.url)
                               break
-                          except Exception:
+                          except Exception as error:
+                              print("Cart navigation failed:", type(error).__name__)
                               continue
+
 
                   print("\n=== CART PAGE ===")
                   print("URL:", page.url)
