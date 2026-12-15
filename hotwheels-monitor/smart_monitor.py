@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 PIN = '110034'
 CATEGORY = 'https://www.firstcry.com/hotwheels/5/0/113'
 STATE = Path(__file__).with_name('smart_state.json')
-BRANDS = r'dino 206|dino 246|shelby cobra|nissan|skyline|gt[ -]?r|porsche|bmw|pagani|ferrari|lamborghini|mclaren|mercedes|audi|toyota|honda|mazda|bugatti|koenigsegg|ford|aston martin|chevrolet|chevy|dodge|pontiac|cadillac|buick|plymouth|volkswagen|vw|subaru|mitsubishi|lotus|jaguar|land rover|range rover|jeep|renault|peugeot|fiat|alfa romeo|maserati|volvo|tesla|hyundai|kia|acura|lexus|datsun|lancia|mini cooper|gmc|ram|bentley|rolls royce|rimac|mcmurtry|polestar|rivian|holden|suzuki|isuzu|delorean|hummer|mercury|lincoln|chrysler|saleen|shelby|corvette|mustang|camaro|viper|nsx|supra|amg|mercedes[ -]benz|aston[ -]martin|rolls[ -]royce|mclaren|mc[ -]murtry|koenigsegg|koenigseg|lamborgini|porshe|porche|ferarri|ferrari|nismo|skoda|cupra|opel|vauxhall|saab|triumph|abarth|alpine|citroen|citroën|proton|perodua|tata|mahindra|lucid|hennessey|ssc|vector|de tomaso|detomaso|pininfarina|gordon murray|brabham|williams racing|red bull racing|haas f1|racing bulls|kick sauber'
+BRANDS = r'chevelle|el camino|firebird|trans am|volkswahen|dino 206|dino 246|shelby cobra|nissan|skyline|gt[ -]?r|porsche|bmw|pagani|ferrari|lamborghini|mclaren|mercedes|audi|toyota|honda|mazda|bugatti|koenigsegg|ford|aston martin|chevrolet|chevy|dodge|pontiac|cadillac|buick|plymouth|volkswagen|vw|subaru|mitsubishi|lotus|jaguar|land rover|range rover|jeep|renault|peugeot|fiat|alfa romeo|maserati|volvo|tesla|hyundai|kia|acura|lexus|datsun|lancia|mini cooper|gmc|ram|bentley|rolls royce|rimac|mcmurtry|polestar|rivian|holden|suzuki|isuzu|delorean|hummer|mercury|lincoln|chrysler|saleen|shelby|corvette|mustang|camaro|viper|nsx|supra|amg|mercedes[ -]benz|aston[ -]martin|rolls[ -]royce|mclaren|mc[ -]murtry|koenigsegg|koenigseg|lamborgini|porshe|porche|ferarri|ferrari|nismo|skoda|cupra|opel|vauxhall|saab|triumph|abarth|alpine|citroen|citroën|proton|perodua|tata|mahindra|lucid|hennessey|ssc|vector|de tomaso|detomaso|pininfarina|gordon murray|brabham|williams racing|red bull racing|haas f1|racing bulls|kick sauber'
 WATCHLIST = {
     '25045161': {'title': 'Nissan Skyline GT-R BNR34 Black', 'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-nissan-skyline-gt-rbnr34-die-cast-car-from-hw-j-importss-series-199-250-black/25045161/product-detail'},
     '25045656': {'title': 'Porsche 911 GT3 RS Cyan', 'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-porsche-911-gt3-rs-die-cast-model-cyan/25045656/product-detail'},
@@ -25,7 +25,7 @@ def pid(url):
     return m.group(1) if m else None
 
 def eligible(title):
-    return bool(re.search(r'\b(?:'+BRANDS+r')\b',title,re.I)) and not re.search(r'\b(?:combo|bundle|assorted|assortment|random|mystery|track set|color may vary|colour may vary|pack of|\d+[ -]pack|multipack|multi-pack)\b',title,re.I)
+    return bool(re.search(r'\b(?:'+BRANDS+r')\b',title,re.I)) and not re.search(r'\b(?:monster trucks?|combo|bundle|assorted|assortment|random|mystery|track set|color may vary|colour may vary|pack of|\d+[ -]pack|multipack|multi-pack)\b',title,re.I)
 
 def visible(loc): return [x for x in loc.all() if x.is_visible()]
 def save(state):
@@ -244,6 +244,7 @@ def main():
     listings=state.setdefault('group_listings',{})
     memberships=state.setdefault('variant_groups',{})
     checked_groups=state.setdefault('group_checked',{})
+    relevance=state.setdefault('group_relevance',{})
     if not state.get('variant_v7_migrated'):
         state['legacy_history_v6']=json.loads(json.dumps(history))
         for record in history.values(): record['latest_result']='unconfirmed'
@@ -251,22 +252,52 @@ def main():
     listings.update({k:v for k,v in catalog.items() if k not in listings})
     listings.update(WATCHLIST)
     save(state)
-    logging.info('Tracker version: variant v7.2 (1 worker)')
+    logging.info('Tracker version: variant v7.3 (1 worker)')
     seen=set(); attempted=0; available=0; sold_out=0; unknown=0; excluded=0; failures=0
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True)
         page=browser.new_page(viewport={'width':1440,'height':1000})
         blocked=False
+        new_ids=set()
         try:
-            listings.update(discover(page))
+            found=discover(page)
+            new_ids=set(found)-set(listings)
+            listings.update(found)
         except AccessRejected as e:
             logging.warning('%s',e); blocked=True
         save(state)
+        now=time.time()
+        # Reuse known variant names, including groups discovered by older versions.
+        known={}
+        for vid,item in catalog.items():
+            g=memberships.get(vid,vid)
+            if eligible(item.get('title','')):
+                known.setdefault(g,[]).append(item['title'])
         def rank(k):
             group=memberships.get(k,k)
             pinned=any(memberships.get(w,w)==group for w in WATCHLIST)
-            return (not pinned, checked_groups.get(group,0))
-        keys=sorted(listings,key=rank)
+            last=checked_groups.get(group,0)
+            title=listings[k].get('title','')
+            names=known.get(group,[])
+            kind=relevance.get(group)
+            if pinned: tier=0
+            elif kind=='irrelevant': tier=5
+            elif k in new_ids and eligible(title): tier=1
+            elif kind=='priority' or any(re.search(PRIORITY,n,re.I) for n in names): tier=2
+            elif kind=='licensed' or names or eligible(title): tier=3
+            else: tier=4
+            return tier,last
+        buckets={i:[] for i in range(6)}
+        for k in sorted(listings,key=rank):
+            tier,last=rank(k)
+            if tier==5 and now-last<86400: continue
+            buckets[tier].append(k)
+        keys=list(buckets[0])
+        # Interleave discovery with relevant groups; avoid starving older licensed cars.
+        while any(buckets[i] for i in range(1,6)):
+            for tier,quota in ((1,2),(2,3),(3,3),(4,1),(5,1)):
+                keys.extend(buckets[tier][:quota]); del buckets[tier][:quota]
+        logging.info('Queue: %d listings; known irrelevant groups deferred for 24h',len(keys))
         deadline=time.monotonic()+210
         for key in keys:
             if blocked or time.monotonic()>=deadline: break
@@ -290,7 +321,10 @@ def main():
                 if not rows:
                     result=standalone(page,key)
                     if result and result['status']=='excluded':
+                        relevance[key]='irrelevant'
                         excluded+=1; failures=0; continue
+                    if result:
+                        relevance[key]='priority' if re.search(PRIORITY,result['title'],re.I) else 'licensed'
                     old=history.setdefault(key,{})
                     old['checked']=time.time()
                     if not result:
@@ -312,6 +346,8 @@ def main():
                     logging.info('Standalone %s %s %s',key,result['status'],result['title'])
                     failures=0; continue
                 group=min(rows)
+                names=[r['title'] for r in rows.values() if eligible(r['title'])]
+                relevance[group]=('priority' if any(re.search(PRIORITY,n,re.I) for n in names) else 'licensed') if names else 'irrelevant'
                 for vid in rows: memberships[vid]=group
                 memberships[key]=group
                 checked_groups[group]=time.time()
