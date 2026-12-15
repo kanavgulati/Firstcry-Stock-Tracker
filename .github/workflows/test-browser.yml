@@ -21,17 +21,19 @@ jobs:
           pip install playwright pyyaml
           python -m playwright install --with-deps chromium
 
-      - name: Test FirstCry Browser
+      - name: Test FirstCry Delivery
         working-directory: hotwheels-monitor
         run: |
           python - <<'PY'
           from playwright.sync_api import sync_playwright
           import yaml
+          import re
 
           with open("config.yaml") as f:
               config = yaml.safe_load(f)
 
-          url = config["products"][0]["url"]
+          product = config["products"][0]
+          pincode = str(product["pincode"])
 
           with sync_playwright() as p:
               browser = p.chromium.launch(headless=True)
@@ -39,42 +41,60 @@ jobs:
                   viewport={"width": 1440, "height": 1000}
               )
 
-              response = page.goto(
-                  url,
+              page.goto(
+                  product["url"],
                   wait_until="domcontentloaded",
                   timeout=60000
               )
 
               page.wait_for_timeout(5000)
 
-              print("HTTP status:", response.status)
-              print("Final URL:", page.url)
               print("Page title:", page.title())
 
-              print("\n=== VISIBLE PAGE TEXT ===")
-              print(page.locator("body").inner_text()[:15000])
+              print("\n=== INPUT FIELDS ===")
+              for field in page.locator("input").all():
+                  if field.is_visible():
+                      print(field.evaluate("(el) => el.outerHTML"))
 
-              pin = page.locator("#tatpin")
+              print("\n=== CHECK BUTTONS ===")
+              for button in page.get_by_text(
+                  "CHECK", exact=True
+              ).all():
+                  if button.is_visible():
+                      print(button.evaluate("(el) => el.outerHTML"))
 
-              if pin.count() and pin.first.is_visible():
-                  pin.first.fill("110034")
-                  check = page.locator(
-                      "#pincode .check_txt"
-                  )
+              fields = page.get_by_placeholder(
+                  re.compile("pincode", re.I)
+              )
 
-                  if check.count() and check.first.is_visible():
-                      check.first.click()
-                      page.wait_for_timeout(5000)
+              entered = False
 
-                      print("\n=== AFTER PINCODE CHECK ===")
-                      print(page.locator("body").inner_text()[:15000])
-              else:
-                  print("Delivery PIN field not visible")
+              for field in fields.all():
+                  if field.is_visible() and field.is_editable():
+                      field.scroll_into_view_if_needed()
+                      field.fill(pincode)
+
+                      print("Entered PIN:", field.input_value())
+
+                      try:
+                          field.press("Enter")
+                          page.wait_for_timeout(2000)
+                      except Exception:
+                          pass
+
+                      entered = True
+                      break
+
+              if not entered:
+                  print("No editable PIN field found")
 
               page.screenshot(
                   path="firstcry-test.png",
                   full_page=True
               )
+
+              print("\n=== PAGE AFTER PIN ENTRY ===")
+              print(page.locator("body").inner_text()[:12000])
 
               browser.close()
           PY
