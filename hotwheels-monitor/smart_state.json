@@ -49,32 +49,32 @@
       "title": "hot wheels tooned volkswagen golf mk1 die cast car 172 250 yelllow"
     },
     "24473724": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-datsun-620-die-cast-toy-car-purple/24473724/product-detail",
-      "title": "hot wheels datsun 620 die cast toy car purple"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-85-honda-city-turbo-ii-die-cast-toy-car-white/24473724/product-detail",
+      "title": "hot wheels 85 honda city turbo ii die cast toy car white"
     },
     "24473512": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-datsun-620-die-cast-toy-car-purple/24473512/product-detail",
-      "title": "hot wheels datsun 620 die cast toy car purple"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-85-honda-city-turbo-ii-die-cast-toy-car-white/24473512/product-detail",
+      "title": "hot wheels 85 honda city turbo ii die cast toy car white"
     },
     "24473513": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-datsun-620-die-cast-toy-car-purple/24473513/product-detail",
-      "title": "hot wheels datsun 620 die cast toy car purple"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-85-honda-city-turbo-ii-die-cast-toy-car-white/24473513/product-detail",
+      "title": "hot wheels 85 honda city turbo ii die cast toy car white"
     },
     "24473514": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-datsun-620-die-cast-toy-car-purple/24473514/product-detail",
-      "title": "hot wheels datsun 620 die cast toy car purple"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-85-honda-city-turbo-ii-die-cast-toy-car-white/24473514/product-detail",
+      "title": "hot wheels 85 honda city turbo ii die cast toy car white"
     },
     "24473515": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-datsun-620-die-cast-toy-car-purple/24473515/product-detail",
-      "title": "hot wheels datsun 620 die cast toy car purple"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-85-honda-city-turbo-ii-die-cast-toy-car-white/24473515/product-detail",
+      "title": "hot wheels 85 honda city turbo ii die cast toy car white"
     },
     "24473516": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-datsun-620-die-cast-toy-car-purple/24473516/product-detail",
-      "title": "hot wheels datsun 620 die cast toy car purple"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-85-honda-city-turbo-ii-die-cast-toy-car-white/24473516/product-detail",
+      "title": "hot wheels 85 honda city turbo ii die cast toy car white"
     },
     "24473712": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-datsun-620-die-cast-toy-car-purple/24473712/product-detail",
-      "title": "hot wheels datsun 620 die cast toy car purple"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-85-honda-city-turbo-ii-die-cast-toy-car-white/24473712/product-detail",
+      "title": "hot wheels 85 honda city turbo ii die cast toy car white"
     },
     "24776077": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheels-custom-personnalise-72-chevy-luv-127-250-die-cast-toy-car-white-and-blue/24776077/product-detail",
@@ -551,9 +551,10 @@
       "checked": 1797348001.0730891
     },
     "24476471": {
-      "checked": 1797349687.0218177,
+      "checked": 1797350594.9908502,
       "status": "available",
-      "notified": true
+      "notified": true,
+      "latest_result": "unconfirmed"
     },
     "24476799": {
       "checked": 1797348145.4233115
@@ -565,18 +566,19 @@
       "checked": 1797348182.5244424
     },
     "24476803": {
-      "checked": 1797349691.7826838,
+      "checked": 1797350599.5713665,
       "status": "available",
       "notified": true,
       "title": "Hot Wheels '76 Chevy Chevette Die cast toy car #76/250 -Light Green",
-      "confirmed": 1797349691.782801
+      "confirmed": 1797350599.5714421,
+      "latest_result": "available"
     },
     "24476804": {
-      "checked": 1797350218.5038106,
+      "checked": 1797350604.1417625,
       "status": "available",
       "notified": true,
       "title": "Hot Wheels Cupra e-Racer Die cast Toy car #37/250 - Blue",
-      "confirmed": 1797350218.503895,
+      "confirmed": 1797350604.1418426,
       "latest_result": "available"
     },
     "24476435": {
@@ -589,11 +591,11 @@
       "checked": 1797348290.2024224
     },
     "24473512": {
-      "checked": 1797350222.6489117,
+      "checked": 1797350609.407497,
       "status": "available",
       "notified": true,
       "title": "Hot Wheels Datsun 620 Die-Cast Toy Car -Purple",
-      "confirmed": 1797350222.6489968,
+      "confirmed": 1797350609.40757,
       "latest_result": "available"
     },
     "24473513": {
@@ -680,16 +682,20 @@
       "latest_result": "unconfirmed"
     },
     "23353034": {
-      "checked": 1797347106.490543
+      "checked": 1797350647.8992178,
+      "latest_result": "unconfirmed"
     },
     "23351187": {
-      "checked": 1797347111.5563352
+      "checked": 1797350667.2937505,
+      "latest_result": "unconfirmed"
     },
     "23351684": {
-      "checked": 1797347116.6408439
+      "checked": 1797350689.987514,
+      "latest_result": "unconfirmed"
     },
     "23348665": {
-      "checked": 1797347121.999447
+      "checked": 1797350710.8261042,
+      "latest_result": "unconfirmed"
     },
     "23075646": {
       "checked": 1797350249.389133,
@@ -700,38 +706,45 @@
       "latest_result": "available"
     },
     "23075651": {
-      "checked": 1797347132.6311262
+      "checked": 1797350732.3544295,
+      "latest_result": "unconfirmed"
     },
     "23074890": {
-      "checked": 1797347137.691128
+      "checked": 1797350753.008302,
+      "latest_result": "unconfirmed"
     },
     "23075649": {
-      "checked": 1797347526.2175105
+      "checked": 1797350771.3035085,
+      "latest_result": "unconfirmed"
     },
     "25044731": {
-      "checked": 1797349666.6114826,
+      "checked": 1797350577.3667912,
       "status": "available",
-      "notified": true
+      "notified": true,
+      "latest_result": "available",
+      "title": "Hot Wheels Jaguar XJC V12 COUPE Die Cast Free Wheel Toy Car - Black",
+      "confirmed": 1797350577.3669245
     },
     "25045640": {
       "checked": 1797347564.1711004
     },
     "25045642": {
-      "checked": 1797350213.1905735,
+      "checked": 1797350572.9335685,
       "status": "out_of_stock",
       "notified": false,
       "latest_result": "out_of_stock"
     },
     "25045647": {
-      "checked": 1797349671.6049805,
+      "checked": 1797350581.5218062,
       "status": "available",
-      "notified": true
+      "notified": true,
+      "latest_result": "unconfirmed"
     },
     "25045648": {
       "checked": 1797347601.8909225
     },
     "25045161": {
-      "checked": 1797350205.2079206,
+      "checked": 1797350564.794973,
       "latest_result": "unconfirmed"
     },
     "25045466": {
@@ -747,15 +760,16 @@
       "checked": 1797347677.5844767
     },
     "25045656": {
-      "checked": 1797350209.197182,
+      "checked": 1797350568.9819283,
       "latest_result": "unconfirmed"
     },
     "25045658": {
-      "checked": 1797349676.5817213,
+      "checked": 1797350586.0503438,
       "status": "available",
       "title": "Hot Wheels Mazda Rx-3 (Hw Compact Kings Series) Die Cast Model - Turquoise",
       "confirmed": 1797347687.8904982,
-      "notified": true
+      "notified": true,
+      "latest_result": "unconfirmed"
     },
     "25045668": {
       "checked": 1797347693.4021637
@@ -767,7 +781,7 @@
       "checked": 1797347703.745203
     },
     "25045680": {
-      "checked": 1797350355.9258258,
+      "checked": 1797350757.0383449,
       "status": "out_of_stock",
       "notified": false,
       "latest_result": "out_of_stock"
@@ -796,11 +810,11 @@
       "checked": 1797348554.8853877
     },
     "25052627": {
-      "checked": 1797350360.1408808,
+      "checked": 1797350761.5733964,
       "latest_result": "unconfirmed"
     },
     "25052440": {
-      "checked": 1797350364.393752,
+      "checked": 1797350766.1781647,
       "latest_result": "unconfirmed"
     },
     "25052045": {
@@ -824,11 +838,12 @@
       "latest_result": "unconfirmed"
     },
     "24700964": {
-      "checked": 1797349681.7505963,
+      "checked": 1797350590.512115,
       "status": "available",
       "notified": true,
       "title": "Hot Wheels Premium Formula 1 Toy Cars, Set of 2 1:64 Scale Atlassian Williams Racing Racecars Featuring #55 Carlos Sainz & #23 Alexander Albon",
-      "confirmed": 1797349681.7507312
+      "confirmed": 1797350590.5122073,
+      "latest_result": "available"
     },
     "24700958": {
       "checked": 1797347825.6611204
@@ -867,17 +882,17 @@
       "notified": false
     },
     "23074617": {
-      "checked": 1797350277.906027,
+      "checked": 1797350662.008092,
       "status": "out_of_stock",
       "notified": false,
       "latest_result": "out_of_stock"
     },
     "23074883": {
-      "checked": 1797350286.1629236,
+      "checked": 1797350672.932208,
       "latest_result": "unconfirmed"
     },
     "23074615": {
-      "checked": 1797350290.4596648,
+      "checked": 1797350678.3055446,
       "latest_result": "unconfirmed"
     },
     "24247510": {
@@ -886,52 +901,52 @@
       "notified": false
     },
     "23074882": {
-      "checked": 1797350295.3267727,
+      "checked": 1797350683.6309621,
       "latest_result": "unconfirmed"
     },
     "23074884": {
-      "checked": 1797350303.5912628,
+      "checked": 1797350695.129074,
       "latest_result": "unconfirmed"
     },
     "23074612": {
-      "checked": 1797350307.6767542,
+      "checked": 1797350700.3843002,
       "latest_result": "unconfirmed"
     },
     "22580526": {
       "checked": 1797348895.3597867
     },
     "23074610": {
-      "checked": 1797350311.9549978,
+      "checked": 1797350705.5206459,
       "latest_result": "unconfirmed"
     },
     "23074611": {
-      "checked": 1797350321.7889104,
+      "checked": 1797350716.026207,
       "latest_result": "unconfirmed"
     },
     "23074614": {
-      "checked": 1797350326.378124,
+      "checked": 1797350722.0663204,
       "latest_result": "unconfirmed"
     },
     "22580525": {
       "checked": 1797348900.3709173
     },
     "23074259": {
-      "checked": 1797350330.4808836,
+      "checked": 1797350727.20339,
       "latest_result": "unconfirmed"
     },
     "23074619": {
-      "checked": 1797350339.3939595,
+      "checked": 1797350737.5215495,
       "latest_result": "unconfirmed"
     },
     "23074262": {
-      "checked": 1797350343.523295,
+      "checked": 1797350742.594349,
       "latest_result": "unconfirmed"
     },
     "22580527": {
       "checked": 1797348905.3517265
     },
     "23074178": {
-      "checked": 1797350347.5695615,
+      "checked": 1797350747.7750707,
       "latest_result": "unconfirmed"
     },
     "23821953": {
@@ -959,11 +974,11 @@
       "checked": 1797349709.6131694
     },
     "24854851": {
-      "checked": 1797350269.784266,
+      "checked": 1797350652.5409808,
       "latest_result": "unconfirmed"
     },
     "24854849": {
-      "checked": 1797350273.9339252,
+      "checked": 1797350658.0838268,
       "latest_result": "unconfirmed"
     },
     "14106184": {
@@ -1044,7 +1059,7 @@
       "notified": false
     },
     "25045673": {
-      "checked": 1797350253.5657508,
+      "checked": 1797350613.4935234,
       "status": "out_of_stock",
       "notified": false,
       "latest_result": "out_of_stock"
@@ -1053,7 +1068,7 @@
       "checked": 1797348413.1630983
     },
     "24775936": {
-      "checked": 1797350257.5141685,
+      "checked": 1797350638.1191235,
       "status": "out_of_stock",
       "notified": false,
       "latest_result": "out_of_stock"
@@ -1064,7 +1079,7 @@
       "notified": false
     },
     "24776061": {
-      "checked": 1797350261.455946,
+      "checked": 1797350642.191915,
       "status": "out_of_stock",
       "notified": false,
       "latest_result": "out_of_stock"
@@ -1082,21 +1097,22 @@
   },
   "summary_pending": false,
   "last_summary_text": "\ud83c\udfc1 CONFIRMED IN STOCK WITHIN 20 MIN (5)\n\n1. '76 Chevy Chevette Die cast toy car #76/250 -Light Green\n2. 131/250 Fiat Beast of Turn Die Cat Free Wheel Toy Car- Red\n3. 96 Chevrolet Impala SS Die Cast Toy car 242/250 - Metallic green\n4. Premium Formula 1 Toy Cars, Set of 2 1:64 Scale Atlassian Williams Racing Racecars Featuring #55 Carlos Sainz & #23 Alexander Albon\n5. premium Toyota Sorts Car collector Set - White\n\nOnly recently confirmed cars are shown. Unconfirmed stock expires after 20 minutes; checkout is not verified.",
-  "last_summary_sent": 1797350416.239864,
+  "last_summary_sent": 1797350773.0915053,
   "last_summary_signature": [
     [
+      "76chevychevettediecasttoycar76250lightgreen",
       "cupraeracerdiecasttoycar37250blue",
       "datsun620diecasttoycarpurple",
       "fiat-beast-red",
+      "jaguarxjcv12coupediecastfreewheeltoycarblack",
+      "premiumformula1toycarssetof2164scaleatlassianwilliamsracingracecarsfeaturing55carlossainz23alexanderalbon",
       "premiumtoyotasortscarcollectorsetwhite"
     ],
     [
       "2026cadillaccelestiqdiecastcarhwevcollectiondarkgreen",
       "22fordmaverickcustompersonnalisediecastcarmaroon",
-      "76chevychevettediecasttoycar76250lightgreen",
       "96chevroletimpalassdiecasttoycar242250metallicgreen",
       "mazdarx3hwcompactkingsseriesdiecastmodelturquoise",
-      "premiumformula1toycarssetof2164scaleatlassianwilliamsracingracecarsfeaturing55carlossainz23alexanderalbon",
       "toonedvolkswagengolfmk1diecastcar172250yelllow"
     ]
   ]
