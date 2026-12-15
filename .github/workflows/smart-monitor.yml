@@ -1,32 +1,69 @@
 name: Smart Hot Wheels Monitor
+
 on:
   workflow_dispatch:
   schedule:
     - cron: '2-57/5 * * * *'
+
 permissions:
   contents: write
+
 concurrency:
   group: smart-hotwheels-monitor
   cancel-in-progress: false
+
 jobs:
   monitor:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+
     steps:
       - uses: actions/checkout@v5
+
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - name: Install dependencies
+
+      - name: Cache Python packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-python311-hotwheels-pip-v1
+          restore-keys: |
+            ${{ runner.os }}-python311-hotwheels-pip-
+
+      - name: Install Python dependencies
+        run: pip install requests playwright
+
+      - name: Get Playwright version
+        id: playwright-version
         run: |
-          pip install requests playwright
-          python -m playwright install --with-deps chromium
+          echo "version=$(python -c 'from importlib.metadata import version; print(version("playwright"))')" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Chromium browser
+        id: chromium-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-${{ runner.arch }}-chromium-${{ steps.playwright-version.outputs.version }}
+
+      - name: Install Chromium
+        if: steps.chromium-cache.outputs.cache-hit != 'true'
+        run: python -m playwright install chromium
+
+      - name: Check Chromium and system dependencies
+        run: |
+          if ! python -c 'from playwright.sync_api import sync_playwright; p = sync_playwright().start(); b = p.chromium.launch(headless=True); b.close(); p.stop()'; then
+            python -m playwright install --with-deps chromium
+          fi
+
       - name: Run monitor
         working-directory: hotwheels-monitor
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -u smart_monitor.py
+
       - name: Persist stock history
         if: always()
         run: |
