@@ -31,12 +31,20 @@ def visible(loc): return [x for x in loc.all() if x.is_visible()]
 def save(state):
     tmp=STATE.with_suffix('.tmp'); tmp.write_text(json.dumps(state,indent=2)); tmp.replace(STATE)
 
+class AccessRejected(Exception):
+    pass
+
 def discover(page):
     found={}
     raw=set()
     for source in (CATEGORY+'?sort=newarrivals', CATEGORY, CATEGORY+'?sort=bestseller'):
         try:
-            page.goto(source,wait_until='domcontentloaded',timeout=20000)
+            response = page.goto(source,wait_until='domcontentloaded',timeout=20000)
+            if response and response.status in (403, 429):
+                raise AccessRejected(f'Discovery HTTP {response.status}; stopping requests')
+            if not response or response.status != 200:
+                logging.warning('Discovery HTTP %s', response.status if response else 'no response')
+                continue
             page.wait_for_timeout(1500)
             for _ in range(8):
                 page.evaluate('window.scrollTo(0, document.body.scrollHeight)')
@@ -52,6 +60,8 @@ def discover(page):
                     if key not in found: count+=1
                     found[key]={'url':url,'title':title}
             logging.info('Discovery %s: %d additional eligible IDs',source,count)
+        except AccessRejected:
+            raise
         except Exception as e:
             logging.warning('Discovery source failed: %s',type(e).__name__)
     logging.info('Discovery totals: %d raw IDs, %d eligible IDs',len(raw),len(found))
@@ -63,7 +73,13 @@ def unconfirmed(key, reason):
 
 def inspect(page,key,item):
     response=page.goto(item['url'],wait_until='domcontentloaded',timeout=30000)
-    if not response or response.status!=200 or pid(page.url)!=key: return unconfirmed(key, 'HTTP status or URL identity mismatch')
+    status = response.status if response else None
+    if status in (403, 429):
+        raise AccessRejected(f'HTTP {status}; final URL={page.url.split(chr(63))[0]}')
+    if status != 200:
+        return unconfirmed(key, f'HTTP {status}; final URL={page.url.split(chr(63))[0]}')
+    if pid(page.url)!=key:
+        return unconfirmed(key, f'URL identity mismatch: expected {key}, got {pid(page.url)}; URL={page.url.split(chr(63))[0]}')
     page.wait_for_timeout(1200)
     for field in visible(page.locator('input.pin_in'))[:1]:
         field.fill(PIN)
@@ -188,15 +204,24 @@ def scan_worker(tasks, results, deadline):
             context=browser.new_context(viewport={'width':1440,'height':1000})
             page=context.new_page()
             try:
+                failures = 0
                 while time.monotonic()<deadline:
                     try: key,item=tasks.get_nowait()
                     except Empty: break
                     try: result=inspect(page,key,item)
+                    except AccessRejected as e:
+                        logging.warning('%s: %s; ending scan', key, e)
+                        results.put((key,None,time.time()))
+                        break
                     except Exception as e:
                         logging.warning('%s check failed: %s',key,type(e).__name__); result=None
                         if page.is_closed(): page=context.new_page()
                     results.put((key,result,time.time()))
-                    time.sleep(0.5)
+                    failures = failures + 1 if result is None else 0
+                    if failures >= 8:
+                        logging.warning('Eight consecutive unconfirmed checks; ending scan to avoid excessive requests')
+                        break
+                    time.sleep(2)
             finally: browser.close()
     except Exception as e: logging.warning('Worker failed: %s',type(e).__name__)
 
@@ -207,8 +232,12 @@ def main():
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True)
         page=browser.new_page(viewport={'width':1440,'height':1000})
+        blocked=False
         try:
             found=discover(page); catalog.update(found); logging.info('Discovered %d candidates; tracking %d',len(found),len(catalog)); save(state)
+        except AccessRejected as e:
+            blocked=True
+            logging.warning('%s',e)
         except Exception as e: logging.warning('Discovery failed: %s',type(e).__name__)
         page.close()
         catalog.update(WATCHLIST)
@@ -231,14 +260,16 @@ def main():
         while priority or general:
             keys.extend(priority[:3]); del priority[:3]
             keys.extend(general[:1]); del general[:1]
-        logging.info('Tracker version: parallel v5 (3 workers)')
+        logging.info('Tracker version: conservative v6 (1 worker)')
         logging.info('Pinned watchlist: %s', ', '.join(WATCHLIST))
         tasks, results=Queue(), Queue()
         for key in keys: tasks.put((key,catalog[key]))
         deadline=time.monotonic()+210
-        workers=[threading.Thread(target=scan_worker,args=(tasks,results,deadline)) for _ in range(3)]
+        workers=[threading.Thread(target=scan_worker,args=(tasks,results,deadline)) for _ in range(0 if blocked else 1)]
         for worker in workers: worker.start()
         checked=0
+        available=0
+        sold_out=0
         while any(worker.is_alive() for worker in workers) or not results.empty():
             try: key,result,checked_at=results.get(timeout=0.5)
             except Empty: continue
@@ -248,8 +279,10 @@ def main():
             old['latest_result']=result['status'] if result else 'unconfirmed'
             logging.info('%s%s %s', 'WATCHLIST ' if key in WATCHLIST else '',key,result or 'unconfirmed')
             if result and result['status']=='out_of_stock':
+                sold_out+=1
                 old.update(status='out_of_stock',notified=False)
             elif result and result['status']=='available':
+                available+=1
                 event='RESTOCK' if old.get('status')=='out_of_stock' else 'AVAILABLE'
                 old.update(status='available',title=result['title'],confirmed=time.time())
                 if not old.get('notified'):
@@ -260,7 +293,7 @@ def main():
                         state['summary_alert_pending']=True
             save(state)
         for worker in workers: worker.join()
-        logging.info("Coverage: %s/%s products checked",checked,len(keys))
+        logging.info("Coverage: %s/%s attempted; %s verified (%s available, %s out of stock); %s unconfirmed; %s not attempted",checked,len(keys),available+sold_out,available,sold_out,checked-available-sold_out,len(keys)-checked)
         summary, signature=stock_summary(state)
         if state.get('summary_alert_pending', False) or time.time()-state.get('last_summary_sent',0)>=SUMMARY_INTERVAL:
             if send(summary, parse_mode="HTML"):
