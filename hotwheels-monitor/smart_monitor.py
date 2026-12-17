@@ -14,10 +14,10 @@ BRANDS = r'chevelle|el camino|firebird|trans am|volkswahen|dino 206|dino 246|she
 WATCHLIST = {
     '25045161': {'title': 'Nissan Skyline GT-R BNR34 Black', 'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-nissan-skyline-gt-rbnr34-die-cast-car-from-hw-j-importss-series-199-250-black/25045161/product-detail'},
     '25045656': {'title': 'Porsche 911 GT3 RS Cyan', 'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-porsche-911-gt3-rs-die-cast-model-cyan/25045656/product-detail'},
-    '25045642': {'title': 'McLaren F1 Royal Blue', 'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-mclaren-f1hw-fan-driven-series-die-cast-mode-royal-blue/25045642/product-detail'},
+    '24775936': {'title': 'McLaren W1 Green', 'url': 'https://www.firstcry.com/hot-wheels/hot-wheels-custom-personnalise-2020-honda-e-115-250-toy-car-white-and-black/24776077/product-detail'},
 }
 PRIORITY = r'nissan|skyline|gt[ -]?r|porsche|porshe|porche|bmw|pagani|ferrari|ferarri|lamborghini|lamborgini|mclaren|bugatti|koenigsegg|mercedes|supra|nsx'
-WATCH_TERMS = {'25045161': ('nissan','skyline','black'), '25045656': ('porsche','911','gt3','cyan'), '25045642': ('mclaren','f1','blue')}
+WATCH_TERMS = {'25045161': ('nissan','skyline','black'), '25045656': ('porsche','911','gt3','cyan'), '24775936': ('mclaren','w1','green')}
 logging.basicConfig(level=logging.INFO, format='%(levelname)s %(message)s')
 def norm(s): return re.sub(r'[^a-z0-9]', '', re.sub(r'&', ' and ', s.lower()))
 
