@@ -851,19 +851,19 @@
       "latest_result": "unconfirmed"
     },
     "24476471": {
-      "checked": 1798130421.6488783,
-      "status": "available",
-      "notified": true,
-      "latest_result": "available",
+      "checked": 1798130915.7740808,
+      "status": "out_of_stock",
+      "notified": false,
+      "latest_result": "out_of_stock",
       "title": "Hot Wheels Mcmurtry Spirling Die Cast Car #25/250 -Dark Green",
       "confirmed": 1798130426.6421912
     },
     "24476799": {
       "title": "Hot Wheels Tooned Volkswagen Golf Mk1 Die Cast Car #172/250 -Yelllow",
-      "checked": 1798130419.910077,
+      "checked": 1798130913.4377527,
       "latest_result": "available",
       "status": "available",
-      "confirmed": 1798130421.6445687,
+      "confirmed": 1798130915.7694829,
       "notified": true
     },
     "24476257": {
@@ -875,19 +875,19 @@
       "latest_result": "unconfirmed"
     },
     "24476803": {
-      "checked": 1798130426.6464982,
+      "checked": 1798130915.774202,
       "status": "available",
       "notified": true,
       "title": "Hot Wheels '76 Chevy Chevette Die cast toy car #76/250 -Light Green",
-      "confirmed": 1798130427.5026155,
+      "confirmed": 1798130916.6251674,
       "latest_result": "available"
     },
     "24476804": {
-      "checked": 1798130427.5069504,
+      "checked": 1798130916.6294537,
       "status": "available",
       "notified": true,
       "title": "Hot Wheels Cupra e-Racer Die cast Toy car #37/250 - Blue",
-      "confirmed": 1798130428.382325,
+      "confirmed": 1798130917.5124848,
       "latest_result": "available"
     },
     "24476435": {
@@ -933,7 +933,7 @@
     },
     "24776077": {
       "title": "Hot Wheels Custom / Personnalise 2020 Honda e (115/250) Toy Car White & Black",
-      "checked": 1798130552.4317946,
+      "checked": 1798130810.501384,
       "latest_result": "out_of_stock",
       "status": "out_of_stock",
       "confirmed": 1798110353.4100285,
@@ -945,7 +945,7 @@
     },
     "24776064": {
       "title": "Hot Wheels 64 Dodge 330 (126/250) Toy Car - Red",
-      "checked": 1798130552.4314206,
+      "checked": 1798130810.5011487,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -957,7 +957,7 @@
     },
     "24776075": {
       "title": "Hot Wheels 2019 Audi R8 Spyder (130/250) Toy Car -Silver",
-      "checked": 1798130552.4316094,
+      "checked": 1798130810.5012565,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -965,10 +965,10 @@
     },
     "24776076": {
       "title": "Hot Wheels Custom/Personnalise 72 Chevy Luv (127/250) Die-Cast Toy Car - White & Blue",
-      "checked": 1798130552.4318945,
+      "checked": 1798130810.5014498,
       "latest_result": "available",
       "status": "available",
-      "confirmed": 1798130554.240587,
+      "confirmed": 1798130812.8215222,
       "notified": true
     },
     "24475217": {
@@ -1064,34 +1064,34 @@
       "latest_result": "unconfirmed"
     },
     "25044731": {
-      "checked": 1798130539.876707,
+      "checked": 1798130800.961928,
       "status": "available",
       "notified": true,
-      "latest_result": "available",
+      "latest_result": "unconfirmed",
       "title": "Hot Wheels Jaguar XJC V12 COUPE Die Cast Free Wheel Toy Car - Black",
       "confirmed": 1798130544.8654459
     },
     "25045640": {
       "title": "Hot Wheels 2026 Cadillac celestiq Die cast car (HW EV collection)) Dark Green",
-      "checked": 1798130539.8764489,
+      "checked": 1798130800.961773,
       "status": "out_of_stock",
-      "latest_result": "out_of_stock",
+      "latest_result": "unconfirmed",
       "notified": false,
       "confirmed": 1798129755.8032675
     },
     "25045642": {
       "title": "Hot Wheels McLaren F1(HW Fan Driven Series) Die cast mode Royal Blue",
-      "checked": 1798130538.0336115,
+      "checked": 1798130800.961579,
       "status": "available",
-      "latest_result": "available",
+      "latest_result": "unconfirmed",
       "notified": true,
       "confirmed": 1798130538.985045
     },
     "25045647": {
-      "checked": 1798130539.8763642,
+      "checked": 1798130800.9616978,
       "status": "out_of_stock",
       "notified": false,
-      "latest_result": "out_of_stock",
+      "latest_result": "unconfirmed",
       "title": "Hot Wheels Mazda RX-7 Die cast Toy car(NightSpeed Series) Bright Yellow",
       "confirmed": 1798129754.9931166
     },
@@ -1101,15 +1101,15 @@
     },
     "25045161": {
       "title": "Hot Wheels Nissan Skyline GT-R(BNR34) Die cast car from HW -J-Importss Series #199/250 -Black",
-      "checked": 1798130538.0334792,
+      "checked": 1798130800.9614766,
       "status": "out_of_stock",
-      "latest_result": "out_of_stock",
+      "latest_result": "unconfirmed",
       "notified": false,
       "confirmed": 1798122891.222786
     },
     "25045466": {
-      "checked": 1798130538.9910855,
-      "latest_result": "available",
+      "checked": 1798130800.961642,
+      "latest_result": "unconfirmed",
       "status": "available",
       "title": "Hot Wheels Mercedes-Benz CLA HW (HW EURO ) Die cast car Orange",
       "confirmed": 1798130539.8714268,
@@ -1117,14 +1117,14 @@
     },
     "25045655": {
       "title": "Hot Wheels Ford F-150 Lightning Super truck Die Cast Model White",
-      "checked": 1798130548.5933127,
+      "checked": 1798130804.655916,
       "latest_result": "available",
       "status": "available",
-      "confirmed": 1798130548.6929755,
+      "confirmed": 1798130804.7668185,
       "notified": true
     },
     "25045653": {
-      "checked": 1798130548.5930185,
+      "checked": 1798130804.65574,
       "latest_result": "out_of_stock",
       "status": "out_of_stock",
       "title": "Hot Wheels 1985 Honda Cr-X(Hw J-Imports Series) Die Cast Model -Teal",
@@ -1137,14 +1137,14 @@
     },
     "25045656": {
       "title": "Hot Wheels Porsche 911 Gt3 Rs Die Cast Model- Cyan",
-      "checked": 1798130548.5927398,
+      "checked": 1798130804.6555555,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
       "confirmed": 1798010541.6494026
     },
     "25045658": {
-      "checked": 1798130548.5929303,
+      "checked": 1798130804.6556833,
       "status": "out_of_stock",
       "title": "Hot Wheels Mazda Rx-3 (Hw Compact Kings Series) Die Cast Model - Turquoise",
       "confirmed": 1798126344.832104,
@@ -1201,15 +1201,15 @@
     },
     "25052627": {
       "title": "Hot Wheels Pagani Zonda Cinque Die cast car (HW Euro series) #42/250 - Lime Green",
-      "checked": 1798130558.7992702,
+      "checked": 1798130817.7995415,
       "status": "available",
       "latest_result": "available",
       "notified": true,
-      "confirmed": 1798130558.9600396
+      "confirmed": 1798130817.9520035
     },
     "25052440": {
       "title": "Hot Wheels Ferrari 308 GTS Die cast car(Ferrari Series) #33/250, - Red",
-      "checked": 1798130558.9651895,
+      "checked": 1798130818.0035155,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1224,7 +1224,7 @@
       "latest_result": "unconfirmed"
     },
     "25052396": {
-      "checked": 1798130558.9653542,
+      "checked": 1798130818.0037377,
       "latest_result": "out_of_stock",
       "status": "out_of_stock",
       "title": "Hot Wheels '15 Dodge Challenger SRT Die cast car (Speed Blur Series) #24/250 - White",
@@ -1257,15 +1257,15 @@
     },
     "25045641": {
       "title": "Hot Wheels Toyota AE86 Sprinter Trueno Die Cast Free Wheel Car - Cream",
-      "checked": 1798130539.876644,
+      "checked": 1798130800.961875,
       "status": "out_of_stock",
-      "latest_result": "out_of_stock",
+      "latest_result": "unconfirmed",
       "confirmed": 1798120016.2259576,
       "notified": false
     },
     "25053199": {
       "title": "Hot Wheels '67 Pontiac Firebird 400 Die Cast Car (Cool Classic Series) #249/250- Metallic Blue",
-      "checked": 1798130617.1207726,
+      "checked": 1798130901.4966657,
       "latest_result": "out_of_stock",
       "status": "out_of_stock",
       "notified": false,
@@ -1289,7 +1289,7 @@
     },
     "25053204": {
       "title": "Hot Wheels Bmw M4 Gt3 Die Cast Car (Hw Starting Grid ) #73/250 - Black",
-      "checked": 1798130617.1203704,
+      "checked": 1798130901.4963553,
       "latest_result": "out_of_stock",
       "status": "out_of_stock",
       "notified": false,
@@ -1409,14 +1409,14 @@
     },
     "24854851": {
       "title": "Hot Wheels Car Culture Team Transport #95 '89 Porsche 944 Turbo and 2008 Porsche Cayenne in Orange",
-      "checked": 1798130649.7273118,
+      "checked": 1798130940.7686892,
       "status": "out_of_stock",
       "latest_result": "likely_out_of_stock",
       "notified": false
     },
     "24854849": {
       "title": "Hot Wheels Premium Car culture team Transport Rob 'N Pinks Car and 17 FOrd F-150 Raptor in White",
-      "checked": 1798130654.7631383,
+      "checked": 1798130945.3593946,
       "status": "available",
       "latest_result": "unconfirmed",
       "notified": true,
@@ -1483,7 +1483,7 @@
     },
     "25045657": {
       "title": "Hot Wheels Corvette C7 Z06 (Hw Night Speed Series) Die Cast Model - White",
-      "checked": 1798130548.5928397,
+      "checked": 1798130804.65564,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1497,14 +1497,14 @@
       "title": "Hot Wheels Mazda RX-3 (142/250) Toy Car - Blue & Red"
     },
     "22240191": {
-      "checked": 1798130343.1951401,
+      "checked": 1798130844.2780871,
       "status": "out_of_stock",
       "notified": false,
       "latest_result": "unconfirmed",
       "title": "Hot Wheels 85 Honda City Turbo II (105/250) Toy Car - Black"
     },
     "22240221": {
-      "checked": 1798130352.7008908,
+      "checked": 1798130866.2389245,
       "status": "out_of_stock",
       "notified": false,
       "latest_result": "unconfirmed",
@@ -1512,7 +1512,7 @@
     },
     "24476798": {
       "title": "Hot Wheels '23 RAM 1500 Die Cast Toy #234/250 -Purple",
-      "checked": 1798130428.388399,
+      "checked": 1798130917.5167558,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1536,7 +1536,7 @@
     },
     "24775936": {
       "title": "Hot Wheels Die-Cast Toy Car McLaren W1 (74/250) - Green",
-      "checked": 1798130552.4312317,
+      "checked": 1798130810.5010054,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1552,7 +1552,7 @@
     },
     "24776061": {
       "title": "Hot Wheels NISSAN SKYLINE HT 2000GT-X (244/250) Toy Car - Black",
-      "checked": 1798130552.431333,
+      "checked": 1798130810.5010872,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
@@ -1565,7 +1565,7 @@
       "notified": false
     },
     "22591626": {
-      "checked": 1798130369.4448185,
+      "checked": 1798130870.5052307,
       "status": "available",
       "notified": true,
       "latest_result": "likely_out_of_stock",
@@ -1581,7 +1581,7 @@
       "confirmed": 1798104700.13107
     },
     "22548069": {
-      "checked": 1798130392.9827838,
+      "checked": 1798130886.9572365,
       "latest_result": "likely_out_of_stock",
       "status": "out_of_stock",
       "notified": false,
@@ -1589,7 +1589,7 @@
     },
     "24761908": {
       "title": "Hot Wheels Nissan Skyline 2000 GT-R Die Cast Free Wheel Toy Car - Light Grey",
-      "checked": 1798130584.8241074,
+      "checked": 1798130861.917601,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1609,7 +1609,7 @@
     },
     "25053200": {
       "title": "Hot Wheels '84 Audi Sport Quattro Die Cast Car (Hw Dirt Series) #2/250 - Dark Green",
-      "checked": 1798130617.1205018,
+      "checked": 1798130901.4964285,
       "latest_result": "out_of_stock",
       "status": "out_of_stock",
       "notified": false,
@@ -1637,7 +1637,7 @@
     },
     "24776024": {
       "title": "Hot Wheels 89 Mazda Savanna RX-7 FC3S (112/250) Toy Car - Green",
-      "checked": 1798130552.4316947,
+      "checked": 1798130810.5013132,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1682,7 +1682,7 @@
     },
     "24776065": {
       "title": "Hot Wheels Dino 206 GT (150/250) Die Cast Toy Car - Yellow",
-      "checked": 1798130552.4315233,
+      "checked": 1798130810.5012007,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
@@ -1724,14 +1724,14 @@
     },
     "24854850": {
       "title": "Hot Wheels Car Culture Team Transport #97 Porsche 911 Gt3 R(992) With Fleet Flyer Transport Truck in Light Green",
-      "checked": 1798130659.3887172,
+      "checked": 1798130949.6743379,
       "status": "out_of_stock",
       "latest_result": "unconfirmed",
       "notified": false
     },
     "25052763": {
       "title": "Hot Wheels Ford GT40 die cast car (Mid Engines series) #21/250 - Black",
-      "checked": 1798130415.5761673,
+      "checked": 1798130909.8096395,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1767,7 +1767,7 @@
     },
     "24776090": {
       "title": "Hot Wheels Lucid Air (59/250) Toy Car - Blue",
-      "checked": 1798130448.9721742,
+      "checked": 1798130960.7201607,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
@@ -1781,7 +1781,7 @@
     },
     "24776080": {
       "title": "Hot Wheels Die Cast Free Wheel 161/250 70 Ford Escort Toy Car -Grey",
-      "checked": 1798130448.9721098,
+      "checked": 1798130960.7200952,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1808,28 +1808,28 @@
     },
     "24525299": {
       "title": "Hot Wheels Volvo 240 Drift Camper/Roulotte De Derapage Die Cast Toy Truck - Green",
-      "checked": 1798130469.8975039,
+      "checked": 1798130964.2731025,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
     },
     "24525296": {
       "title": "Hot Wheels Chevy Silverado Driftcation Die Cast Toy Truck - Yellow/Red",
-      "checked": 1798130469.8975809,
+      "checked": 1798130964.273176,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
     },
     "24472644": {
       "title": "Hot Wheels Audi TT Safari Die Cast Free Wheel Toy Car - White",
-      "checked": 1798130477.4992158,
+      "checked": 1798130971.5936203,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
     },
     "24473474": {
       "title": "Hot Wheels Maserati Die Cast Free Wheel Toy Car - Black",
-      "checked": 1798130477.4992816,
+      "checked": 1798130971.5936868,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
@@ -1843,7 +1843,7 @@
     },
     "24473495": {
       "title": "Hot Wheels Ford Galaxie Die-Cast Toy Car - Blue",
-      "checked": 1798130480.9505174,
+      "checked": 1798130983.0037034,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
@@ -1910,7 +1910,7 @@
     },
     "23345758": {
       "title": "Hot Wheels Die Cast Free Wheel 171/250 1983 Porsche 928S - Black",
-      "checked": 1798130644.7940686,
+      "checked": 1798130936.4108431,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
@@ -1937,14 +1937,14 @@
     },
     "23076122": {
       "title": "Hot Wheels 69 Chevelle (53/250) Die Cast Free Wheel Toy Car - Green",
-      "checked": 1798130373.4712627,
+      "checked": 1798130874.162656,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
       "confirmed": 1797915626.546049
     },
     "25079675": {
-      "checked": 1798130700.558604,
+      "checked": 1798130987.2014127,
       "title": "Hot Wheels Premium car culture McLaren 2-Pack Die cast Free Wheel models - White",
       "latest_result": "likely_out_of_stock",
       "status": "available",
@@ -1952,20 +1952,20 @@
       "notified": true
     },
     "22592495": {
-      "checked": 1798130402.4763398,
+      "checked": 1798130906.007369,
       "title": "Hot Wheels Premium 27 Kick Sauber- F1 Team Car - Green",
       "latest_result": "unconfirmed"
     },
     "23346007": {
       "title": "Hot Wheels Die Cast Free Wheel 181/250 Mercedes Benz CLA HW Toy Car - Blue",
-      "checked": 1798130712.834555,
+      "checked": 1798130999.5434802,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
     },
     "23345760": {
       "title": "Hot Wheels 128/250 Datsun 620 Die Cast Free Wheel Toy Car - Orange",
-      "checked": 1798130712.834713,
+      "checked": 1798130999.5435953,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1973,39 +1973,39 @@
     },
     "24961454": {
       "title": "Hot Wheels Premium 2025 Scuderia Ferrari Hp #16 1:64 Scale formula 1 Die cast model Car",
-      "checked": 1798130687.8271058,
+      "checked": 1798130975.424777,
       "status": "available",
       "latest_result": "available",
       "notified": true,
-      "confirmed": 1798130689.5985258
+      "confirmed": 1798130976.3108742
     },
     "24961456": {
       "title": "Hot Wheels Premium 2025 Formula1 Aston Martin Aramco #14 Diecast Car Metallic Green",
-      "checked": 1798130690.467204,
+      "checked": 1798130977.1609979,
       "status": "available",
       "latest_result": "available",
       "notified": true,
-      "confirmed": 1798130691.3393362
+      "confirmed": 1798130978.14449
     },
     "24961455": {
       "title": "Hot Wheels Premium F1 Race Team Oracle Red Bull Racing #22 Die cast toy car -Navy Blue",
-      "checked": 1798130689.6039574,
+      "checked": 1798130976.3154097,
       "status": "available",
       "latest_result": "available",
       "notified": true,
-      "confirmed": 1798130690.462051
+      "confirmed": 1798130977.1567051
     },
     "24961457": {
       "title": "Hot Wheels Premium 1:64 Scale Formula 1 2025 Atlassian Williams Racing #23 Die cast model car- Blue",
-      "checked": 1798130691.3443925,
+      "checked": 1798130978.2005084,
       "status": "available",
       "latest_result": "available",
-      "confirmed": 1798130692.1943088,
+      "confirmed": 1798130979.2934735,
       "notified": true
     },
     "23354966": {
       "title": "Hot Wheels Die Cast Free Wheel 86/250 VW ID Buzz Bomb Toy Car -  Blue",
-      "checked": 1798130435.9217815,
+      "checked": 1798130953.2430902,
       "latest_result": "unconfirmed",
       "status": "out_of_stock",
       "notified": false,
@@ -2013,7 +2013,7 @@
     },
     "23353374": {
       "title": "Hot Wheels Die Cast Free Wheel 161/250 70 Ford Escort Toy Car - Brown",
-      "checked": 1798130435.9220018,
+      "checked": 1798130953.2432914,
       "latest_result": "unconfirmed",
       "status": "out_of_stock",
       "notified": false
@@ -2039,7 +2039,7 @@
     },
     "24892757": {
       "title": "Hot Wheels Universal Monsters Rip Rod The Mummy Die Cast Free Wheel Toy Jeep - Mustard",
-      "checked": 1798130315.400525,
+      "checked": 1798130826.7452166,
       "status": "out_of_stock",
       "latest_result": "likely_out_of_stock",
       "notified": false,
@@ -2047,7 +2047,7 @@
     },
     "24892749": {
       "title": "Hot Wheels '40 Ford 'The Bride of Frankenstein Die Cast Free Wheel Toy Jeep - White",
-      "checked": 1798130305.8626728,
+      "checked": 1798130822.42702,
       "status": "out_of_stock",
       "latest_result": "likely_out_of_stock",
       "confirmed": 1797856504.957689,
@@ -2055,7 +2055,7 @@
     },
     "24892748": {
       "title": "Hot Wheels '55 Chevy Panel 'Dracula Die Cast Free Wheel Toy Jeep - Grey",
-      "checked": 1798130320.274012,
+      "checked": 1798130831.0098243,
       "status": "out_of_stock",
       "latest_result": "likely_out_of_stock",
       "notified": false
@@ -2072,7 +2072,7 @@
       "latest_result": "unconfirmed"
     },
     "24999461": {
-      "checked": 1798130348.1171114,
+      "checked": 1798130848.5840795,
       "latest_result": "unconfirmed"
     },
     "23351190": {
@@ -2086,14 +2086,14 @@
     },
     "24503750": {
       "title": "Hot Wheels '33 Ford Lo Boy Die Cast Free Wheel Toy Car - White",
-      "checked": 1798130679.8254313,
+      "checked": 1798130967.7909806,
       "latest_result": "unconfirmed",
       "status": "out_of_stock",
       "notified": false
     },
     "24503751": {
       "title": "Hot Wheels '68 Corvette Gas Monkey Garage Die Cast Free Wheel Toy Car - Golden",
-      "checked": 1798130679.8256886,
+      "checked": 1798130967.7911472,
       "latest_result": "unconfirmed",
       "status": "out_of_stock",
       "notified": false
@@ -2103,11 +2103,11 @@
       "latest_result": "unconfirmed"
     },
     "24768903": {
-      "checked": 1798130603.2857232,
+      "checked": 1798130878.3223,
       "latest_result": "unconfirmed"
     },
     "24236112": {
-      "checked": 1798130324.9581628,
+      "checked": 1798130839.7479217,
       "latest_result": "likely_out_of_stock",
       "title": "Hot Wheels Datsun Sunny Coupe 1972 Toy Car Die Cast Model with Realistic Design - Orange",
       "status": "available",
@@ -2116,7 +2116,7 @@
     },
     "24503821": {
       "title": "Hot Wheels Custom '62 Chevy Pickup Die Cast Free Wheel Toy Car - Black/Red",
-      "checked": 1798130679.8257904,
+      "checked": 1798130967.7912192,
       "status": "out_of_stock",
       "latest_result": "unconfirmed",
       "notified": false
@@ -2126,12 +2126,12 @@
       "latest_result": "unconfirmed"
     },
     "22928010": {
-      "checked": 1798130397.6170058,
+      "checked": 1798130891.1720433,
       "latest_result": "unconfirmed"
     },
     "23345424": {
       "title": "Hot Wheels Die Cast Free Wheel 57/250 Cadillac Celestio - Navy Blue",
-      "checked": 1798130644.7944503,
+      "checked": 1798130936.411096,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
@@ -2144,16 +2144,16 @@
       "notified": false
     },
     "22928007": {
-      "checked": 1798130379.5006185,
+      "checked": 1798130882.6379895,
       "latest_result": "unconfirmed"
     },
     "23074613": {
       "title": "Hot Wheels Free Wheel Die Cast 59 Chevy Impala (44/250) Toy Car - White/Green",
-      "checked": 1798130666.6436071,
+      "checked": 1798130957.2231083,
       "latest_result": "unconfirmed"
     },
     "22240196": {
-      "checked": 1798130563.235582,
+      "checked": 1798131003.9215806,
       "title": "Hot Wheels Renault Espace F1 (99/250) Toy Car - Blue",
       "latest_result": "likely_out_of_stock"
     },
@@ -2170,7 +2170,7 @@
       "notified": true
     },
     "24390953": {
-      "checked": 1798130612.6209817,
+      "checked": 1798130896.0514905,
       "title": "Hot Wheels Enzo Ferrari Die Cast Free Wheel Toy Car - Red",
       "latest_result": "likely_out_of_stock",
       "status": "available",
@@ -2178,22 +2178,22 @@
       "notified": true
     },
     "24514777": {
-      "checked": 1798130571.310821,
+      "checked": 1798130835.1726856,
       "latest_result": "unconfirmed"
     },
     "24514776": {
-      "checked": 1798130575.4920375,
+      "checked": 1798130852.7844503,
       "latest_result": "unconfirmed"
     },
     "24514773": {
       "title": "Hot Wheels BMW M3 Wagon Die Cast Free Wheel Toy Car - Blue & Gold",
-      "checked": 1798130640.641238,
+      "checked": 1798130932.258691,
       "status": "out_of_stock",
       "latest_result": "likely_out_of_stock",
       "notified": false
     },
     "24390955": {
-      "checked": 1798130580.3291838,
+      "checked": 1798130857.5290549,
       "title": "Hot Wheels 1989 Mercedes-Benz 560 SEC AMG Die Cast Free Wheel Toy Car - White",
       "latest_result": "unconfirmed",
       "status": "available",
@@ -2243,20 +2243,20 @@
   "summary_alert_pending": false,
   "group_listings": {
     "24783759": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-duck-n-roll-toy-car-pink/24783759/product-detail",
-      "title": "hot wheels duck n roll toy car pink"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-chop-n-bloc-182-250-toy-car-red-white/24783759/product-detail",
+      "title": "hot wheels chop n bloc 182 250 toy car red white"
     },
     "24783698": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-duck-n-roll-toy-car-pink/24783698/product-detail",
-      "title": "hot wheels duck n roll toy car pink"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-chop-n-bloc-182-250-toy-car-red-white/24783698/product-detail",
+      "title": "hot wheels chop n bloc 182 250 toy car red white"
     },
     "24783758": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-duck-n-roll-toy-car-pink/24783758/product-detail",
-      "title": "hot wheels duck n roll toy car pink"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-chop-n-bloc-182-250-toy-car-red-white/24783758/product-detail",
+      "title": "hot wheels chop n bloc 182 250 toy car red white"
     },
     "24783697": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-duck-n-roll-toy-car-pink/24783697/product-detail",
-      "title": "hot wheels duck n roll toy car pink"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-chop-n-bloc-182-250-toy-car-red-white/24783697/product-detail",
+      "title": "hot wheels chop n bloc 182 250 toy car red white"
     },
     "24476471": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheels-tooned-purple-passion-die-cast-toy-148-250-green/24476471/product-detail",
@@ -2871,12 +2871,12 @@
       "title": "hot wheels monster trucks twin mill die cast free wheel toy truck yellow"
     },
     "25077052": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-trucks-roof-raisers-4pack-die-cast-free-wheel-monster-cars-multicolour/25077052/product-detail",
-      "title": "hot wheels monster trucks roof raisers 4pack die cast free wheel monster cars multicolour"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-trucks-roof-raisers-4pack-,-die-cast-free-wheel-monster-cars-multicolour/25077052/product-detail",
+      "title": "hot wheels monster trucks roof raisers 4pack , die cast free wheel monster cars multicolour"
     },
     "24700944": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-trucks-1-64-scale-monster-trucks-toy-trucks-set-of-4-giant-wheels-favorite-characters-and-cool-designs-multicolor/24700944/product-detail",
-      "title": "hot wheels monster trucks 1 64 scale monster trucks toy trucks set of 4 giant wheels favorite characters and cool designs multicolor"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-trucks,-1-64-scale-monster-trucks-toy-trucks,-set-of-4,-giant-wheels,-favorite-characters-and-cool-designs-multicolor/24700944/product-detail",
+      "title": "hot wheels monster trucks, 1 64 scale monster trucks toy trucks, set of 4, giant wheels, favorite characters and cool designs multicolor"
     },
     "24912064": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheels-jnd72-monster-truck-trophy-champion-black/24912064/product-detail",
@@ -2959,40 +2959,40 @@
       "title": "hot wheels deora tooned die cast free wheel toy car maroon"
     },
     "24568707": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-triceratops-monst-er-trucks-dark-green-color/24568707/product-detail",
-      "title": "hot wheels triceratops monst er trucks dark green color"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-sand-blazer-monster-trucks-blue/24568707/product-detail",
+      "title": "hot wheels sand blazer monster trucks blue"
     },
     "24568736": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-triceratops-monst-er-trucks-dark-green-color/24568736/product-detail",
-      "title": "hot wheels triceratops monst er trucks dark green color"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-sand-blazer-monster-trucks-blue/24568736/product-detail",
+      "title": "hot wheels sand blazer monster trucks blue"
     },
     "24568743": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-triceratops-monst-er-trucks-dark-green-color/24568743/product-detail",
-      "title": "hot wheels triceratops monst er trucks dark green color"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-sand-blazer-monster-trucks-blue/24568743/product-detail",
+      "title": "hot wheels sand blazer monster trucks blue"
     },
     "24568737": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-triceratops-monst-er-trucks-dark-green-color/24568737/product-detail",
-      "title": "hot wheels triceratops monst er trucks dark green color"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-sand-blazer-monster-trucks-blue/24568737/product-detail",
+      "title": "hot wheels sand blazer monster trucks blue"
     },
     "24568740": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-triceratops-monst-er-trucks-dark-green-color/24568740/product-detail",
-      "title": "hot wheels triceratops monst er trucks dark green color"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-sand-blazer-monster-trucks-blue/24568740/product-detail",
+      "title": "hot wheels sand blazer monster trucks blue"
     },
     "24568742": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-triceratops-monst-er-trucks-dark-green-color/24568742/product-detail",
-      "title": "hot wheels triceratops monst er trucks dark green color"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-sand-blazer-monster-trucks-blue/24568742/product-detail",
+      "title": "hot wheels sand blazer monster trucks blue"
     },
     "24514757": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-color-shifters-motosaurus-monster-truck-vehicle-red/24514757/product-detail",
-      "title": "hot wheels die cast free wheel color shifters motosaurus monster truck vehicle red"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-color-shifters-pure-muscle-monster-truck-vehicle-orange/24514757/product-detail",
+      "title": "hot wheels die cast free wheel color shifters pure muscle monster truck vehicle orange"
     },
     "24514758": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-color-shifters-motosaurus-monster-truck-vehicle-red/24514758/product-detail",
-      "title": "hot wheels die cast free wheel color shifters motosaurus monster truck vehicle red"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-color-shifters-pure-muscle-monster-truck-vehicle-orange/24514758/product-detail",
+      "title": "hot wheels die cast free wheel color shifters pure muscle monster truck vehicle orange"
     },
     "24514759": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-color-shifters-motosaurus-monster-truck-vehicle-red/24514759/product-detail",
-      "title": "hot wheels die cast free wheel color shifters motosaurus monster truck vehicle red"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-color-shifters-pure-muscle-monster-truck-vehicle-orange/24514759/product-detail",
+      "title": "hot wheels die cast free wheel color shifters pure muscle monster truck vehicle orange"
     },
     "24505759": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheels-diecast-toy-car-trophy-case-free-wheel-model-with-smooth-rolling-wheels-pack-of-5-multicolor/24505759/product-detail",
@@ -3035,48 +3035,48 @@
       "title": "hot wheels color shifters mighty grey"
     },
     "24514761": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-concrete-crusher-sea-green/24514761/product-detail",
-      "title": "hot wheels die cast free wheel monster trucks concrete crusher sea green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-loco-punk-multi-color/24514761/product-detail",
+      "title": "hot wheels die cast free wheel monster trucks loco punk multi color"
     },
     "24514770": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-concrete-crusher-sea-green/24514770/product-detail",
-      "title": "hot wheels die cast free wheel monster trucks concrete crusher sea green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-loco-punk-multi-color/24514770/product-detail",
+      "title": "hot wheels die cast free wheel monster trucks loco punk multi color"
     },
     "24514769": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-concrete-crusher-sea-green/24514769/product-detail",
-      "title": "hot wheels die cast free wheel monster trucks concrete crusher sea green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-loco-punk-multi-color/24514769/product-detail",
+      "title": "hot wheels die cast free wheel monster trucks loco punk multi color"
     },
     "24514771": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-concrete-crusher-sea-green/24514771/product-detail",
-      "title": "hot wheels die cast free wheel monster trucks concrete crusher sea green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-loco-punk-multi-color/24514771/product-detail",
+      "title": "hot wheels die cast free wheel monster trucks loco punk multi color"
     },
     "24514780": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-street-wiener-toy-car-yellow-red/24514780/product-detail",
-      "title": "hot wheels color shifters street wiener toy car yellow red"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-jester-toy-car-green/24514780/product-detail",
+      "title": "hot wheels color shifters jester toy car green"
     },
     "24514782": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-street-wiener-toy-car-yellow-red/24514782/product-detail",
-      "title": "hot wheels color shifters street wiener toy car yellow red"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-jester-toy-car-green/24514782/product-detail",
+      "title": "hot wheels color shifters jester toy car green"
     },
     "24514786": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-street-wiener-toy-car-yellow-red/24514786/product-detail",
-      "title": "hot wheels color shifters street wiener toy car yellow red"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-jester-toy-car-green/24514786/product-detail",
+      "title": "hot wheels color shifters jester toy car green"
     },
     "24514785": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-street-wiener-toy-car-yellow-red/24514785/product-detail",
-      "title": "hot wheels color shifters street wiener toy car yellow red"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-jester-toy-car-green/24514785/product-detail",
+      "title": "hot wheels color shifters jester toy car green"
     },
     "24525300": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-semi-twin-mill-die-cast-toy-truck-blue-grey/24525300/product-detail",
-      "title": "hot wheels semi twin mill die cast toy truck blue grey"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-hot-meals-die-cast-toy-truck-red/24525300/product-detail",
+      "title": "hot wheels hot meals die cast toy truck red"
     },
     "24525299": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-semi-twin-mill-die-cast-toy-truck-blue-grey/24525299/product-detail",
-      "title": "hot wheels semi twin mill die cast toy truck blue grey"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-hot-meals-die-cast-toy-truck-red/24525299/product-detail",
+      "title": "hot wheels hot meals die cast toy truck red"
     },
     "24525301": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-semi-twin-mill-die-cast-toy-truck-blue-grey/24525301/product-detail",
-      "title": "hot wheels semi twin mill die cast toy truck blue grey"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-hot-meals-die-cast-toy-truck-red/24525301/product-detail",
+      "title": "hot wheels hot meals die cast toy truck red"
     },
     "24473388": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheels-hoto-roto-die-cast-free-wheel-toy-car-golden/24473388/product-detail",
@@ -3139,28 +3139,28 @@
       "title": "hot wheels super rigs aqualiner wheel car yellow, white and grey"
     },
     "24299518": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-neon-smasher-monster-truck-toy-green/24299518/product-detail",
-      "title": "hot wheels monster neon smasher monster truck toy green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-trucks-neon-smashers-podium-crasher-1-64-scale-toy-vehicle-pink/24299518/product-detail",
+      "title": "hot wheels monster trucks neon smashers podium crasher 1 64 scale toy vehicle pink"
     },
     "24299520": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-neon-smasher-monster-truck-toy-green/24299520/product-detail",
-      "title": "hot wheels monster neon smasher monster truck toy green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-trucks-neon-smashers-podium-crasher-1-64-scale-toy-vehicle-pink/24299520/product-detail",
+      "title": "hot wheels monster trucks neon smashers podium crasher 1 64 scale toy vehicle pink"
     },
     "24299521": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-neon-smasher-monster-truck-toy-green/24299521/product-detail",
-      "title": "hot wheels monster neon smasher monster truck toy green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-trucks-neon-smashers-podium-crasher-1-64-scale-toy-vehicle-pink/24299521/product-detail",
+      "title": "hot wheels monster trucks neon smashers podium crasher 1 64 scale toy vehicle pink"
     },
     "24299519": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-neon-smasher-monster-truck-toy-green/24299519/product-detail",
-      "title": "hot wheels monster neon smasher monster truck toy green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-trucks-neon-smashers-podium-crasher-1-64-scale-toy-vehicle-pink/24299519/product-detail",
+      "title": "hot wheels monster trucks neon smashers podium crasher 1 64 scale toy vehicle pink"
     },
     "24299522": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-neon-smasher-monster-truck-toy-green/24299522/product-detail",
-      "title": "hot wheels monster neon smasher monster truck toy green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-trucks-neon-smashers-podium-crasher-1-64-scale-toy-vehicle-pink/24299522/product-detail",
+      "title": "hot wheels monster trucks neon smashers podium crasher 1 64 scale toy vehicle pink"
     },
     "24194175": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-neon-smasher-monster-truck-toy-green/24194175/product-detail",
-      "title": "hot wheels monster neon smasher monster truck toy green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-monster-trucks-neon-smashers-podium-crasher-1-64-scale-toy-vehicle-pink/24194175/product-detail",
+      "title": "hot wheels monster trucks neon smashers podium crasher 1 64 scale toy vehicle pink"
     },
     "24014393": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheels-licensed-play-ball-9-inch-yellow/24014393/product-detail",
@@ -3227,20 +3227,20 @@
       "title": "hot wheels hw test ride toy car die cast vehicle yellow and orange"
     },
     "24179004": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-bigfoot-bite-die-cast-free-wheel-monster-truck-blue-blue/24179004/product-detail",
-      "title": "hot wheels bigfoot bite die cast free wheel monster truck blue blue"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-909-pure-muscle-die-cast-monster-truck-with-free-wheel-feature-blue-and-yellow/24179004/product-detail",
+      "title": "hot wheels 909 pure muscle die cast monster truck with free wheel feature blue and yellow"
     },
     "24179005": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-bigfoot-bite-die-cast-free-wheel-monster-truck-blue-blue/24179005/product-detail",
-      "title": "hot wheels bigfoot bite die cast free wheel monster truck blue blue"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-909-pure-muscle-die-cast-monster-truck-with-free-wheel-feature-blue-and-yellow/24179005/product-detail",
+      "title": "hot wheels 909 pure muscle die cast monster truck with free wheel feature blue and yellow"
     },
     "24179006": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-bigfoot-bite-die-cast-free-wheel-monster-truck-blue-blue/24179006/product-detail",
-      "title": "hot wheels bigfoot bite die cast free wheel monster truck blue blue"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-909-pure-muscle-die-cast-monster-truck-with-free-wheel-feature-blue-and-yellow/24179006/product-detail",
+      "title": "hot wheels 909 pure muscle die cast monster truck with free wheel feature blue and yellow"
     },
     "24179007": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-bigfoot-bite-die-cast-free-wheel-monster-truck-blue-blue/24179007/product-detail",
-      "title": "hot wheels bigfoot bite die cast free wheel monster truck blue blue"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-909-pure-muscle-die-cast-monster-truck-with-free-wheel-feature-blue-and-yellow/24179007/product-detail",
+      "title": "hot wheels 909 pure muscle die cast monster truck with free wheel feature blue and yellow"
     },
     "23973354": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheels-pantone-2304-custom-personnalise-69-volkswahen-squareback-die-cast-free-wheel-toy-car-light-,green/23973354/product-detail",
@@ -3259,84 +3259,84 @@
       "title": "hot wheels pantone 2404 rally finale die cast free wheel toy car mint"
     },
     "23973371": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheel-steer-clear-piran-ahhh-die-cast-free-wheel-monster-trucks-orange-blue/23973371/product-detail",
-      "title": "hot wheel steer clear piran ahhh die cast free wheel monster trucks orange blue"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheel-bigfoot-bigfoot-bite-die-cast-free-wheel-monster-trucks-teal-blue-light-blue/23973371/product-detail",
+      "title": "hot wheel bigfoot bigfoot bite die cast free wheel monster trucks teal blue light blue"
     },
     "23973372": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheel-steer-clear-piran-ahhh-die-cast-free-wheel-monster-trucks-orange-blue/23973372/product-detail",
-      "title": "hot wheel steer clear piran ahhh die cast free wheel monster trucks orange blue"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheel-bigfoot-bigfoot-bite-die-cast-free-wheel-monster-trucks-teal-blue-light-blue/23973372/product-detail",
+      "title": "hot wheel bigfoot bigfoot bite die cast free wheel monster trucks teal blue light blue"
     },
     "23973373": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheel-steer-clear-piran-ahhh-die-cast-free-wheel-monster-trucks-orange-blue/23973373/product-detail",
-      "title": "hot wheel steer clear piran ahhh die cast free wheel monster trucks orange blue"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheel-bigfoot-bigfoot-bite-die-cast-free-wheel-monster-trucks-teal-blue-light-blue/23973373/product-detail",
+      "title": "hot wheel bigfoot bigfoot bite die cast free wheel monster trucks teal blue light blue"
     },
     "23973375": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheel-steer-clear-piran-ahhh-die-cast-free-wheel-monster-trucks-orange-blue/23973375/product-detail",
-      "title": "hot wheel steer clear piran ahhh die cast free wheel monster trucks orange blue"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheel-bigfoot-bigfoot-bite-die-cast-free-wheel-monster-trucks-teal-blue-light-blue/23973375/product-detail",
+      "title": "hot wheel bigfoot bigfoot bite die cast free wheel monster trucks teal blue light blue"
     },
     "23973376": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheel-steer-clear-piran-ahhh-die-cast-free-wheel-monster-trucks-orange-blue/23973376/product-detail",
-      "title": "hot wheel steer clear piran ahhh die cast free wheel monster trucks orange blue"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheel-bigfoot-bigfoot-bite-die-cast-free-wheel-monster-trucks-teal-blue-light-blue/23973376/product-detail",
+      "title": "hot wheel bigfoot bigfoot bite die cast free wheel monster trucks teal blue light blue"
     },
     "23973374": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheel-helichopper-rescue-rampager-die-cast-free-wheel-monster-trucks-yellow-white/23973374/product-detail",
       "title": "hot wheel helichopper rescue rampager die cast free wheel monster trucks yellow white"
     },
     "23974117": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-mutant-tiger-shark-orange-and-green/23974117/product-detail",
-      "title": "hot wheels die cast free wheel monster trucks mutant tiger shark orange and green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-mood-crusher-blue-and-yellow/23974117/product-detail",
+      "title": "hot wheels die cast free wheel monster trucks mood crusher blue and yellow"
     },
     "23974118": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-mutant-tiger-shark-orange-and-green/23974118/product-detail",
-      "title": "hot wheels die cast free wheel monster trucks mutant tiger shark orange and green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-mood-crusher-blue-and-yellow/23974118/product-detail",
+      "title": "hot wheels die cast free wheel monster trucks mood crusher blue and yellow"
     },
     "23974119": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-mutant-tiger-shark-orange-and-green/23974119/product-detail",
-      "title": "hot wheels die cast free wheel monster trucks mutant tiger shark orange and green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-mood-crusher-blue-and-yellow/23974119/product-detail",
+      "title": "hot wheels die cast free wheel monster trucks mood crusher blue and yellow"
     },
     "23974124": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-mutant-tiger-shark-orange-and-green/23974124/product-detail",
-      "title": "hot wheels die cast free wheel monster trucks mutant tiger shark orange and green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-mood-crusher-blue-and-yellow/23974124/product-detail",
+      "title": "hot wheels die cast free wheel monster trucks mood crusher blue and yellow"
     },
     "23974120": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-mutant-tiger-shark-orange-and-green/23974120/product-detail",
-      "title": "hot wheels die cast free wheel monster trucks mutant tiger shark orange and green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-mood-crusher-blue-and-yellow/23974120/product-detail",
+      "title": "hot wheels die cast free wheel monster trucks mood crusher blue and yellow"
     },
     "23974123": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-mutant-tiger-shark-orange-and-green/23974123/product-detail",
-      "title": "hot wheels die cast free wheel monster trucks mutant tiger shark orange and green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-monster-trucks-mood-crusher-blue-and-yellow/23974123/product-detail",
+      "title": "hot wheels die cast free wheel monster trucks mood crusher blue and yellow"
     },
     "21993938": {
       "url": "https://www.firstcry.com/hot-wheels/hotwheels-city-transforming-stunt-garage-die-cast-free-wheel-playset-multicolor/21993938/product-detail",
       "title": "hotwheels city transforming stunt garage die cast free wheel playset multicolor"
     },
     "23835980": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-crocovile-die-cast-free-wheel-free-style-dem-derby-monster-toy-truck--light-green/23835980/product-detail",
-      "title": "hot wheels crocovile die cast free wheel free style dem derby monster toy truck  light green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-mutant-tiger-shark-die-cast-free-wheel-free-style-dem-derby-monster-toy-truck-neon-pink/23835980/product-detail",
+      "title": "hot wheels mutant tiger shark die cast free wheel free style dem derby monster toy truck neon pink"
     },
     "23835981": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-crocovile-die-cast-free-wheel-free-style-dem-derby-monster-toy-truck--light-green/23835981/product-detail",
-      "title": "hot wheels crocovile die cast free wheel free style dem derby monster toy truck  light green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-mutant-tiger-shark-die-cast-free-wheel-free-style-dem-derby-monster-toy-truck-neon-pink/23835981/product-detail",
+      "title": "hot wheels mutant tiger shark die cast free wheel free style dem derby monster toy truck neon pink"
     },
     "23835984": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-crocovile-die-cast-free-wheel-free-style-dem-derby-monster-toy-truck--light-green/23835984/product-detail",
-      "title": "hot wheels crocovile die cast free wheel free style dem derby monster toy truck  light green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-mutant-tiger-shark-die-cast-free-wheel-free-style-dem-derby-monster-toy-truck-neon-pink/23835984/product-detail",
+      "title": "hot wheels mutant tiger shark die cast free wheel free style dem derby monster toy truck neon pink"
     },
     "23835983": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-crocovile-die-cast-free-wheel-free-style-dem-derby-monster-toy-truck--light-green/23835983/product-detail",
-      "title": "hot wheels crocovile die cast free wheel free style dem derby monster toy truck  light green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-mutant-tiger-shark-die-cast-free-wheel-free-style-dem-derby-monster-toy-truck-neon-pink/23835983/product-detail",
+      "title": "hot wheels mutant tiger shark die cast free wheel free style dem derby monster toy truck neon pink"
     },
     "23835985": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-crocovile-die-cast-free-wheel-free-style-dem-derby-monster-toy-truck--light-green/23835985/product-detail",
-      "title": "hot wheels crocovile die cast free wheel free style dem derby monster toy truck  light green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-mutant-tiger-shark-die-cast-free-wheel-free-style-dem-derby-monster-toy-truck-neon-pink/23835985/product-detail",
+      "title": "hot wheels mutant tiger shark die cast free wheel free style dem derby monster toy truck neon pink"
     },
     "23835986": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-free-style-dem-derby-monster-toy-truck-orange/23835986/product-detail",
       "title": "hot wheels die cast free wheel free style dem derby monster toy truck orange"
     },
     "23835987": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-crocovile-die-cast-free-wheel-free-style-dem-derby-monster-toy-truck--light-green/23835987/product-detail",
-      "title": "hot wheels crocovile die cast free wheel free style dem derby monster toy truck  light green"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-mutant-tiger-shark-die-cast-free-wheel-free-style-dem-derby-monster-toy-truck-neon-pink/23835987/product-detail",
+      "title": "hot wheels mutant tiger shark die cast free wheel free style dem derby monster toy truck neon pink"
     },
     "22912945": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheels-premium-legends-tour-vehcile-die-cast-free-wheel-car-pack-of-2-white/22912945/product-detail",
@@ -3371,20 +3371,20 @@
       "title": "hot wheel die cast free wheel monster trucks hw 5 alarm toy pack of 2 white and red"
     },
     "23016092": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-tri-to-crush-me-off-white/23016092/product-detail",
-      "title": "hot wheels glow in dark free wheel die cast monster truck tri to crush me off white"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-free-wheel-die-cast-monster-truck-glow-in-the-dark-rodger-dodger-multicolor/23016092/product-detail",
+      "title": "hot wheels free wheel die cast monster truck glow in the dark rodger dodger multicolor"
     },
     "22759874": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-tri-to-crush-me-off-white/22759874/product-detail",
-      "title": "hot wheels glow in dark free wheel die cast monster truck tri to crush me off white"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-free-wheel-die-cast-monster-truck-glow-in-the-dark-rodger-dodger-multicolor/22759874/product-detail",
+      "title": "hot wheels free wheel die cast monster truck glow in the dark rodger dodger multicolor"
     },
     "22759875": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-tri-to-crush-me-off-white/22759875/product-detail",
-      "title": "hot wheels glow in dark free wheel die cast monster truck tri to crush me off white"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-free-wheel-die-cast-monster-truck-glow-in-the-dark-rodger-dodger-multicolor/22759875/product-detail",
+      "title": "hot wheels free wheel die cast monster truck glow in the dark rodger dodger multicolor"
     },
     "22759873": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-tri-to-crush-me-off-white/22759873/product-detail",
-      "title": "hot wheels glow in dark free wheel die cast monster truck tri to crush me off white"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-free-wheel-die-cast-monster-truck-glow-in-the-dark-rodger-dodger-multicolor/22759873/product-detail",
+      "title": "hot wheels free wheel die cast monster truck glow in the dark rodger dodger multicolor"
     },
     "23033007": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-monster-trucks-mutant-chaos-4-7-rhinomite-green-and-orange/23033007/product-detail",
@@ -3411,56 +3411,56 @@
       "title": "hot wheel die cast free wheel monster truck mutant multi color"
     },
     "22759871": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-bigfoot-scale-blue/22759871/product-detail",
-      "title": "hot wheels glow in dark free wheel die cast monster truck bigfoot scale blue"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-carbonator-xxl-white/22759871/product-detail",
+      "title": "hot wheels glow in dark free wheel die cast monster truck carbonator xxl white"
     },
     "22759872": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-bigfoot-scale-blue/22759872/product-detail",
-      "title": "hot wheels glow in dark free wheel die cast monster truck bigfoot scale blue"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-carbonator-xxl-white/22759872/product-detail",
+      "title": "hot wheels glow in dark free wheel die cast monster truck carbonator xxl white"
     },
     "22789191": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-carbonator-xxl/22789191/product-detail",
-      "title": "hot wheels glow in dark free wheel die cast monster truck carbonator xxl"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-haul-yall-multi-colour/22789191/product-detail",
+      "title": "hot wheels glow in dark free wheel die cast monster truck haul yall multi colour"
     },
     "22789194": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-carbonator-xxl/22789194/product-detail",
-      "title": "hot wheels glow in dark free wheel die cast monster truck carbonator xxl"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-haul-yall-multi-colour/22789194/product-detail",
+      "title": "hot wheels glow in dark free wheel die cast monster truck haul yall multi colour"
     },
     "22789195": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-carbonator-xxl/22789195/product-detail",
-      "title": "hot wheels glow in dark free wheel die cast monster truck carbonator xxl"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-haul-yall-multi-colour/22789195/product-detail",
+      "title": "hot wheels glow in dark free wheel die cast monster truck haul yall multi colour"
     },
     "22789193": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-carbonator-xxl/22789193/product-detail",
-      "title": "hot wheels glow in dark free wheel die cast monster truck carbonator xxl"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-haul-yall-multi-colour/22789193/product-detail",
+      "title": "hot wheels glow in dark free wheel die cast monster truck haul yall multi colour"
     },
     "22789192": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-carbonator-xxl/22789192/product-detail",
-      "title": "hot wheels glow in dark free wheel die cast monster truck carbonator xxl"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-glow-in-dark-free-wheel-die-cast-monster-truck-haul-yall-multi-colour/22789192/product-detail",
+      "title": "hot wheels glow in dark free wheel die cast monster truck haul yall multi colour"
     },
     "22435130": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheels-car-case-set-of-4-connectible-storage-display-box-with-free-car-orange/22435130/product-detail",
       "title": "hot wheels car case set of 4 connectible storage display box with free car orange"
     },
     "22597474": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-shark-hammer-20-requin-marteau-20-toy-car-purple/22597474/product-detail",
-      "title": "hot wheels color shifters shark hammer 20 requin marteau 20 toy car purple"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-zombot-toy-car-color-changing-die-cast-vehicle-with-free-rolling-wheels-yellow/22597474/product-detail",
+      "title": "hot wheels color shifters zombot toy car color changing die cast vehicle with free rolling wheels yellow"
     },
     "22597522": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-shark-hammer-20-requin-marteau-20-toy-car-purple/22597522/product-detail",
-      "title": "hot wheels color shifters shark hammer 20 requin marteau 20 toy car purple"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-zombot-toy-car-color-changing-die-cast-vehicle-with-free-rolling-wheels-yellow/22597522/product-detail",
+      "title": "hot wheels color shifters zombot toy car color changing die cast vehicle with free rolling wheels yellow"
     },
     "22597418": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-shark-hammer-20-requin-marteau-20-toy-car-purple/22597418/product-detail",
-      "title": "hot wheels color shifters shark hammer 20 requin marteau 20 toy car purple"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-zombot-toy-car-color-changing-die-cast-vehicle-with-free-rolling-wheels-yellow/22597418/product-detail",
+      "title": "hot wheels color shifters zombot toy car color changing die cast vehicle with free rolling wheels yellow"
     },
     "22597520": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-shark-hammer-20-requin-marteau-20-toy-car-purple/22597520/product-detail",
-      "title": "hot wheels color shifters shark hammer 20 requin marteau 20 toy car purple"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-zombot-toy-car-color-changing-die-cast-vehicle-with-free-rolling-wheels-yellow/22597520/product-detail",
+      "title": "hot wheels color shifters zombot toy car color changing die cast vehicle with free rolling wheels yellow"
     },
     "22597417": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-shark-hammer-20-requin-marteau-20-toy-car-purple/22597417/product-detail",
-      "title": "hot wheels color shifters shark hammer 20 requin marteau 20 toy car purple"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-zombot-toy-car-color-changing-die-cast-vehicle-with-free-rolling-wheels-yellow/22597417/product-detail",
+      "title": "hot wheels color shifters zombot toy car color changing die cast vehicle with free rolling wheels yellow"
     },
     "22598018": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheels-diecast-toy-car-x-raycers-free-wheel-model-with-smooth-rolling-wheels-pack-of-5-multicolor/22598018/product-detail",
@@ -3523,28 +3523,28 @@
       "title": "hot wheels track fleet 1 64 scale die cast toy semi rodger blue and white"
     },
     "15238726": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-rolling-thunder-bike-orange-and-black/15238726/product-detail",
-      "title": "hot wheels die cast free wheel rolling thunder bike orange and black"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-fat-ride-bike-green-and-black/15238726/product-detail",
+      "title": "hot wheels die cast free wheel fat ride bike green and black"
     },
     "2701025": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-rolling-thunder-bike-orange-and-black/2701025/product-detail",
-      "title": "hot wheels die cast free wheel rolling thunder bike orange and black"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-fat-ride-bike-green-and-black/2701025/product-detail",
+      "title": "hot wheels die cast free wheel fat ride bike green and black"
     },
     "2224357": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-rolling-thunder-bike-orange-and-black/2224357/product-detail",
-      "title": "hot wheels die cast free wheel rolling thunder bike orange and black"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-fat-ride-bike-green-and-black/2224357/product-detail",
+      "title": "hot wheels die cast free wheel fat ride bike green and black"
     },
     "2232875": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-rolling-thunder-bike-orange-and-black/2232875/product-detail",
-      "title": "hot wheels die cast free wheel rolling thunder bike orange and black"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-fat-ride-bike-green-and-black/2232875/product-detail",
+      "title": "hot wheels die cast free wheel fat ride bike green and black"
     },
     "2235646": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-rolling-thunder-bike-orange-and-black/2235646/product-detail",
-      "title": "hot wheels die cast free wheel rolling thunder bike orange and black"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-fat-ride-bike-green-and-black/2235646/product-detail",
+      "title": "hot wheels die cast free wheel fat ride bike green and black"
     },
     "2232876": {
-      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-rolling-thunder-bike-orange-and-black/2232876/product-detail",
-      "title": "hot wheels die cast free wheel rolling thunder bike orange and black"
+      "url": "https://www.firstcry.com/hot-wheels/hot-wheels-die-cast-free-wheel-fat-ride-bike-green-and-black/2232876/product-detail",
+      "title": "hot wheels die cast free wheel fat ride bike green and black"
     },
     "14933549": {
       "url": "https://www.firstcry.com/hot-wheels/hot-wheels-color-shifters-track-and-1-car-multicolour/14933549/product-detail",
@@ -4489,33 +4489,33 @@
     "22623490": "20257824"
   },
   "group_checked": {
-    "25044731": 1798130544.8706,
-    "25045653": 1798130548.6980681,
+    "25044731": 1798130800.9619522,
+    "25045653": 1798130804.7713838,
     "24783697": 1798130607.8928385,
-    "24476138": 1798130428.3885865,
+    "24476138": 1798130917.5168781,
     "24473510": 1798130675.700941,
-    "24775936": 1798130554.245603,
+    "24775936": 1798130812.8258958,
     "24475139": 1798130683.6385622,
     "24854820": 1798130717.2108004,
     "23351187": 1797965719.6798162,
     "23074890": 1798130724.5677338,
     "25045670": 1798130732.0466328,
-    "25052045": 1798130558.9655604,
+    "25052045": 1798130818.003872,
     "24700957": 1798130720.9153993,
-    "25053199": 1798130617.1208138,
+    "25053199": 1798130901.4966853,
     "22592486": 1798130736.354372,
     "21966092": 1798130626.1542406,
     "14086941": 1798059135.3317993,
-    "23074178": 1798130666.6437297,
-    "24854849": 1798130659.3887615,
+    "23074178": 1798130957.2231874,
+    "24854849": 1798130949.6743636,
     "22240185": 1798130744.8388374,
-    "22240191": 1798130343.195167,
-    "22240221": 1798130352.7009165,
-    "22591626": 1798130369.4449255,
-    "22548069": 1798130392.9828737,
+    "22240191": 1798130844.2781117,
+    "22240221": 1798130866.238949,
+    "22591626": 1798130870.505313,
+    "22548069": 1798130886.957317,
     "24761908": 1798108044.1022975,
     "22548051": 1798115304.8032124,
-    "25052763": 1798130415.576246,
+    "25052763": 1798130909.8097606,
     "25075144": 1798055377.5630348,
     "25077052": 1798055404.5885322,
     "24700944": 1798055413.2515323,
@@ -4526,7 +4526,7 @@
     "24792196": 1798055735.9238248,
     "24700947": 1798055912.1896968,
     "24831961": 1798055916.7303915,
-    "24776078": 1798130448.9723284,
+    "24776078": 1798130960.7203295,
     "24768902": 1798055946.67122,
     "24568707": 1798055954.5713253,
     "24514757": 1798056000.423186,
@@ -4535,9 +4535,9 @@
     "24503314": 1798056227.5074375,
     "24514761": 1798056239.20336,
     "24514780": 1798056428.9054809,
-    "24525296": 1798130469.8976305,
-    "24472644": 1798130477.4994571,
-    "24473477": 1798130480.9508007,
+    "24525296": 1798130964.2732399,
+    "24472644": 1798130971.593868,
+    "24473477": 1798130983.0039861,
     "24453327": 1798056475.6923237,
     "24409190": 1798056493.9960592,
     "24314518": 1798056515.1933563,
@@ -4552,7 +4552,7 @@
     "24235310": 1798056726.892657,
     "24236114": 1798056736.4196017,
     "24179004": 1798056753.948063,
-    "23973353": 1798130567.1256285,
+    "23973353": 1798131007.72824,
     "23973371": 1798056788.2891402,
     "23974117": 1798056820.508967,
     "21993938": 1798056945.7646239,
@@ -4563,7 +4563,7 @@
     "22790317": 1798057234.1944573,
     "22759873": 1798057249.631718,
     "23033005": 1798057277.7267234,
-    "23076121": 1798130373.4713016,
+    "23076121": 1798130874.162695,
     "23082444": 1798057298.83786,
     "22759871": 1798057303.5141065,
     "22789191": 1798057510.487082,
@@ -4595,24 +4595,24 @@
     "22240164": 1798130594.2129192,
     "22240177": 1798055124.9788299,
     "23082443": 1798057290.6063051,
-    "25079675": 1798130709.171974,
+    "25079675": 1798130995.8180368,
     "25079680": 1797479120.1156197,
     "25079681": 1797482248.4515748,
     "24961441": 1798105655.1599553,
     "24970767": 1798105659.9255586,
-    "22592495": 1798130402.476366,
-    "23345760": 1798130712.8348126,
+    "22592495": 1798130906.007404,
+    "23345760": 1798130999.5436628,
     "24194176": 1798118177.9364045,
     "25278164": 1797438570.7264535,
     "22591609": 1798056710.4406083,
-    "24961454": 1798130692.1993916,
+    "24961454": 1798130979.2983077,
     "24235314": 1798095564.9016883,
     "24256646": 1797762118.956203,
-    "23353374": 1798130435.922035,
+    "23353374": 1798130953.2433188,
     "22600382": 1798108283.202859,
     "24999404": 1798130589.5403943,
     "24246603": 1797644425.9588673,
-    "24892748": 1798130320.2741022,
+    "24892748": 1798130831.009917,
     "24246598": 1798130695.7409933,
     "22600231": 1798111683.4007583,
     "22598019": 1798111973.5428705,
@@ -4622,46 +4622,46 @@
     "22598017": 1798115748.942779,
     "22601081": 1798125803.9991264,
     "2752000": 1798050939.1888227,
-    "24999461": 1798130348.1171432,
+    "24999461": 1798130848.5841098,
     "23351190": 1797826323.1767044,
     "22548074": 1798095839.8667483,
     "24503747": 1797751133.967478,
     "24503897": 1798130740.5346527,
-    "24503746": 1798130679.8258307,
+    "24503746": 1798130967.7912426,
     "22548068": 1798098222.1834295,
-    "24768903": 1798130603.285766,
+    "24768903": 1798130878.3223245,
     "22450088": 1798112228.681881,
     "23811697": 1798112490.1663523,
-    "24236112": 1798130324.9582546,
+    "24236112": 1798130839.7480016,
     "24247505": 1797849553.4530873,
-    "22928010": 1798130397.6170313,
-    "23345424": 1798130644.7945166,
-    "22928007": 1798130379.500645,
+    "22928010": 1798130891.1720753,
+    "23345424": 1798130936.4111283,
+    "22928007": 1798130882.6380143,
     "24514775": 1798115197.7140903,
     "24314338": 1798119523.5255654,
     "22240163": 1798063623.1340387,
     "22240183": 1798064424.2784786,
-    "22240196": 1798130563.2356846,
+    "22240196": 1798131003.9216633,
     "23347149": 1798130663.115025,
     "23973357": 1798130621.9295433,
     "3456482": 1798089490.1117842,
-    "24761907": 1798130584.8244278,
+    "24761907": 1798130861.9178607,
     "20052944": 1798109064.3715622,
     "24263017": 1798113337.6894794,
     "24390952": 1798130599.0107696,
-    "24390953": 1798130612.6210654,
+    "24390953": 1798130896.0515933,
     "25348314": 1798115193.0273144,
-    "24514777": 1798130571.3108654,
-    "24514776": 1798130575.4920812,
+    "24514777": 1798130835.1727335,
+    "24514776": 1798130852.7844746,
     "24514778": 1798116014.412402,
-    "24514773": 1798130640.6413171,
+    "24514773": 1798130932.2587993,
     "22450722": 1798118172.3380227,
     "23834164": 1798118215.6745415,
     "24409185": 1798118956.8550763,
     "24409188": 1798118962.2511709,
     "24409189": 1798118975.0696225,
     "20257824": 1798122148.316583,
-    "24390955": 1798130580.3292286
+    "24390955": 1798130857.5290878
   },
   "legacy_history_v6": {
     "24783759": {
