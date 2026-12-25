@@ -851,7 +851,7 @@
       "latest_result": "unconfirmed"
     },
     "24476471": {
-      "checked": 1798166898.9371939,
+      "checked": 1798167411.2603123,
       "status": "out_of_stock",
       "notified": false,
       "latest_result": "out_of_stock",
@@ -860,10 +860,10 @@
     },
     "24476799": {
       "title": "Hot Wheels Tooned Volkswagen Golf Mk1 Die Cast Car #172/250 -Yelllow",
-      "checked": 1798166897.6300948,
+      "checked": 1798167409.4565485,
       "latest_result": "available",
       "status": "available",
-      "confirmed": 1798166898.932069,
+      "confirmed": 1798167411.2551644,
       "notified": true
     },
     "24476257": {
@@ -875,19 +875,19 @@
       "latest_result": "unconfirmed"
     },
     "24476803": {
-      "checked": 1798166898.9373775,
+      "checked": 1798167411.2604458,
       "status": "available",
       "notified": true,
       "title": "Hot Wheels '76 Chevy Chevette Die cast toy car #76/250 -Light Green",
-      "confirmed": 1798166904.1158354,
+      "confirmed": 1798167416.4560034,
       "latest_result": "available"
     },
     "24476804": {
-      "checked": 1798166904.121075,
+      "checked": 1798167416.460945,
       "status": "available",
       "notified": true,
       "title": "Hot Wheels Cupra e-Racer Die cast Toy car #37/250 - Blue",
-      "confirmed": 1798166904.9714067,
+      "confirmed": 1798167421.7284117,
       "latest_result": "available"
     },
     "24476435": {
@@ -933,7 +933,7 @@
     },
     "24776077": {
       "title": "Hot Wheels Custom / Personnalise 2020 Honda e (115/250) Toy Car White & Black",
-      "checked": 1798167047.9260483,
+      "checked": 1798167314.3198526,
       "latest_result": "out_of_stock",
       "status": "out_of_stock",
       "confirmed": 1798110353.4100285,
@@ -945,7 +945,7 @@
     },
     "24776064": {
       "title": "Hot Wheels 64 Dodge 330 (126/250) Toy Car - Red",
-      "checked": 1798167047.9257305,
+      "checked": 1798167314.3196387,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -957,7 +957,7 @@
     },
     "24776075": {
       "title": "Hot Wheels 2019 Audi R8 Spyder (130/250) Toy Car -Silver",
-      "checked": 1798167047.9258,
+      "checked": 1798167314.3197048,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -965,10 +965,10 @@
     },
     "24776076": {
       "title": "Hot Wheels Custom/Personnalise 72 Chevy Luv (127/250) Die-Cast Toy Car - White & Blue",
-      "checked": 1798167047.9262838,
+      "checked": 1798167314.3199902,
       "latest_result": "available",
       "status": "available",
-      "confirmed": 1798167049.7745147,
+      "confirmed": 1798167316.119883,
       "notified": true
     },
     "24475217": {
@@ -1044,7 +1044,7 @@
       "latest_result": "unconfirmed"
     },
     "23075646": {
-      "checked": 1798167117.617781,
+      "checked": 1798167397.7392511,
       "status": "out_of_stock",
       "notified": false,
       "title": "Hot Wheels Fiat Beast of Rurin (131/250) Die Cast Toy Car - Red",
@@ -1064,7 +1064,7 @@
       "latest_result": "unconfirmed"
     },
     "25044731": {
-      "checked": 1798167037.7242959,
+      "checked": 1798167303.7899032,
       "status": "out_of_stock",
       "notified": false,
       "latest_result": "out_of_stock",
@@ -1073,7 +1073,7 @@
     },
     "25045640": {
       "title": "Hot Wheels 2026 Cadillac celestiq Die cast car (HW EV collection)) Dark Green",
-      "checked": 1798167037.7240381,
+      "checked": 1798167303.7897372,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1081,14 +1081,14 @@
     },
     "25045642": {
       "title": "Hot Wheels McLaren F1(HW Fan Driven Series) Die cast mode Royal Blue",
-      "checked": 1798167034.4452353,
+      "checked": 1798167296.860762,
       "status": "available",
       "latest_result": "available",
       "notified": true,
-      "confirmed": 1798167036.230291
+      "confirmed": 1798167298.654359
     },
     "25045647": {
-      "checked": 1798167037.7239392,
+      "checked": 1798167303.7896354,
       "status": "out_of_stock",
       "notified": false,
       "latest_result": "out_of_stock",
@@ -1101,15 +1101,15 @@
     },
     "25045161": {
       "title": "Hot Wheels Nissan Skyline GT-R(BNR34) Die cast car from HW -J-Importss Series #199/250 -Black",
-      "checked": 1798167034.4451027,
+      "checked": 1798167296.8606377,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
       "confirmed": 1798122891.222786
     },
     "25045466": {
-      "checked": 1798167036.8141325,
-      "latest_result": "available",
+      "checked": 1798167298.6594377,
+      "latest_result": "unconfirmed",
       "status": "available",
       "title": "Hot Wheels Mercedes-Benz CLA HW (HW EURO ) Die cast car Orange",
       "confirmed": 1798167037.7188013,
@@ -1117,14 +1117,14 @@
     },
     "25045655": {
       "title": "Hot Wheels Ford F-150 Lightning Super truck Die Cast Model White",
-      "checked": 1798167043.21324,
+      "checked": 1798167309.956549,
       "latest_result": "available",
       "status": "available",
-      "confirmed": 1798167044.0884693,
+      "confirmed": 1798167310.792097,
       "notified": true
     },
     "25045653": {
-      "checked": 1798167043.212855,
+      "checked": 1798167309.9562893,
       "latest_result": "out_of_stock",
       "status": "out_of_stock",
       "title": "Hot Wheels 1985 Honda Cr-X(Hw J-Imports Series) Die Cast Model -Teal",
@@ -1137,17 +1137,17 @@
     },
     "25045656": {
       "title": "Hot Wheels Porsche 911 Gt3 Rs Die Cast Model- Cyan",
-      "checked": 1798167041.3367465,
+      "checked": 1798167308.1682785,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
       "confirmed": 1798010541.6494026
     },
     "25045658": {
-      "checked": 1798167041.3369102,
+      "checked": 1798167308.1684463,
       "status": "available",
       "title": "Hot Wheels Mazda Rx-3 (Hw Compact Kings Series) Die Cast Model - Turquoise",
-      "confirmed": 1798167043.204723,
+      "confirmed": 1798167309.9512932,
       "notified": true,
       "latest_result": "available"
     },
@@ -1165,7 +1165,7 @@
     },
     "25045680": {
       "title": "Hot Wheels Porsche 911 Turbo Cabriolet Die Cast Car- Silver With Black",
-      "checked": 1798167121.259829,
+      "checked": 1798167425.6716378,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1176,7 +1176,7 @@
       "latest_result": "unconfirmed"
     },
     "25045671": {
-      "checked": 1798167121.2600892,
+      "checked": 1798167425.6718311,
       "status": "out_of_stock",
       "notified": false,
       "latest_result": "out_of_stock",
@@ -1184,7 +1184,7 @@
       "confirmed": 1798146363.2642741
     },
     "25045681": {
-      "checked": 1798167121.2600138,
+      "checked": 1798167425.6717882,
       "status": "out_of_stock",
       "title": "Hot Wheels '22 Ford Maverick Custom/Personnalise Die Cast Car- Maroon",
       "confirmed": 1798091663.2287326,
@@ -1201,15 +1201,15 @@
     },
     "25052627": {
       "title": "Hot Wheels Pagani Zonda Cinque Die cast car (HW Euro series) #42/250 - Lime Green",
-      "checked": 1798167130.0812733,
+      "checked": 1798167431.0469854,
       "status": "available",
       "latest_result": "available",
       "notified": true,
-      "confirmed": 1798167130.27463
+      "confirmed": 1798167431.243185
     },
     "25052440": {
       "title": "Hot Wheels Ferrari 308 GTS Die cast car(Ferrari Series) #33/250, - Red",
-      "checked": 1798167130.282572,
+      "checked": 1798167431.2555213,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1224,7 +1224,7 @@
       "latest_result": "unconfirmed"
     },
     "25052396": {
-      "checked": 1798167130.2827659,
+      "checked": 1798167431.2557242,
       "latest_result": "out_of_stock",
       "status": "out_of_stock",
       "title": "Hot Wheels '15 Dodge Challenger SRT Die cast car (Speed Blur Series) #24/250 - White",
@@ -1257,7 +1257,7 @@
     },
     "25045641": {
       "title": "Hot Wheels Toyota AE86 Sprinter Trueno Die Cast Free Wheel Car - Cream",
-      "checked": 1798167037.7242067,
+      "checked": 1798167303.789838,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "confirmed": 1798134234.498341,
@@ -1265,7 +1265,7 @@
     },
     "25053199": {
       "title": "Hot Wheels '67 Pontiac Firebird 400 Die Cast Car (Cool Classic Series) #249/250- Metallic Blue",
-      "checked": 1798167157.9488144,
+      "checked": 1798167461.333916,
       "latest_result": "out_of_stock",
       "status": "out_of_stock",
       "notified": false,
@@ -1289,7 +1289,7 @@
     },
     "25053204": {
       "title": "Hot Wheels Bmw M4 Gt3 Die Cast Car (Hw Starting Grid ) #73/250 - Black",
-      "checked": 1798167157.9484234,
+      "checked": 1798167461.333623,
       "latest_result": "out_of_stock",
       "status": "out_of_stock",
       "notified": false,
@@ -1409,14 +1409,14 @@
     },
     "24854851": {
       "title": "Hot Wheels Car Culture Team Transport #95 '89 Porsche 944 Turbo and 2008 Porsche Cayenne in Orange",
-      "checked": 1798167192.341145,
+      "checked": 1798167495.2183585,
       "status": "out_of_stock",
       "latest_result": "likely_out_of_stock",
       "notified": false
     },
     "24854849": {
       "title": "Hot Wheels Premium Car culture team Transport Rob 'N Pinks Car and 17 FOrd F-150 Raptor in White",
-      "checked": 1798167196.8689954,
+      "checked": 1798167499.476122,
       "status": "available",
       "latest_result": "unconfirmed",
       "notified": true,
@@ -1483,7 +1483,7 @@
     },
     "25045657": {
       "title": "Hot Wheels Corvette C7 Z06 (Hw Night Speed Series) Die Cast Model - White",
-      "checked": 1798167041.3368511,
+      "checked": 1798167308.1683655,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1497,14 +1497,14 @@
       "title": "Hot Wheels Mazda RX-3 (142/250) Toy Car - Blue & Red"
     },
     "22240191": {
-      "checked": 1798166833.005487,
+      "checked": 1798167332.483535,
       "status": "out_of_stock",
       "notified": false,
       "latest_result": "unconfirmed",
       "title": "Hot Wheels 85 Honda City Turbo II (105/250) Toy Car - Black"
     },
     "22240221": {
-      "checked": 1798166842.5056202,
+      "checked": 1798167349.6133955,
       "status": "out_of_stock",
       "notified": false,
       "latest_result": "unconfirmed",
@@ -1512,7 +1512,7 @@
     },
     "24476798": {
       "title": "Hot Wheels '23 RAM 1500 Die Cast Toy #234/250 -Purple",
-      "checked": 1798166904.9765275,
+      "checked": 1798167421.7333517,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1520,23 +1520,23 @@
     },
     "25045673": {
       "title": "Hot Wheels Porsche 908-3 Gulf Racing Die Cast Car- Blue Livery",
-      "checked": 1798167121.2599208,
+      "checked": 1798167425.67171,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
       "confirmed": 1798165608.8322153
     },
     "25045674": {
-      "checked": 1798167121.260168,
+      "checked": 1798167425.6718976,
       "latest_result": "available",
       "status": "available",
       "title": "Hot Wheels '68 Dodge Dart Die Cast Car - Dark Blue",
-      "confirmed": 1798167122.2022915,
+      "confirmed": 1798167426.6349778,
       "notified": true
     },
     "24775936": {
       "title": "Hot Wheels Die-Cast Toy Car McLaren W1 (74/250) - Green",
-      "checked": 1798167047.9255378,
+      "checked": 1798167314.3194542,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1552,7 +1552,7 @@
     },
     "24776061": {
       "title": "Hot Wheels NISSAN SKYLINE HT 2000GT-X (244/250) Toy Car - Black",
-      "checked": 1798167047.9256349,
+      "checked": 1798167314.3195632,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
@@ -1565,7 +1565,7 @@
       "notified": false
     },
     "22591626": {
-      "checked": 1798166851.5068588,
+      "checked": 1798167353.8947728,
       "status": "available",
       "notified": true,
       "latest_result": "likely_out_of_stock",
@@ -1574,14 +1574,14 @@
     },
     "25045679": {
       "title": "Hot Wheels '64 Lincoln Continental Die cast model (Best in Class series) #38/250 - Purple",
-      "checked": 1798167122.2075086,
+      "checked": 1798167426.6408496,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
       "confirmed": 1798132529.83564
     },
     "22548069": {
-      "checked": 1798166868.6267595,
+      "checked": 1798167389.2119164,
       "latest_result": "likely_out_of_stock",
       "status": "out_of_stock",
       "notified": false,
@@ -1589,7 +1589,7 @@
     },
     "24761908": {
       "title": "Hot Wheels Nissan Skyline 2000 GT-R Die Cast Free Wheel Toy Car - Light Grey",
-      "checked": 1798167138.1859665,
+      "checked": 1798167443.0384567,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1597,11 +1597,11 @@
     },
     "24762155": {
       "title": "Hot Wheels '88 Mitsubishi Starion Die Cast Free Wheel Toy Car - Black",
-      "checked": 1798167138.186067,
+      "checked": 1798167443.0385919,
       "status": "available",
       "latest_result": "available",
       "notified": true,
-      "confirmed": 1798167140.5426097
+      "confirmed": 1798167445.3211708
     },
     "24761907": {
       "checked": 1797359706.120828,
@@ -1609,7 +1609,7 @@
     },
     "25053200": {
       "title": "Hot Wheels '84 Audi Sport Quattro Die Cast Car (Hw Dirt Series) #2/250 - Dark Green",
-      "checked": 1798167157.9485245,
+      "checked": 1798167461.3337014,
       "latest_result": "out_of_stock",
       "status": "out_of_stock",
       "notified": false,
@@ -1637,7 +1637,7 @@
     },
     "24776024": {
       "title": "Hot Wheels 89 Mazda Savanna RX-7 FC3S (112/250) Toy Car - Green",
-      "checked": 1798167047.9258897,
+      "checked": 1798167314.3197753,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1682,7 +1682,7 @@
     },
     "24776065": {
       "title": "Hot Wheels Dino 206 GT (150/250) Die Cast Toy Car - Yellow",
-      "checked": 1798167047.9261668,
+      "checked": 1798167314.319914,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
@@ -1696,21 +1696,21 @@
     },
     "23075648": {
       "title": "Hot Wheels Ferrari SF90 Stradale (41/250) Die Cast Toy Car - Black",
-      "checked": 1798167117.617416,
+      "checked": 1798167397.738971,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
     },
     "23075645": {
       "title": "Hot Wheels 17 Audi RS 6 Avant (66/250) Die Cast Toy Car  - Grey",
-      "checked": 1798167117.6177125,
+      "checked": 1798167397.7391784,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
     },
     "23074891": {
       "title": "Hot Wheels 65 Mercury Cyclone (191/250) Die Cast Toy Car - Red",
-      "checked": 1798167117.6178362,
+      "checked": 1798167397.73932,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
@@ -1724,14 +1724,14 @@
     },
     "24854850": {
       "title": "Hot Wheels Car Culture Team Transport #97 Porsche 911 Gt3 R(992) With Fleet Flyer Transport Truck in Light Green",
-      "checked": 1798167201.0180912,
+      "checked": 1798167503.5989804,
       "status": "out_of_stock",
       "latest_result": "unconfirmed",
       "notified": false
     },
     "25052763": {
       "title": "Hot Wheels Ford GT40 die cast car (Mid Engines series) #21/250 - Black",
-      "checked": 1798166882.5595765,
+      "checked": 1798167405.5726783,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1767,7 +1767,7 @@
     },
     "24776090": {
       "title": "Hot Wheels Lucid Air (59/250) Toy Car - Blue",
-      "checked": 1798166924.9921403,
+      "checked": 1798167448.8229659,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
@@ -1781,7 +1781,7 @@
     },
     "24776080": {
       "title": "Hot Wheels Die Cast Free Wheel 161/250 70 Ford Escort Toy Car -Grey",
-      "checked": 1798166924.992049,
+      "checked": 1798167448.8228824,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1808,28 +1808,28 @@
     },
     "24525299": {
       "title": "Hot Wheels Volvo 240 Drift Camper/Roulotte De Derapage Die Cast Toy Truck - Green",
-      "checked": 1798166945.3491383,
+      "checked": 1798167452.287099,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
     },
     "24525296": {
       "title": "Hot Wheels Chevy Silverado Driftcation Die Cast Toy Truck - Yellow/Red",
-      "checked": 1798166945.3492317,
+      "checked": 1798167452.287176,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
     },
     "24472644": {
       "title": "Hot Wheels Audi TT Safari Die Cast Free Wheel Toy Car - White",
-      "checked": 1798166961.0762086,
+      "checked": 1798167464.8461566,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
     },
     "24473474": {
       "title": "Hot Wheels Maserati Die Cast Free Wheel Toy Car - Black",
-      "checked": 1798166961.0763133,
+      "checked": 1798167464.8462367,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
@@ -1843,7 +1843,7 @@
     },
     "24473495": {
       "title": "Hot Wheels Ford Galaxie Die-Cast Toy Car - Blue",
-      "checked": 1798166964.6469798,
+      "checked": 1798167482.3170338,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
@@ -1910,7 +1910,7 @@
     },
     "23345758": {
       "title": "Hot Wheels Die Cast Free Wheel 171/250 1983 Porsche 928S - Black",
-      "checked": 1798167183.1954618,
+      "checked": 1798167486.3095646,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
@@ -1937,14 +1937,14 @@
     },
     "23076122": {
       "title": "Hot Wheels 69 Chevelle (53/250) Die Cast Free Wheel Toy Car - Green",
-      "checked": 1798166855.4677644,
+      "checked": 1798167357.3722193,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
       "confirmed": 1797915626.546049
     },
     "25079675": {
-      "checked": 1798167080.9043453,
+      "checked": 1798167345.5059776,
       "title": "Hot Wheels Premium car culture McLaren 2-Pack Die cast Free Wheel models - White",
       "latest_result": "likely_out_of_stock",
       "status": "available",
@@ -1952,20 +1952,20 @@
       "notified": true
     },
     "22592495": {
-      "checked": 1798166878.194407,
+      "checked": 1798167402.0095973,
       "title": "Hot Wheels Premium 27 Kick Sauber- F1 Team Car - Green",
       "latest_result": "likely_out_of_stock"
     },
     "23346007": {
       "title": "Hot Wheels Die Cast Free Wheel 181/250 Mercedes Benz CLA HW Toy Car - Blue",
-      "checked": 1798167101.418765,
+      "checked": 1798167375.7191174,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
     },
     "23345760": {
       "title": "Hot Wheels 128/250 Datsun 620 Die Cast Free Wheel Toy Car - Orange",
-      "checked": 1798167101.4189365,
+      "checked": 1798167375.719239,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false,
@@ -1973,39 +1973,39 @@
     },
     "24961454": {
       "title": "Hot Wheels Premium 2025 Scuderia Ferrari Hp #16 1:64 Scale formula 1 Die cast model Car",
-      "checked": 1798167053.3966827,
+      "checked": 1798167319.7391064,
       "status": "available",
       "latest_result": "available",
       "notified": true,
-      "confirmed": 1798167055.1661184
+      "confirmed": 1798167321.480198
     },
     "24961456": {
       "title": "Hot Wheels Premium 2025 Formula1 Aston Martin Aramco #14 Diecast Car Metallic Green",
-      "checked": 1798167056.0962505,
+      "checked": 1798167322.3313258,
       "status": "available",
       "latest_result": "available",
       "notified": true,
-      "confirmed": 1798167056.99751
+      "confirmed": 1798167323.1766825
     },
     "24961455": {
       "title": "Hot Wheels Premium F1 Race Team Oracle Red Bull Racing #22 Die cast toy car -Navy Blue",
-      "checked": 1798167055.171433,
+      "checked": 1798167321.4858856,
       "status": "available",
       "latest_result": "available",
       "notified": true,
-      "confirmed": 1798167056.0902042
+      "confirmed": 1798167322.32646
     },
     "24961457": {
       "title": "Hot Wheels Premium 1:64 Scale Formula 1 2025 Atlassian Williams Racing #23 Die cast model car- Blue",
-      "checked": 1798167057.0025976,
+      "checked": 1798167323.1817348,
       "status": "available",
       "latest_result": "available",
-      "confirmed": 1798167057.8554473,
+      "confirmed": 1798167324.0553126,
       "notified": true
     },
     "23354966": {
       "title": "Hot Wheels Die Cast Free Wheel 86/250 VW ID Buzz Bomb Toy Car -  Blue",
-      "checked": 1798166916.791974,
+      "checked": 1798167434.7959354,
       "latest_result": "unconfirmed",
       "status": "out_of_stock",
       "notified": false,
@@ -2013,7 +2013,7 @@
     },
     "23353374": {
       "title": "Hot Wheels Die Cast Free Wheel 161/250 70 Ford Escort Toy Car - Brown",
-      "checked": 1798166916.7922318,
+      "checked": 1798167434.7961717,
       "latest_result": "unconfirmed",
       "status": "out_of_stock",
       "notified": false
@@ -2072,7 +2072,7 @@
       "latest_result": "unconfirmed"
     },
     "24999461": {
-      "checked": 1798166837.8674128,
+      "checked": 1798167336.7346542,
       "latest_result": "unconfirmed"
     },
     "23351190": {
@@ -2103,11 +2103,11 @@
       "latest_result": "unconfirmed"
     },
     "24768903": {
-      "checked": 1798167105.5705435,
+      "checked": 1798167380.7254634,
       "latest_result": "unconfirmed"
     },
     "24236112": {
-      "checked": 1798166819.5609674,
+      "checked": 1798167328.3547113,
       "latest_result": "likely_out_of_stock",
       "title": "Hot Wheels Datsun Sunny Coupe 1972 Toy Car Die Cast Model with Realistic Design - Orange",
       "status": "available",
@@ -2126,12 +2126,12 @@
       "latest_result": "unconfirmed"
     },
     "22928010": {
-      "checked": 1798166873.2988663,
+      "checked": 1798167393.4269993,
       "latest_result": "unconfirmed"
     },
     "23345424": {
       "title": "Hot Wheels Die Cast Free Wheel 57/250 Cadillac Celestio - Navy Blue",
-      "checked": 1798167183.1957307,
+      "checked": 1798167486.3097818,
       "status": "out_of_stock",
       "latest_result": "out_of_stock",
       "notified": false
@@ -2144,7 +2144,7 @@
       "notified": false
     },
     "22928007": {
-      "checked": 1798166860.1290996,
+      "checked": 1798167384.881666,
       "latest_result": "unconfirmed"
     },
     "23074613": {
@@ -2153,7 +2153,7 @@
       "latest_result": "unconfirmed"
     },
     "22240196": {
-      "checked": 1798166972.9575975,
+      "checked": 1798167490.8545756,
       "title": "Hot Wheels Renault Espace F1 (99/250) Toy Car - Blue",
       "latest_result": "likely_out_of_stock",
       "status": "available",
@@ -2173,7 +2173,7 @@
       "notified": true
     },
     "24390953": {
-      "checked": 1798167154.301298,
+      "checked": 1798167456.9349961,
       "title": "Hot Wheels Enzo Ferrari Die Cast Free Wheel Toy Car - Red",
       "latest_result": "likely_out_of_stock",
       "status": "available",
@@ -2181,22 +2181,22 @@
       "notified": true
     },
     "24514777": {
-      "checked": 1798167076.3195221,
+      "checked": 1798167341.286892,
       "latest_result": "unconfirmed"
     },
     "24514776": {
-      "checked": 1798167089.123848,
+      "checked": 1798167362.041462,
       "latest_result": "unconfirmed"
     },
     "24514773": {
       "title": "Hot Wheels BMW M3 Wagon Die Cast Free Wheel Toy Car - Blue & Gold",
-      "checked": 1798167175.4828012,
+      "checked": 1798167478.8543715,
       "status": "out_of_stock",
       "latest_result": "likely_out_of_stock",
       "notified": false
     },
     "24390955": {
-      "checked": 1798167134.600302,
+      "checked": 1798167439.034842,
       "title": "Hot Wheels 1989 Mercedes-Benz 560 SEC AMG Die Cast Free Wheel Toy Car - White",
       "latest_result": "likely_out_of_stock",
       "status": "available",
@@ -4494,33 +4494,33 @@
     "22623490": "20257824"
   },
   "group_checked": {
-    "25044731": 1798167037.7243335,
-    "25045653": 1798167044.1139472,
+    "25044731": 1798167303.789929,
+    "25045653": 1798167310.799162,
     "24783697": 1798167084.9599247,
-    "24476138": 1798166904.9767056,
+    "24476138": 1798167421.7335327,
     "24473510": 1798167149.8108373,
-    "24775936": 1798167049.7796319,
+    "24775936": 1798167316.1248772,
     "24475139": 1798167162.554319,
     "24854820": 1798167187.518654,
     "23351187": 1797965719.6798162,
-    "23074890": 1798167117.6178584,
-    "25045670": 1798167122.2075734,
-    "25052045": 1798167130.2829483,
+    "23074890": 1798167397.73935,
+    "25045670": 1798167426.6409237,
+    "25052045": 1798167431.2558637,
     "24700957": 1798167204.92494,
-    "25053199": 1798167157.948847,
+    "25053199": 1798167461.3339388,
     "22592486": 1798167216.544768,
     "21966092": 1798167113.9499018,
     "14086941": 1798145835.5886753,
     "23074178": 1798167208.5340464,
-    "24854849": 1798167201.018128,
+    "24854849": 1798167503.5990238,
     "22240185": 1798167225.3128226,
-    "22240191": 1798166833.0055346,
-    "22240221": 1798166842.5056512,
-    "22591626": 1798166851.5069606,
-    "22548069": 1798166868.6268554,
-    "24761908": 1798167140.547844,
+    "22240191": 1798167332.4835796,
+    "22240221": 1798167349.6134276,
+    "22591626": 1798167353.8948605,
+    "22548069": 1798167389.2120013,
+    "24761908": 1798167445.3262646,
     "22548051": 1798115304.8032124,
-    "25052763": 1798166882.5596974,
+    "25052763": 1798167405.5727773,
     "25075144": 1798141880.4043524,
     "25077052": 1798141908.9994755,
     "24700944": 1798141914.7825725,
@@ -4531,7 +4531,7 @@
     "24792196": 1798142407.8546777,
     "24700947": 1798142429.9127374,
     "24831961": 1798142435.1690762,
-    "24776078": 1798166924.9922998,
+    "24776078": 1798167448.8231616,
     "24768902": 1798142470.881795,
     "24568707": 1798142487.6573904,
     "24514757": 1798142654.544467,
@@ -4540,9 +4540,9 @@
     "24503314": 1798142931.4864562,
     "24514761": 1798142940.07597,
     "24514780": 1798142969.6394188,
-    "24525296": 1798166945.3493235,
-    "24472644": 1798166961.076591,
-    "24473477": 1798166964.6472268,
+    "24525296": 1798167452.2872486,
+    "24472644": 1798167464.8463717,
+    "24473477": 1798167482.3172274,
     "24453327": 1798143016.5643609,
     "24409190": 1798143192.2429488,
     "24314518": 1798143201.578344,
@@ -4568,7 +4568,7 @@
     "22790317": 1798143746.8729045,
     "22759873": 1798143774.756327,
     "23033005": 1798143813.7636867,
-    "23076121": 1798166855.4678183,
+    "23076121": 1798167357.3722668,
     "23082444": 1798144016.7862356,
     "22759871": 1798144039.0360994,
     "22789191": 1798144058.5082579,
@@ -4600,20 +4600,20 @@
     "22240164": 1798167067.630117,
     "22240177": 1798141615.596274,
     "23082443": 1798143990.704337,
-    "25079675": 1798167097.766186,
+    "25079675": 1798167371.343957,
     "25079680": 1797479120.1156197,
     "25079681": 1797482248.4515748,
     "24961441": 1798105655.1599553,
     "24970767": 1798105659.9255586,
-    "22592495": 1798166878.1944928,
-    "23345760": 1798167101.4190426,
+    "22592495": 1798167402.0096843,
+    "23345760": 1798167375.7193146,
     "24194176": 1798118177.9364045,
     "25278164": 1797438570.7264535,
     "22591609": 1798143343.4054837,
-    "24961454": 1798167057.8606274,
+    "24961454": 1798167324.0603924,
     "24235314": 1798095564.9016883,
     "24256646": 1797762118.956203,
-    "23353374": 1798166916.7922714,
+    "23353374": 1798167434.7962134,
     "22600382": 1798108283.202859,
     "24999404": 1798167062.6214375,
     "24246603": 1797644425.9588673,
@@ -4627,26 +4627,26 @@
     "22598017": 1798115748.942779,
     "22601081": 1798125803.9991264,
     "2752000": 1798137421.7565155,
-    "24999461": 1798166837.8674705,
+    "24999461": 1798167336.7346919,
     "23351190": 1797826323.1767044,
     "22548074": 1798095839.8667483,
     "24503747": 1797751133.967478,
     "24503897": 1798167220.723251,
     "24503746": 1798167228.7791495,
     "22548068": 1798098222.1834295,
-    "24768903": 1798167105.5705862,
+    "24768903": 1798167380.725495,
     "22450088": 1798112228.681881,
     "23811697": 1798112490.1663523,
-    "24236112": 1798166819.561061,
+    "24236112": 1798167328.3548007,
     "24247505": 1797849553.4530873,
-    "22928010": 1798166873.2989092,
-    "23345424": 1798167183.1957726,
-    "22928007": 1798166860.129142,
+    "22928010": 1798167393.42703,
+    "23345424": 1798167486.3098125,
+    "22928007": 1798167384.8816967,
     "24514775": 1798115197.7140903,
     "24314338": 1798119523.5255654,
     "22240163": 1798150296.6535842,
     "22240183": 1798151096.3781025,
-    "22240196": 1798166972.9576857,
+    "22240196": 1798167490.8546648,
     "23347149": 1798167126.362992,
     "23973357": 1798167110.3123422,
     "3456482": 1798089490.1117842,
@@ -4654,19 +4654,19 @@
     "20052944": 1798109064.3715622,
     "24263017": 1798113337.6894794,
     "24390952": 1798167072.1224735,
-    "24390953": 1798167154.3014166,
+    "24390953": 1798167456.935106,
     "25348314": 1798115193.0273144,
-    "24514777": 1798167076.3195534,
-    "24514776": 1798167089.1238904,
+    "24514777": 1798167341.2869368,
+    "24514776": 1798167362.0415173,
     "24514778": 1798116014.412402,
-    "24514773": 1798167175.482882,
+    "24514773": 1798167478.8544533,
     "22450722": 1798118172.3380227,
     "23834164": 1798118215.6745415,
     "24409185": 1798118956.8550763,
     "24409188": 1798118962.2511709,
     "24409189": 1798118975.0696225,
     "20257824": 1798122148.316583,
-    "24390955": 1798167134.6004252
+    "24390955": 1798167439.0349452
   },
   "legacy_history_v6": {
     "24783759": {
